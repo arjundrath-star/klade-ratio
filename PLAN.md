@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** dashboard built from `prompts/dashboard.md` (Fable one-shot) — `demo/index.html`, `demo/styles.css`, `demo/app.js`; renders entirely from `demo/data/firm_data.json`; browser-verified including the sector-swap gate (renamed workflows + insurer firm re-render with zero code changes)
-- **Current:** repo-session review of the dashboard against CLAUDE.md hard rules + DATA_SPEC
-- **Next:** sample audit report (`prompts/audit-report.md`, Sonnet/Opus)
-- **Awaiting review:** the dashboard commit — build report flags two data observations to adjudicate: waste finding wf-001 ($3,800) exceeds the maximum rate-delta implied by deal screening's observed frontier spend ($2,984.03 ⇒ ≤ ~$2,376 at the rate card's 4:1 mix), and `spend_summary.by_provider` (incl. "Other AI tooling" $7,320) does not decompose against inference + seats, which sum exactly to `total_usd`
+- **Last completed:** dashboard passed repo-session review — hard-rules greps, full code read, headless Chromium render, and an independent sector-swap re-verification — and merged to main; both data observations from the build report confirmed by arithmetic and adjudicated into `prompts/data-fix-2.md`
+- **Current:** data fix 2 (`prompts/data-fix-2.md`, Sonnet/Opus session) — wf-001 must recompute from telemetry (frontier spend adjusted so the rate delta equals the finding); `by_provider` must decompose into inference + seat components; plus a favicon one-liner in `demo/index.html`
+- **Next:** re-review of data fix 2 → sample audit report (`prompts/audit-report.md`, Sonnet/Opus). Website decision gate unchanged: terminal back by Wed Jul 22 EOD or build via no-terminal path
+- **Awaiting review:** the data-fix-2 commit
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
