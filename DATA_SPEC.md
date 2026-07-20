@@ -13,7 +13,9 @@ The schema is sector-agnostic: nothing outside `firm` and workflow `name`/`outpu
             "demo": true, "demo_notice": "Demonstration data — Meridian Ridge Capital is fictional" },
   "firm": { "name": "Meridian Ridge Capital", "type": "Growth-stage venture fund",
             "headcount": 60, "location": "Boston, MA" },
-  "spend_summary": { "total_usd": 0, "by_provider": [], "by_model_tier": [],
+  "spend_summary": { "total_usd": 0,
+                     "by_provider": [ {"provider": "", "usd": 0, "inference_usd": 0, "seats_usd": 0} ],
+                     "by_model_tier": [],
                      "seats": {"provisioned": 0, "active": 0, "monthly_cost_usd": 0} },
   "workflows": [ /* 8 entries, shape below */ ],
   "waste_findings": [ /* 4 entries, shape below */ ],
@@ -66,7 +68,7 @@ Plus `unvalued`: ["Partner thesis writing", "Internal dashboards"] — spend rep
 
 ## The 4 planted waste findings (Tier 1)
 
-1. **Tier mismatch** — frontier-model tokens on deal-screening classification with a defined mid-tier policy equivalent. ~$3.8k/quarter. Status: remediable via routing policy.
+1. **Tier mismatch** — frontier-model tokens on deal-screening classification with a defined mid-tier policy equivalent. ~$3.8k/quarter. Status: remediable via routing policy. Carries a `basis` object `{observed_frontier_usd, mid_equivalent_usd}` so the amount is derivable arithmetic per METHODOLOGY §3 (Tier 1 = arithmetic on observed telemetry): `amount_usd = observed_frontier_usd − mid_equivalent_usd`, rounded to whole dollars. `observed_frontier_usd` equals the workflow's frontier `by_tier` entry; `mid_equivalent_usd` is that frontier spend repriced at the rate card's blended mid-tier rate ($4.40/M vs $21.60/M frontier at the 4:1 in:out mix).
 2. **Runaway agent** — a sourcing-outreach agent loop retried enrichment 11k times over one weekend. ~$2.1k one-time + recurrence risk. Status: step-budget fix.
 3. **Duplicate scheduled inference** — market-research brief job running against both providers nightly, one output unconsumed. ~$1.9k/quarter.
 4. **Idle seats** — 9 of 74 provisioned seats with zero usage in window. ~$1.6k/quarter (9 × seat_monthly × 3).
@@ -76,6 +78,9 @@ Total Tier 1: ~$9.4k against ~$60k quarterly fully-loaded spend — material but
 ## Consistency requirements (the gate)
 
 - `fully_loaded_usd` per workflow = inference + seat allocation; workflow spends sum to `spend_summary.total_usd` (± rounding)
+- `spend_summary.by_provider` decomposes with no free-floating tooling row: each row = `{provider, usd, inference_usd, seats_usd}` with `usd = inference_usd + seats_usd`; row `inference_usd` sum to total workflow inference; row `seats_usd` sum to `active × seat_monthly_usd × 3`; row `usd` sum to `total_usd`
+- Every workflow-scoped waste finding's `amount_usd` ≤ that workflow's `inference_usd` (a Tier 1 finding is arithmetic on observed telemetry, never more than the workflow spent)
+- Tier-mismatch finding wf-001 recomputes from its `basis`: `amount_usd = round(observed_frontier_usd − mid_equivalent_usd)`, and `basis.observed_frontier_usd` equals the workflow's frontier `by_tier` entry
 - Every `tier2` and `tier3` value recomputes from the raw fields in the same entry. Tier 3 ratios recompute as `attributable_output_usd_low/high ÷ fully_loaded_usd` (rounded to 1 decimal)
 - `ratio_low < ratio_high`; ranges plausible (0.4×–6× band across workflows; include at least one workflow *below* 1.0× — a ratio that only ever flatters is not credible)
 - No priced Tier 3 on a workflow with `window_output_count` < 50 (METHODOLOGY §5); such workflows are Tier 1/Tier 2 only

@@ -195,15 +195,47 @@ def main():
             f"spend_summary.total_usd ({total_usd}), tolerance {ROUNDING_TOLERANCE_USD}"
         )
 
+    total_inference = round(sum(w["spend"]["inference_usd"] for w in workflows), 2)
+
     # by_provider sums to total_usd
-    by_provider_sum = round(sum(p["usd"] for p in data["spend_summary"]["by_provider"]), 2)
+    by_provider = data["spend_summary"]["by_provider"]
+    by_provider_sum = round(sum(p["usd"] for p in by_provider), 2)
     if not approx(by_provider_sum, total_usd, ROUNDING_TOLERANCE_USD):
         errors.append(
             f"spend_summary.by_provider sum ({by_provider_sum}) != total_usd ({total_usd})"
         )
 
+    # by_provider must decompose: each row usd = inference_usd + seats_usd, and the row
+    # components sum to total workflow inference and to the active-seat allocation respectively.
+    # (total_usd is fully accounted by inference + seats, so no free-floating tooling row exists.)
+    for p in by_provider:
+        for key in ("inference_usd", "seats_usd"):
+            if key not in p:
+                errors.append(f"by_provider row '{p.get('provider')}' missing {key}")
+        if "inference_usd" in p and "seats_usd" in p:
+            expected_row_usd = round(p["inference_usd"] + p["seats_usd"], 2)
+            if not approx(p["usd"], expected_row_usd, 0.02):
+                errors.append(
+                    f"by_provider row '{p.get('provider')}': usd ({p['usd']}) != "
+                    f"inference_usd + seats_usd ({expected_row_usd})"
+                )
+    by_provider_inference_sum = round(sum(p.get("inference_usd", 0) for p in by_provider), 2)
+    if not approx(by_provider_inference_sum, total_inference, ROUNDING_TOLERANCE_USD):
+        errors.append(
+            f"spend_summary.by_provider inference_usd sum ({by_provider_inference_sum}) != "
+            f"total workflow inference ({total_inference})"
+        )
+    by_provider_seats_sum = round(sum(p.get("seats_usd", 0) for p in by_provider), 2)
+    expected_seats_total = round(
+        data["spend_summary"]["seats"]["active"] * data["rate_card"]["seat_monthly_usd"] * 3, 2
+    )
+    if not approx(by_provider_seats_sum, expected_seats_total, 0.02):
+        errors.append(
+            f"spend_summary.by_provider seats_usd sum ({by_provider_seats_sum}) != "
+            f"active seats * seat_monthly_usd * 3 ({expected_seats_total})"
+        )
+
     # by_model_tier sums to total inference spend across workflows
-    total_inference = round(sum(w["spend"]["inference_usd"] for w in workflows), 2)
     by_tier_sum = round(sum(t["usd"] for t in data["spend_summary"]["by_model_tier"]), 2)
     if not approx(by_tier_sum, total_inference, ROUNDING_TOLERANCE_USD):
         errors.append(
@@ -237,11 +269,52 @@ def main():
             )
 
     # --- Waste findings reference valid workflow ids (or None for firm-wide findings) ---
-    workflow_ids = {w["id"] for w in workflows}
+    workflow_by_id = {w["id"]: w for w in workflows}
     for finding in data["waste_findings"]:
         wid = finding.get("workflow_id")
-        if wid is not None and wid not in workflow_ids:
+        if wid is not None and wid not in workflow_by_id:
             errors.append(f"waste_finding {finding['id']}: workflow_id '{wid}' not found among workflows")
+
+    # A workflow-scoped Tier 1 finding is arithmetic on that workflow's observed telemetry, so
+    # its amount can never exceed the workflow's own metered inference spend.
+    for finding in data["waste_findings"]:
+        wid = finding.get("workflow_id")
+        if wid is not None and wid in workflow_by_id:
+            wf_inference = workflow_by_id[wid]["spend"]["inference_usd"]
+            if finding["amount_usd"] > wf_inference + ROUNDING_TOLERANCE_USD:
+                errors.append(
+                    f"waste_finding {finding['id']}: amount_usd ({finding['amount_usd']}) exceeds "
+                    f"workflow {wid} inference_usd ({wf_inference})"
+                )
+
+    # wf-001 (tier mismatch) must recompute from an in-file basis: the observed frontier spend
+    # repriced at the mid tier. The basis frontier figure must equal the workflow's frontier
+    # by_tier entry, and amount_usd = observed_frontier_usd - mid_equivalent_usd (whole dollars).
+    wf001 = next((f for f in data["waste_findings"] if f["id"] == "wf-001"), None)
+    if wf001 is None:
+        errors.append("Expected tier-mismatch waste finding wf-001 not found")
+    else:
+        basis = wf001.get("basis")
+        if not basis or "observed_frontier_usd" not in basis or "mid_equivalent_usd" not in basis:
+            errors.append("wf-001: missing basis with observed_frontier_usd and mid_equivalent_usd")
+        else:
+            ds = workflow_by_id.get(wf001["workflow_id"])
+            frontier_entry = next(
+                (t for t in ds["spend"]["by_tier"] if t["tier"] == "frontier"), None
+            ) if ds else None
+            if frontier_entry is None:
+                errors.append("wf-001: workflow has no frontier by_tier entry to match its basis")
+            elif not approx(basis["observed_frontier_usd"], frontier_entry["usd"], 0.02):
+                errors.append(
+                    f"wf-001: basis.observed_frontier_usd ({basis['observed_frontier_usd']}) != "
+                    f"workflow frontier by_tier usd ({frontier_entry['usd']})"
+                )
+            recomputed = round(basis["observed_frontier_usd"] - basis["mid_equivalent_usd"])
+            if not approx(wf001["amount_usd"], recomputed, 0.5):
+                errors.append(
+                    f"wf-001: amount_usd ({wf001['amount_usd']}) != "
+                    f"round(observed_frontier_usd - mid_equivalent_usd) ({recomputed})"
+                )
 
     # --- Unvalued workflows carry no ratio fields ---
     for u in data["unvalued"]:

@@ -40,25 +40,31 @@
     "by_provider": [
       {
         "provider": "Anthropic Enterprise",
-        "usd": 34510.02
+        "usd": 34510.02,
+        "inference_usd": 27550.02,
+        "seats_usd": 6960.0
       },
       {
         "provider": "OpenAI (per-user consumption)",
-        "usd": 18300.01
+        "usd": 18300.01,
+        "inference_usd": 13950.01,
+        "seats_usd": 4350.0
       },
       {
-        "provider": "Other AI tooling",
-        "usd": 7320.0
+        "provider": "Other metered providers",
+        "usd": 7320.0,
+        "inference_usd": 7320.0,
+        "seats_usd": 0.0
       }
     ],
     "by_model_tier": [
       {
         "tier": "frontier",
-        "usd": 17984.04
+        "usd": 19772.1
       },
       {
         "tier": "mid",
-        "usd": 22810.99
+        "usd": 21022.93
       },
       {
         "tier": "small",
@@ -81,19 +87,19 @@
       "window_output_count": 612,
       "baseline_output_count": 540,
       "spend": {
-        "tokens_in_m": 2119.633,
-        "tokens_out_m": 529.909,
+        "tokens_in_m": 1860.756,
+        "tokens_out_m": 465.189,
         "inference_usd": 7460.03,
         "seat_alloc_usd": 1740.0,
         "fully_loaded_usd": 9200.03,
         "by_tier": [
           {
             "tier": "frontier",
-            "usd": 2984.03
+            "usd": 4772.09
           },
           {
             "tier": "mid",
-            "usd": 3357.0
+            "usd": 1568.94
           },
           {
             "tier": "small",
@@ -528,7 +534,12 @@
       "id": "wf-001",
       "type": "Tier mismatch",
       "workflow_id": "wf-deal-screening",
-      "description": "Frontier-model tokens spent on deal-screening classification with a defined mid-tier policy equivalent.",
+      "description": "Frontier-model tokens spent on deal-screening classification with a defined mid-tier policy equivalent, repriced at the mid-tier rate.",
+      "basis": {
+        "observed_frontier_usd": 4772.09,
+        "mid_equivalent_usd": 972.09,
+        "note": "amount_usd = observed_frontier_usd − mid_equivalent_usd, rounded to whole dollars. Frontier spend repriced at the rate card's blended mid-tier rate ($4.40/M vs $21.60/M frontier at the 4:1 in:out mix)."
+      },
       "amount_usd": 3800.0,
       "period": "quarterly",
       "status": "Remediable via routing policy"
