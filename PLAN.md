@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** dashboard passed repo-session review — hard-rules greps, full code read, headless Chromium render, and an independent sector-swap re-verification — and merged to main; both data observations from the build report confirmed by arithmetic and adjudicated into `prompts/data-fix-2.md`
-- **Current:** data fix 2 (`prompts/data-fix-2.md`, Sonnet/Opus session) — wf-001 must recompute from telemetry (frontier spend adjusted so the rate delta equals the finding); `by_provider` must decompose into inference + seat components; plus a favicon one-liner in `demo/index.html`
-- **Next:** re-review of data fix 2 → sample audit report (`prompts/audit-report.md`, Sonnet/Opus). Website decision gate unchanged: terminal back by Wed Jul 22 EOD or build via no-terminal path
-- **Awaiting review:** the data-fix-2 commit
+- **Last completed:** data fix 2 passed re-review (independent recompute, 6/6 validator mutation catches, headless render smoke test — zero console errors or failed requests) and merged to main with the favicon fix; audit-report prompt corrected (five limitations, not six; savings-multiple basis must be labeled)
+- **Current:** sample audit report (`prompts/audit-report.md`, Sonnet/Opus session)
+- **Next:** repo-session review of the report against METHODOLOGY/CLAUDE.md → website decision gate Wed Jul 22 EOD (terminal back, or build in a code-tab session + no-terminal deploy). Known minor gap, non-blocking: validator does not yet pin `basis.mid_equivalent_usd` to the rate-card repricing (data verified correct by hand); fold into any future data pass
+- **Awaiting review:** the report commit
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
