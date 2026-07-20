@@ -1,5 +1,14 @@
 # PLAN.md — ship by July 27 (YC deadline)
 
+## Status
+
+Maintained by the repo session; updated in every commit it makes.
+
+- **Last completed:** scaffold + plan resequence
+- **Current:** data generation (`prompts/data.md`, running in a separate build session)
+- **Next:** repo-session review of the data commit against DATA_SPEC.md, then the dashboard build (`prompts/dashboard.md`, Fable session)
+- **Awaiting review:** nothing — the data commit lands here next
+
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
 ## Workstream 0 — Unblock (immediately) [Arjun]
