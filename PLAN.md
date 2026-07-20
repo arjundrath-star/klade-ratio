@@ -11,19 +11,30 @@ Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable i
 ## Workstream 1 — Data + methodology (Day 1) [Arjun]
 
 - Finalize METHODOLOGY.md v0.1 (this repo). Gate: Adam reads it cold and can restate the three tiers.
-- Generate `demo/data/firm_data.json` per DATA_SPEC.md — Meridian Ridge Capital, fictional ~60-person growth-stage venture fund, 8 workflows, 4 planted waste findings. Sonnet session, iterate until numbers are internally consistent (spends sum, ratios recompute from raw fields). Gate: a spreadsheet-check of every ratio range reproduces from the raw numbers in the file.
+- Generate `demo/data/firm_data.json` + a validator per DATA_SPEC.md — Meridian Ridge Capital, fictional ~60-person growth-stage venture fund, 8 workflows, 4 planted waste findings. Next session; runs now. Iterate until numbers are internally consistent (spends sum, ratios recompute from raw fields). Gate: the validator recomputes every ratio range from the raw numbers in the file and passes.
 
 ## Workstream 2 — Demo build (Day 2) [Arjun]
 
-- **Dashboard** — Fable one-shot from `prompts/dashboard.md`. Gate: loads from the JSON; all CLAUDE.md hard rules pass on visual inspection; swapping in a different JSON (rename two workflows) re-renders correctly (sector-agnostic proof).
-- **Sample audit report PDF** — Sonnet/Opus from `prompts/audit-report.md` + the same JSON. Gate: a reader who has seen nothing else understands the engagement, findings, and limitations in 5 minutes.
+- **Dashboard** — Fable one-shot from `prompts/dashboard.md`, after `firm_data.json` commits clean. Gate: loads from the JSON; all CLAUDE.md hard rules pass on visual inspection; swapping in a different JSON (rename two workflows) re-renders correctly (sector-agnostic proof).
+- **Sample audit report PDF** — Sonnet/Opus from `prompts/audit-report.md` + the same JSON, after the dashboard. Gate: a reader who has seen nothing else understands the engagement, findings, and limitations in 5 minutes.
 
-## Workstream 3 — Website → dashboard → video, in that order [Arjun builds, Gavin copy review]
+## Workstream 3 — Build order: data → dashboard → report → website (resequenced Jul 20) [Arjun builds, Gavin copy review]
 
-- **Landing page (first)** — Fable one-shot from `prompts/website.md`. Replaces current kladeai.com. No pricing. CTA: request an audit. Hero video slot ships with a static screenshot placeholder until the Loom exists. Gate: Gavin signs off copy; passes CLAUDE.md design standard; deployed.
-- **Dashboard (second)** — pure MVP on fictional Meridian Ridge data. Fable one-shot from `prompts/dashboard.md`. Gate: JSON-driven, hard rules pass, sector-swap re-renders.
-- **Ingestion spike (parallel, timeboxed 1 day)** — parse Arjun's real session telemetry (Claude Code via OpenTelemetry export, Codex, Hermes) into the `firm_data.json` schema. Purpose: prove the parser on real data shapes from 3 providers. Real data NEVER enters the demo; coding sessions validate plumbing only (engineering is the excluded category). Output: `ingest/` scripts + one true application sentence.
-- **Site demo video (third)** — raw Loom/QuickTime screen recording of the shipped dashboard, 60–90s, embedded on the landing page hero. Gate: legible logged-out, demo-data notice visible.
+Website-first is replaced. Terminal/VPS access is down; deploy-dependent work is gated behind its return.
+
+1. **`demo/data/firm_data.json` + validator** — next session, runs now (gate in Workstream 1).
+2. **Dashboard** — Fable one-shot from `prompts/dashboard.md`, after the data commits clean. Pure MVP on fictional Meridian Ridge data (gate in Workstream 2).
+3. **Sample audit report** — Sonnet/Opus from `prompts/audit-report.md` + the same JSON, after the dashboard (gate in Workstream 2).
+4. **Website + deploy — DEFERRED until terminal/VPS access returns.** Fable one-shot from `prompts/website.md`. Replaces current kladeai.com. No pricing. CTA: request an audit. Hero video slot ships with a static screenshot placeholder until the Loom exists. Gate: Gavin signs off copy; passes CLAUDE.md design standard; deployed.
+   - **Decision gate (the deferral has a deadline):** the YC application requires a live URL. If terminal access is not back by **Wednesday Jul 22 EOD**, the website builds anyway in a code-tab session and deploys via a no-terminal path — Vercel/Netlify web UI connected to this repo, or GitHub Pages.
+5. **Loom demo video** — after the dashboard exists; recorded from a local/preview render, does not wait for the website. Raw Loom/QuickTime screen recording of the dashboard, 60–90s, embedded on the landing page hero. Gate: legible logged-out, demo-data notice visible.
+
+Terminal-gated alongside the website, first to cut if time runs short:
+
+- **Ingestion spike (timeboxed 1 day)** — parse Arjun's real session telemetry (Claude Code via OpenTelemetry export, Codex, Hermes) into the `firm_data.json` schema. Purpose: prove the parser on real data shapes from 3 providers. Real data NEVER enters the demo; coding sessions validate plumbing only (engineering is the excluded category). Output: `ingest/` scripts + one true application sentence.
+
+Unchanged:
+
 - **YC founder video** — the three founders talking to a camera. Nothing else. No screen shares, no product footage.
 - **Higgsfield motion piece** — nice-to-have, no gate, built from real dashboard captures only (no invented UI). Reusable for Gavin's social.
 
@@ -31,7 +42,7 @@ Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable i
 
 - YC answers assembled from README (idea, category, differentiation), PLAN facts (status, no fabricated traction), DESIGN_PARTNERS (go-to-market), scope ladder (how it's huge).
 - Founder video: the three of you, one take, phone camera, per YC guidance.
-- Gate: submitted ≥24h before deadline; demo link + video link verified from a logged-out browser.
+- Gate: assembled Friday Jul 24; submitted Saturday Jul 25, ≥24h before deadline; demo link + video link verified from a logged-out browser.
 
 ## Explicitly deferred (do not touch before Jul 27)
 
@@ -50,3 +61,4 @@ Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable i
 - Repo: private
 - Per-user scoring: vision only (verified-credential tier), never a self-serve SKU
 - Full-time commitment decision: end of August 2026 (unchanged kill-criterion)
+- Post-build review: after each build session commits, the repo session reviews what shipped against the governing spec — DATA_SPEC.md for data, CLAUDE.md hard rules for anything rendered, METHODOLOGY.md for ratio copy — and reports pass/fail per requirement, flagging anything claimed but not done
