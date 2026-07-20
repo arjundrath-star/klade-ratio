@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** demo data passed re-review (independent recompute + validator mutation tests) and merged to main — `demo/data/firm_data.json` and `validate.py` are canonical; DATA_SPEC.md gate strengthened to match
-- **Current:** dashboard build (`prompts/dashboard.md`, Fable one-shot)
-- **Next:** repo-session review of the dashboard against CLAUDE.md hard rules + DATA_SPEC, then sample audit report (`prompts/audit-report.md`, Sonnet/Opus)
-- **Awaiting review:** the dashboard commit
+- **Last completed:** dashboard built from `prompts/dashboard.md` (Fable one-shot) — `demo/index.html`, `demo/styles.css`, `demo/app.js`; renders entirely from `demo/data/firm_data.json`; browser-verified including the sector-swap gate (renamed workflows + insurer firm re-render with zero code changes)
+- **Current:** repo-session review of the dashboard against CLAUDE.md hard rules + DATA_SPEC
+- **Next:** sample audit report (`prompts/audit-report.md`, Sonnet/Opus)
+- **Awaiting review:** the dashboard commit — build report flags two data observations to adjudicate: waste finding wf-001 ($3,800) exceeds the maximum rate-delta implied by deal screening's observed frontier spend ($2,984.03 ⇒ ≤ ~$2,376 at the rate card's 4:1 mix), and `spend_summary.by_provider` (incl. "Other AI tooling" $7,320) does not decompose against inference + seats, which sum exactly to `total_usd`
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
