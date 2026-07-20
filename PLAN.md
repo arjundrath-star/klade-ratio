@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** data fix 2 passed re-review (independent recompute, 6/6 validator mutation catches, headless render smoke test — zero console errors or failed requests) and merged to main with the favicon fix; audit-report prompt corrected (five limitations, not six; savings-multiple basis must be labeled)
-- **Current:** sample audit report (`prompts/audit-report.md`, Sonnet/Opus session)
-- **Next:** repo-session review of the report against METHODOLOGY/CLAUDE.md → website decision gate Wed Jul 22 EOD (terminal back, or build in a code-tab session + no-terminal deploy). Known minor gap, non-blocking: validator does not yet pin `basis.mid_equivalent_usd` to the rate-card repricing (data verified correct by hand); fold into any future data pass
-- **Awaiting review:** the report commit
+- **Last completed:** sample audit report passed repo-session review — rebuilt from `report/build_report.py` (extracted text identical to the committed PDF), 13/13 pages carry the sample notice, five limitations + §6.5 verbatim, both fee-multiple bases labeled (window 1.2× observed / run-rate 4.2× projection, both recompute), Tier 3 pages show the full numerator ÷ denominator recompute — and merged to main. All three demo artifacts (data, dashboard, report) are built and reviewed.
+- **Current:** user-side tasks — Loom demo video from the dashboard (60–90s, demo notice visible); founder video; Adam cold-read gate on METHODOLOGY
+- **Next:** website decision gate Wed Jul 22 EOD — terminal back (Fable one-shot `prompts/website.md` + deploy) or code-tab build + no-terminal deploy (Vercel/Netlify web UI on this repo, or GitHub Pages). Known minor, non-blocking: validator does not pin `basis.mid_equivalent_usd` to the rate-card repricing (value verified by hand); report hardcodes the sample-notice string rather than reading `meta.demo_notice` (one-off sample, acceptable)
+- **Awaiting review:** nothing — the next Claude build is the website
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
