@@ -2,7 +2,7 @@
 
 ## Status
 
-Maintained by the repo session; updated in every commit it makes.
+Maintained by the repo session; updated in every commit it makes. Full standing snapshot for sessions without prior context: [STATUS.md](./STATUS.md).
 
 - **Last completed:** sample audit report passed repo-session review — rebuilt from `report/build_report.py` (extracted text identical to the committed PDF), 13/13 pages carry the sample notice, five limitations + §6.5 verbatim, both fee-multiple bases labeled (window 1.2× observed / run-rate 4.2× projection, both recompute), Tier 3 pages show the full numerator ÷ denominator recompute — and merged to main. All three demo artifacts (data, dashboard, report) are built and reviewed.
 - **Current:** user-side tasks — Loom demo video from the dashboard (60–90s, demo notice visible); founder video; Adam cold-read gate on METHODOLOGY

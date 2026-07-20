@@ -1,0 +1,32 @@
+# STATUS.md — standing snapshot
+
+Canonical where-we-stand file for any session or founder arriving without prior context. Maintained by the repo session together with PLAN.md's Status section. Repo: `arjundrath-star/klade-ratio`, everything current is on `main`. Last updated: Sunday Jul 20, 2026, evening.
+
+## Built, reviewed, and merged to main
+
+| Artifact | What it is | State |
+|---|---|---|
+| `demo/data/firm_data.json` + `validate.py` | Fictional Meridian Ridge Capital dataset per DATA_SPEC.md | Every consistency gate validator-enforced; survived two review/fix rounds incl. mutation testing |
+| `demo/` (index.html, styles.css, app.js) | Audit dashboard, static SPA rendering entirely from the JSON | All 8 CLAUDE.md hard rules verified; sector-swap proven; renders with zero console errors |
+| `report/klade-sample-audit.pdf` + `build_report.py` | 13-page sample audit deliverable, re-runnable ReportLab build | Reviewed page-by-page; five limitations + §6.5 verbatim; fee multiple shown with labeled bases (1.2× observed window / 4.2× annualized run-rate projection) |
+| Specs | METHODOLOGY v0.1, DATA_SPEC (gate strengthened twice), README, prompts/ | Current; prompts corrected where they contradicted METHODOLOGY |
+
+## Open items (everything blocking the Jul 27 YC submission)
+
+1. **Founder video** — the three founders talking to a camera, one take, phone camera, per YC guidance. Owner: founders. Not started.
+2. **METHODOLOGY gate** — Adam reads it cold and can restate the three tiers. Owner: Adam. Not started.
+3. **Website decision — gate is Wednesday Jul 22 EOD.** If terminal/VPS access is back: Fable one-shot from `prompts/website.md` + deploy (replaces kladeai.com). If not: build in a code-tab session anyway and deploy via a no-terminal path — Vercel/Netlify web UI connected to this repo, or GitHub Pages. The YC application requires a live URL; this gate cannot slip past Wednesday.
+4. **Loom demo video** — 60–90s raw screen recording of the dashboard (a local render is fine: `python3 -m http.server` inside `demo/`), demo-data notice visible, legible logged-out. Embeds in the website hero when the site exists.
+5. **Application assembly** — Friday Jul 24, from README/PLAN/DESIGN_PARTNERS facts only (no fabricated traction). **Submit Saturday Jul 25**, ≥24h before the deadline, demo + video links verified from a logged-out browser.
+
+## Deferred — do not build before Jul 27
+
+Klade Collector, `klade-audit` open-source repo, the ingestion spike (terminal-gated, first to cut), Higgsfield motion piece (nice-to-have, no gate). See PLAN.md.
+
+## How builds run (session workflow)
+
+A build session executes one `prompts/*.md` file and pushes its own branch → a founder pastes the session's recap to the repo session → the repo session reviews against the governing spec (DATA_SPEC for data, CLAUDE.md hard rules for anything rendered, METHODOLOGY for ratio copy), merges to `main` on pass or issues a fix prompt on fail, updates PLAN.md Status and this file. Model budget: Fable was reserved for two one-shots; the dashboard used one — **the website one-shot is the last Fable slot**. Everything else runs Sonnet/Opus.
+
+## YC application framing note (candidate — needs founder sign-off, Workstream 4)
+
+YC is currently receptive to companies offering services *for agents*. Klade fits as the efficiency/maintenance layer for the agentic workforce: as operational work shifts from copilots to agents, the spend becomes agentic and nobody measures what it produces. Two facts already in the repo support the frame — the planted waste findings "runaway agent" and "tier mismatch" are literally agent-efficiency failures, and COLLECTOR.md's kit is agent-runnable by design ("agents can run their own audit"). Metaphor discipline if used: "servicing / tune-up for agent fleets" — not EV-vs-gas, since an EV replaces the vehicle while Klade tunes the one you have. Core positioning is unchanged either way: the buyer is the CFO/FinOps, the category is AI-spend ROI for operational work.
