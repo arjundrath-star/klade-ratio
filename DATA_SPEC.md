@@ -32,8 +32,8 @@ The schema is sector-agnostic: nothing outside `firm` and workflow `name`/`outpu
   "team": "Investment",
   "output_unit": "memos completed",
   "system_of_record": "DealCloud",
-  "window_output_count": 47,
-  "baseline_output_count": 31,
+  "window_output_count": 53,
+  "baseline_output_count": 36,
   "spend": { "tokens_in_m": 0, "tokens_out_m": 0, "inference_usd": 0,
              "seat_alloc_usd": 0, "fully_loaded_usd": 0,
              "by_tier": [{"tier": "frontier", "usd": 0}, {"tier": "mid", "usd": 0}, {"tier": "small", "usd": 0}] },
@@ -41,7 +41,9 @@ The schema is sector-agnostic: nothing outside `firm` and workflow `name`/`outpu
   "tier2": { "cost_per_output_usd": 0, "baseline_cost_per_output_usd": 0,
              "benchmark_percentile": 0, "vs_baseline_multiple": 0 },
   "tier3": { "priced": true, "attribution_method": "pre-adoption baseline, trend-adjusted",
-             "ratio_low": 0, "ratio_high": 0, "assumptions": ["..."] },
+             "ratio_low": 0, "ratio_high": 0,
+             "attributable_output_usd_low": 0, "attributable_output_usd_high": 0,
+             "assumptions": ["..."] },
   "trend_weekly_cost_per_output": [ /* 13 numbers, sparkline */ ],
   "notes": ""
 }
@@ -67,14 +69,17 @@ Plus `unvalued`: ["Partner thesis writing", "Internal dashboards"] — spend rep
 1. **Tier mismatch** — frontier-model tokens on deal-screening classification with a defined mid-tier policy equivalent. ~$3.8k/quarter. Status: remediable via routing policy.
 2. **Runaway agent** — a sourcing-outreach agent loop retried enrichment 11k times over one weekend. ~$2.1k one-time + recurrence risk. Status: step-budget fix.
 3. **Duplicate scheduled inference** — market-research brief job running against both providers nightly, one output unconsumed. ~$1.9k/quarter.
-4. **Idle seats** — 9 of 74 provisioned seats with zero usage in window. ~$2.4k/quarter.
+4. **Idle seats** — 9 of 74 provisioned seats with zero usage in window. ~$1.6k/quarter (9 × seat_monthly × 3).
 
-Total Tier 1: ~$10.2k against ~$61k quarterly fully-loaded spend — material but believable (≈17%), and consistent with the "verified savings ÷ fee ≥ 4×" narrative at a notional mid-market fee.
+Total Tier 1: ~$9.4k against ~$60k quarterly fully-loaded spend — material but believable (≈15.6%), and consistent with the "verified savings ÷ fee ≥ 4×" narrative at a notional mid-market fee. (Individual finding dollars are computed from the rate card and win over these approximations where they differ.)
 
 ## Consistency requirements (the gate)
 
 - `fully_loaded_usd` per workflow = inference + seat allocation; workflow spends sum to `spend_summary.total_usd` (± rounding)
-- Every `tier2` and `tier3` value recomputes from the raw fields in the same entry
+- Every `tier2` and `tier3` value recomputes from the raw fields in the same entry. Tier 3 ratios recompute as `attributable_output_usd_low/high ÷ fully_loaded_usd` (rounded to 1 decimal)
 - `ratio_low < ratio_high`; ranges plausible (0.4×–6× band across workflows; include at least one workflow *below* 1.0× — a ratio that only ever flatters is not credible)
-- Trend arrays: 13 weekly points, mild noise, direction consistent with the narrative (2–3 improving, 1 worsening)
+- No priced Tier 3 on a workflow with `window_output_count` < 50 (METHODOLOGY §5); such workflows are Tier 1/Tier 2 only
+- Per-workflow inference recomputes from the rate card at the workflow's in:out token mix (4:1 in this dataset), within 0.5%
+- Trend arrays: 13 weekly points, mild noise, direction consistent with the narrative (2–3 improving, 1 worsening); each array's mean within ±15% of the same entry's `cost_per_output_usd`
+- Seats reconcile from the rate card: workflow `seat_alloc_usd` sum = active × `seat_monthly_usd` × 3; idle-seat waste (wf-004) = (provisioned − active) × `seat_monthly_usd` × 3
 - All model-tier pricing consistent with one internal fictional rate card (do not copy real provider price lists)
