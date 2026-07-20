@@ -1,0 +1,454 @@
+'use strict';
+
+(() => {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const usdWhole = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+  });
+  const usdCents = new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
+  });
+  const integer = new Intl.NumberFormat('en-US');
+  const oneDecimal = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [key, value] of Object.entries(attrs)) {
+        if (key === 'class') node.className = value;
+        else node.setAttribute(key, value);
+      }
+    }
+    for (const child of children) {
+      if (child == null) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
+  function ordinal(n) {
+    const suffixes = ['th', 'st', 'nd', 'rd'];
+    const v = n % 100;
+    return `${n}${suffixes[(v - 20) % 10] || suffixes[v] || suffixes[0]}`;
+  }
+
+  function fmtDate(iso, withYear) {
+    const opts = { timeZone: 'UTC', month: 'short', day: 'numeric' };
+    if (withYear) opts.year = 'numeric';
+    return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', opts);
+  }
+
+  function fmtWindow(win) {
+    const sameYear = win.start.slice(0, 4) === win.end.slice(0, 4);
+    return `${fmtDate(win.start, !sameYear)} – ${fmtDate(win.end, true)}`;
+  }
+
+  function periodLabel(period) {
+    return period === 'quarterly' ? 'per quarter' : period;
+  }
+
+  // Confidence labels follow the METHODOLOGY §3 attribution preference order.
+  const ATTRIBUTION_CONFIDENCE = [
+    { pattern: /matched/i, short: 'matched comparison group', confidence: 'highest confidence' },
+    { pattern: /pre-adoption/i, short: 'pre-adoption baseline', confidence: 'mid confidence' },
+    { pattern: /counterfactual/i, short: 'benchmark counterfactual', confidence: 'lowest confidence' },
+  ];
+
+  function attributionLabel(method) {
+    const match = ATTRIBUTION_CONFIDENCE.find((a) => a.pattern.test(method));
+    return match || { short: method, confidence: 'confidence unstated' };
+  }
+
+  function ratioRange(tier3) {
+    return `${tier3.ratio_low.toFixed(1)}–${tier3.ratio_high.toFixed(1)}×`;
+  }
+
+  function sparkline(values) {
+    const w = 132;
+    const h = 30;
+    const pad = 3;
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const span = max - min || 1;
+    const step = (w - 2 * pad) / (values.length - 1);
+
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', 'spark');
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('role', 'img');
+
+    const first = values[0];
+    const last = values[values.length - 1];
+    const label = `Weekly cost per output, ${values.length} weeks: ${usdCents.format(first)} in week 1 to ${usdCents.format(last)} in week ${values.length}`;
+    svg.setAttribute('aria-label', label);
+    const title = document.createElementNS(SVG_NS, 'title');
+    title.textContent = label;
+    svg.append(title);
+
+    const points = values
+      .map((v, i) => {
+        const x = pad + i * step;
+        const y = h - pad - ((v - min) / span) * (h - 2 * pad);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      })
+      .join(' ');
+    const line = document.createElementNS(SVG_NS, 'polyline');
+    line.setAttribute('points', points);
+    svg.append(line);
+
+    const dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('cx', (pad + (values.length - 1) * step).toFixed(1));
+    dot.setAttribute('cy', (h - pad - ((last - min) / span) * (h - 2 * pad)).toFixed(1));
+    dot.setAttribute('r', 2);
+    svg.append(dot);
+
+    return svg;
+  }
+
+  function trendDelta(values) {
+    const first = values[0];
+    const last = values[values.length - 1];
+    const pct = ((last - first) / first) * 100;
+    const magnitude = Math.abs(pct).toFixed(1);
+    const sign = magnitude === '0.0' ? '' : (pct > 0 ? '+' : '−');
+    return `${sign}${magnitude}% vs wk 1`;
+  }
+
+  function footnote(marker) {
+    return el('sup', { class: 'fn' }, marker);
+  }
+
+  function fillAll(selector, text) {
+    document.querySelectorAll(selector).forEach((node) => {
+      node.textContent = text;
+    });
+  }
+
+  function renderEngagementHead(data) {
+    const { firm, meta } = data;
+    document.title = `${firm.name} — AI Efficiency Audit — Klade`;
+    document.getElementById('firm-name').textContent = firm.name;
+    document.getElementById('engagement-meta').textContent =
+      `${firm.type} · ${integer.format(firm.headcount)} people · ${firm.location} — ` +
+      `observation window ${fmtWindow(meta.window)} (${meta.window.days} days)`;
+  }
+
+  function stat(label, value, sub, opts) {
+    const valueEl = el('p', { class: `stat-value${opts && opts.red ? ' neg' : ''}` }, value);
+    const subEl = el('p', { class: 'stat-sub' }, sub);
+    if (opts && opts.marker) subEl.append(' ', footnote(opts.marker));
+    return el('div', { class: 'stat' }, el('p', { class: 'stat-label' }, label), valueEl, subEl);
+  }
+
+  function renderStats(data) {
+    const total = data.spend_summary.total_usd;
+    const wasteTotal = data.waste_findings.reduce((sum, f) => sum + f.amount_usd, 0);
+    const unvaluedTotal = data.unvalued.reduce((sum, u) => sum + u.spend_usd, 0);
+    const measured = data.workflows.length;
+    const mapped = measured + data.unvalued.length;
+    const wastePct = ((wasteTotal / total) * 100).toFixed(1);
+    const bench = data.benchmark;
+
+    const grid = document.getElementById('stat-grid');
+    grid.append(
+      stat(
+        'Fully-loaded AI spend',
+        usdWhole.format(total),
+        `USD · ${data.meta.window.days}-day window · metered inference + seat licenses`,
+        { marker: '1' },
+      ),
+      stat(
+        'Tier 1 hard waste identified',
+        usdWhole.format(wasteTotal),
+        `${wastePct}% of fully-loaded spend · measured, not modeled`,
+        { red: true },
+      ),
+      stat(
+        'Workflows measured',
+        `${measured} of ${mapped}`,
+        `output counted in a system of record · ${data.unvalued.length} unvalued — spend reported, no ratio`,
+      ),
+      stat(
+        'Benchmark peer set',
+        `n = ${integer.format(bench.n)}`,
+        `${bench.peer_set_label} · “${bench.disclosure}”`,
+      ),
+    );
+
+    document.getElementById('overview-footnotes').append(
+      el('li', null,
+        'Sourced from provider admin APIs and invoices — per-user tokens, costs, and model tiers; ' +
+        `metadata only. Excludes ${usdWhole.format(unvaluedTotal)} of spend on unvalued workflows, reported separately below.`),
+    );
+  }
+
+  function miniTable(captionText, rows) {
+    const tbody = el('tbody', null,
+      ...rows.map(([label, value]) =>
+        el('tr', null, el('th', { scope: 'row' }, label), el('td', { class: 'num' }, value))));
+    return el('table', { class: 'mini' }, el('caption', null, captionText), tbody);
+  }
+
+  function renderComposition(data) {
+    const ss = data.spend_summary;
+    const container = document.getElementById('composition');
+    container.append(
+      miniTable('Spend by provider — USD, window',
+        ss.by_provider.map((p) => [p.provider, usdWhole.format(p.usd)])),
+      miniTable('Metered inference by model tier — USD, window',
+        ss.by_model_tier.map((t) => [t.tier, usdWhole.format(t.usd)])),
+      miniTable('Seat licenses', [
+        ['Provisioned', `${integer.format(ss.seats.provisioned)} seats`],
+        ['Active in window', `${integer.format(ss.seats.active)} seats`],
+        ['Idle', `${integer.format(ss.seats.provisioned - ss.seats.active)} seats`],
+        ['License cost', `${usdWhole.format(ss.seats.monthly_cost_usd)} per seat per month`],
+      ]),
+    );
+  }
+
+  function renderWasteLedger(data) {
+    const workflowNames = new Map(data.workflows.map((w) => [w.id, w.name]));
+    const findings = [...data.waste_findings].sort((a, b) => b.amount_usd - a.amount_usd);
+    const total = findings.reduce((sum, f) => sum + f.amount_usd, 0);
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Finding'),
+      el('th', { scope: 'col' }, 'Workflow'),
+      el('th', { scope: 'col' }, 'Mechanism'),
+      el('th', { scope: 'col' }, 'Status / remediation'),
+      el('th', { scope: 'col', class: 'num' }, 'Amount (USD)'),
+    ));
+
+    const tbody = el('tbody', null, ...findings.map((f) => {
+      const amount = el('td', { class: 'num' },
+        el('span', { class: 'waste-amount' }, usdWhole.format(f.amount_usd)),
+        el('span', { class: 'cell-sub' }, periodLabel(f.period)));
+      return el('tr', null,
+        el('th', { scope: 'row' }, f.type),
+        el('td', null, f.workflow_id ? workflowNames.get(f.workflow_id) || f.workflow_id : 'Firm-wide'),
+        el('td', null, f.description),
+        el('td', null, f.status),
+        amount);
+    }));
+
+    const tfoot = el('tfoot', null, el('tr', null,
+      el('td', { colspan: '4' }, 'Total identified in window ', footnote('1')),
+      el('td', { class: 'num' }, el('span', { class: 'waste-amount' }, usdWhole.format(total))),
+    ));
+
+    document.getElementById('waste-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Tier 1 waste findings'),
+        thead, tbody, tfoot));
+
+    document.getElementById('waste-footnotes').append(
+      el('li', null,
+        'Tier 1 amounts are arithmetic on observed telemetry; no attribution model is involved (Methodology §3). ' +
+        `The ${data.meta.window.days}-day window approximates one quarter; the total mixes quarterly-rate findings with one-time findings.`),
+    );
+  }
+
+  function detailBlock(heading, ...children) {
+    return el('div', { class: 'detail-block' }, el('h4', null, heading), ...children);
+  }
+
+  function kv(pairs) {
+    const dl = el('dl', { class: 'kv' });
+    for (const [term, value] of pairs) {
+      dl.append(el('dt', null, term), el('dd', null, value));
+    }
+    return dl;
+  }
+
+  function workflowDetail(wf) {
+    const spendTiers = wf.spend.by_tier
+      .map((t) => `${t.tier} ${usdWhole.format(t.usd)}`)
+      .join(' · ');
+
+    const telemetry = detailBlock('Spend telemetry — window',
+      kv([
+        ['Tokens in', `${oneDecimal.format(wf.spend.tokens_in_m)} M`],
+        ['Tokens out', `${oneDecimal.format(wf.spend.tokens_out_m)} M`],
+        ['Metered inference', usdWhole.format(wf.spend.inference_usd)],
+        ['Seat allocation', usdWhole.format(wf.spend.seat_alloc_usd)],
+        ['By model tier', spendTiers],
+      ]),
+      el('p', { class: 'detail-source' },
+        'Source: provider admin APIs — tokens, costs, model tiers. Metadata only; prompt and completion content is never accessed.'));
+
+    const output = detailBlock('Output — system of record',
+      kv([
+        ['System of record', wf.system_of_record],
+        ['Window output', `${integer.format(wf.window_output_count)} ${wf.output_unit}`],
+        ['Baseline', `${integer.format(wf.baseline_output_count)} ${wf.output_unit}`],
+        ['Cost per output', usdCents.format(wf.tier2.cost_per_output_usd)],
+      ]));
+
+    let tier3Block;
+    if (wf.tier3.priced) {
+      const attr = attributionLabel(wf.tier3.attribution_method);
+      tier3Block = detailBlock('Tier 3 — value attribution',
+        kv([
+          ['Method', `${wf.tier3.attribution_method} — ${attr.confidence}`],
+          ['Attributable output', `${usdWhole.format(wf.tier3.attributable_output_usd_low)} – ${usdWhole.format(wf.tier3.attributable_output_usd_high)} (window)`],
+          ['Klade Ratio', `${ratioRange(wf.tier3)} — range, not a point`],
+        ]),
+        el('ul', null, ...wf.tier3.assumptions.map((a) => el('li', null, a))));
+    } else {
+      tier3Block = detailBlock('Tier 3 — value attribution',
+        el('p', { class: 'detail-note' },
+          'No Tier 3 ratio is offered: Tier 3 requires output priced in a system of record and at least 50 output units in the window (Methodology §2, §3, §5).'));
+    }
+
+    const grid = el('div', { class: 'detail-grid' }, telemetry, output, tier3Block);
+    const cell = el('td', { colspan: '8' }, grid);
+    if (wf.notes) cell.append(el('p', { class: 'detail-note' }, `Note — ${wf.notes}`));
+    return cell;
+  }
+
+  function renderWorkflows(data) {
+    const bench = data.benchmark;
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Workflow'),
+      el('th', { scope: 'col' }, 'Output — window'),
+      el('th', { scope: 'col', class: 'num' }, 'Fully-loaded spend (USD) ', footnote('1')),
+      el('th', { scope: 'col', class: 'num' }, 'Cost per output (USD)'),
+      el('th', { scope: 'col', class: 'num tier-col' }, 'Tier 1 · hard waste'),
+      el('th', { scope: 'col', class: 'tier-col' }, 'Tier 2 · vs benchmark ', footnote('2')),
+      el('th', { scope: 'col', class: 'tier-col' }, 'Tier 3 · Klade Ratio ', footnote('3')),
+      el('th', { scope: 'col' }, 'Cost per output, 13 wk ', footnote('4')),
+    ));
+
+    const tbody = el('tbody');
+    data.workflows.forEach((wf, index) => {
+      const detailId = `wf-detail-${index}`;
+
+      const toggle = el('button', {
+        class: 'row-toggle', type: 'button',
+        'aria-expanded': 'false', 'aria-controls': detailId,
+      }, wf.name);
+      const nameCell = el('th', { scope: 'row' }, toggle,
+        el('span', { class: 'cell-sub' }, `${wf.team} · ${wf.system_of_record}`));
+
+      const outputCell = el('td', { class: 'num' },
+        `${integer.format(wf.window_output_count)} ${wf.output_unit}`,
+        el('span', { class: 'cell-sub' }, `baseline ${integer.format(wf.baseline_output_count)}`));
+
+      const spendCell = el('td', { class: 'num' }, usdWhole.format(wf.spend.fully_loaded_usd));
+      const costCell = el('td', { class: 'num' }, usdCents.format(wf.tier2.cost_per_output_usd));
+
+      const tier1Cell = wf.tier1_waste_usd > 0
+        ? el('td', { class: 'num tier-cell' },
+            el('span', { class: 'waste-amount' }, usdWhole.format(wf.tier1_waste_usd)),
+            el('span', { class: 'cell-sub' }, 'see ledger'))
+        : el('td', { class: 'num tier-cell muted' }, '—');
+
+      const tier2Cell = el('td', { class: 'tier-cell' },
+        `${ordinal(wf.tier2.benchmark_percentile)} percentile`,
+        el('span', { class: 'cell-sub' }, `${wf.tier2.vs_baseline_multiple.toFixed(2)}× vs own baseline`));
+
+      let tier3Cell;
+      if (wf.tier3.priced) {
+        const attr = attributionLabel(wf.tier3.attribution_method);
+        tier3Cell = el('td', { class: 'tier-cell' },
+          el('strong', null, ratioRange(wf.tier3)),
+          el('span', { class: 'cell-sub' }, `${attr.short} · ${attr.confidence}`));
+      } else {
+        tier3Cell = el('td', { class: 'tier-cell muted' }, '—',
+          el('span', { class: 'cell-sub' }, 'not priced'));
+      }
+
+      const trendCell = el('td', null,
+        sparkline(wf.trend_weekly_cost_per_output),
+        el('span', { class: 'cell-sub' }, trendDelta(wf.trend_weekly_cost_per_output)));
+
+      const row = el('tr', { class: 'wf-row' },
+        nameCell, outputCell, spendCell, costCell, tier1Cell, tier2Cell, tier3Cell, trendCell);
+      const detailRow = el('tr', { class: 'wf-detail', id: detailId, hidden: '' },
+        workflowDetail(wf));
+
+      row.addEventListener('click', () => {
+        const expanded = detailRow.hidden;
+        detailRow.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+      });
+
+      tbody.append(row, detailRow);
+    });
+
+    document.getElementById('workflows-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Measured workflows with tiered results'),
+        thead, tbody));
+
+    document.getElementById('workflows-footnotes').append(
+      el('li', null,
+        'Fully-loaded spend = metered inference + seat-license allocation attributable to the workflow over the window. Source: provider admin APIs and invoices; metadata only.'),
+      el('li', null,
+        `Percentile within peer set “${bench.peer_set_label}” (n = ${integer.format(bench.n)}); “${bench.disclosure}.” The multiple compares baseline cost per output to window cost per output; values below 1.00× indicate a worsening vs. baseline.`),
+      el('li', null,
+        'Every Tier 3 value is an interval bracketing the attribution method applied conservatively vs. neutrally (Methodology §3); a single-point score is not offered. Methods and assumptions are listed in each row’s expanded detail.'),
+      el('li', null,
+        'Weekly cost per output over the final 13 weeks of the window; Δ compares week 13 to week 1.'),
+    );
+  }
+
+  function renderUnvalued(data) {
+    const total = data.unvalued.reduce((sum, u) => sum + u.spend_usd, 0);
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Workflow'),
+      el('th', { scope: 'col' }, 'Team'),
+      el('th', { scope: 'col' }, 'Reason'),
+      el('th', { scope: 'col', class: 'num' }, 'Spend (USD, window)'),
+    ));
+
+    const tbody = el('tbody', null, ...data.unvalued.map((u) =>
+      el('tr', null,
+        el('th', { scope: 'row' }, u.name),
+        el('td', null, u.team),
+        el('td', null, u.reason, u.note ? el('span', { class: 'cell-sub' }, u.note) : null),
+        el('td', { class: 'num' }, usdWhole.format(u.spend_usd)))));
+
+    const tfoot = el('tfoot', null, el('tr', null,
+      el('td', { colspan: '3' }, 'Spend on unvalued workflows — no ratio offered'),
+      el('td', { class: 'num' }, usdWhole.format(total))));
+
+    document.getElementById('unvalued-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Unvalued workflow spend'),
+        thead, tbody, tfoot));
+  }
+
+  function render(data) {
+    fillAll('.js-demo-notice', data.meta.demo_notice);
+    fillAll('.js-methodology-version', data.meta.methodology_version);
+    renderEngagementHead(data);
+    renderStats(data);
+    renderComposition(data);
+    renderWasteLedger(data);
+    renderWorkflows(data);
+    renderUnvalued(data);
+  }
+
+  function showLoadError(message) {
+    const box = document.getElementById('load-error');
+    box.textContent = message;
+    box.hidden = false;
+  }
+
+  fetch('data/firm_data.json')
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    })
+    .then(render)
+    .catch(() => {
+      showLoadError(
+        'Could not load data/firm_data.json. Serve the demo/ directory over HTTP (for example: python3 -m http.server) and reload — browsers block local file fetches.');
+    });
+})();
