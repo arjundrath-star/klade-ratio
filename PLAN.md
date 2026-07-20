@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** scaffold + plan resequence, merged to main as project baseline
-- **Current:** data generation (`prompts/data.md`, running in a separate build session)
-- **Next:** repo-session review of the data commit against DATA_SPEC.md, then the dashboard build (`prompts/dashboard.md`, Fable session)
-- **Awaiting review:** nothing — the data commit lands here next
+- **Last completed:** data generation (`firm_data.json` + `validate.py` on `claude/execute-prompts-data-jxwl02`); repo-session review found 3 blocking findings — METHODOLOGY §5 low-n violation (diligence memos priced at n=47), off-scale trend arrays (lp-reporting, legal-review), seat arithmetic not recomputable from rate card — plus validator gaps
+- **Current:** data fix pass (`prompts/data-fix.md`, on the data branch); data branch NOT merged to main until it passes re-review
+- **Next:** re-review of fixed data → merge data branch to main → dashboard build (`prompts/dashboard.md`, Fable session)
+- **Awaiting review:** the data-fix commit
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
