@@ -1,0 +1,80 @@
+# DATA_SPEC.md — `demo/data/firm_data.json`
+
+Fictional demo customer: **Meridian Ridge Capital** — growth-stage venture fund, ~60 people (28 investment, 12 platform/portfolio support, 20 ops/finance/IR), Boston. Observation window: 90 days (Apr 15 – Jul 14, 2026). All figures fictional; internally consistent is the requirement.
+
+The schema is sector-agnostic: nothing outside `firm` and workflow `name`/`output_unit` strings is VC-specific. Swapping the JSON must re-render the dashboard for an insurer or law firm with zero code changes.
+
+## Top-level shape
+
+```json
+{
+  "meta": { "schema_version": "0.1", "methodology_version": "0.1",
+            "window": {"start": "2026-04-15", "end": "2026-07-14", "days": 90},
+            "demo": true, "demo_notice": "Demonstration data — Meridian Ridge Capital is fictional" },
+  "firm": { "name": "Meridian Ridge Capital", "type": "Growth-stage venture fund",
+            "headcount": 60, "location": "Boston, MA" },
+  "spend_summary": { "total_usd": 0, "by_provider": [], "by_model_tier": [],
+                     "seats": {"provisioned": 0, "active": 0, "monthly_cost_usd": 0} },
+  "workflows": [ /* 8 entries, shape below */ ],
+  "waste_findings": [ /* 4 entries, shape below */ ],
+  "benchmark": { "peer_set_label": "Professional-services funds, 40–150 seats", "n": 11,
+                 "disclosure": "Early benchmark; weight accordingly" },
+  "unvalued": [ /* workflows reported without ratios */ ]
+}
+```
+
+## Workflow entry
+
+```json
+{
+  "id": "wf-diligence-memos",
+  "name": "Diligence memo drafting",
+  "team": "Investment",
+  "output_unit": "memos completed",
+  "system_of_record": "DealCloud",
+  "window_output_count": 47,
+  "baseline_output_count": 31,
+  "spend": { "tokens_in_m": 0, "tokens_out_m": 0, "inference_usd": 0,
+             "seat_alloc_usd": 0, "fully_loaded_usd": 0,
+             "by_tier": [{"tier": "frontier", "usd": 0}, {"tier": "mid", "usd": 0}, {"tier": "small", "usd": 0}] },
+  "tier1_waste_usd": 0,
+  "tier2": { "cost_per_output_usd": 0, "baseline_cost_per_output_usd": 0,
+             "benchmark_percentile": 0, "vs_baseline_multiple": 0 },
+  "tier3": { "priced": true, "attribution_method": "pre-adoption baseline, trend-adjusted",
+             "ratio_low": 0, "ratio_high": 0, "assumptions": ["..."] },
+  "trend_weekly_cost_per_output": [ /* 13 numbers, sparkline */ ],
+  "notes": ""
+}
+```
+
+## The 8 workflows
+
+| id | name | output_unit | system_of_record | tier3 priced? |
+|---|---|---|---|---|
+| wf-deal-screening | Deal screening | deals screened | Affinity | no (Tier 2 only) |
+| wf-diligence-memos | Diligence memo drafting | memos completed | DealCloud | yes (proxy: analyst-hour rate) |
+| wf-market-research | Market research briefs | briefs delivered | shared drive index | no (Tier 2 only) |
+| wf-lp-reporting | LP reporting | reports issued | fund admin portal | yes (admin fee-linked) |
+| wf-portfolio-support | Portfolio support requests | requests resolved | Linear | no (Tier 2 only) |
+| wf-legal-review | Legal document review | documents reviewed | Ironclad | yes (external counsel rate delta) |
+| wf-ic-prep | IC meeting prep | IC packets | board portal | no (Tier 2 only) |
+| wf-sourcing-outreach | Sourcing outreach | qualified responses | Affinity | no (Tier 2 only) |
+
+Plus `unvalued`: ["Partner thesis writing", "Internal dashboards"] — spend reported, no ratio, with the standing METHODOLOGY §6.5 language.
+
+## The 4 planted waste findings (Tier 1)
+
+1. **Tier mismatch** — frontier-model tokens on deal-screening classification with a defined mid-tier policy equivalent. ~$3.8k/quarter. Status: remediable via routing policy.
+2. **Runaway agent** — a sourcing-outreach agent loop retried enrichment 11k times over one weekend. ~$2.1k one-time + recurrence risk. Status: step-budget fix.
+3. **Duplicate scheduled inference** — market-research brief job running against both providers nightly, one output unconsumed. ~$1.9k/quarter.
+4. **Idle seats** — 9 of 74 provisioned seats with zero usage in window. ~$2.4k/quarter.
+
+Total Tier 1: ~$10.2k against ~$61k quarterly fully-loaded spend — material but believable (≈17%), and consistent with the "verified savings ÷ fee ≥ 4×" narrative at a notional mid-market fee.
+
+## Consistency requirements (the gate)
+
+- `fully_loaded_usd` per workflow = inference + seat allocation; workflow spends sum to `spend_summary.total_usd` (± rounding)
+- Every `tier2` and `tier3` value recomputes from the raw fields in the same entry
+- `ratio_low < ratio_high`; ranges plausible (0.4×–6× band across workflows; include at least one workflow *below* 1.0× — a ratio that only ever flatters is not credible)
+- Trend arrays: 13 weekly points, mild noise, direction consistent with the narrative (2–3 improving, 1 worsening)
+- All model-tier pricing consistent with one internal fictional rate card (do not copy real provider price lists)
