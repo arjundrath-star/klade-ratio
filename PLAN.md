@@ -4,7 +4,7 @@
 
 Maintained by the repo session; updated in every commit it makes.
 
-- **Last completed:** scaffold + plan resequence
+- **Last completed:** scaffold + plan resequence, merged to main as project baseline
 - **Current:** data generation (`prompts/data.md`, running in a separate build session)
 - **Next:** repo-session review of the data commit against DATA_SPEC.md, then the dashboard build (`prompts/dashboard.md`, Fable session)
 - **Awaiting review:** nothing — the data commit lands here next
