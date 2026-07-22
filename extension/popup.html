@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Klade self-measurement</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="popup">
+  <header class="popup-head">
+    <p class="brand">Klade <span class="brand-sub">self-measurement</span></p>
+  </header>
+
+  <section aria-labelledby="active-cls-label">
+    <label id="active-cls-label" class="field-label" for="active-cls">Active workflow class</label>
+    <select id="active-cls"></select>
+    <p class="hint">AI events observed on claude.ai and chatgpt.com are stamped with this class.</p>
+  </section>
+
+  <section aria-labelledby="log-label">
+    <p id="log-label" class="field-label">Log a counted output</p>
+    <div id="log-buttons"></div>
+    <p id="log-status" class="hint" role="status"></p>
+  </section>
+
+  <p class="popup-foot">
+    <button id="open-dashboard" class="linklike">Open dashboard</button>
+  </p>
+  <p class="marker">self-measured · unverified · methodology v0.1-pilot</p>
+
+  <script src="schema.js"></script>
+  <script src="outputs.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

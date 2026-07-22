@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klade — self-measurement dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="brand">Klade <span class="brand-sub">individual efficiency — pilot instrument</span></p>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#tier1">Tier 1</a>
+        <a href="#tier2">Tier 2</a>
+        <a href="#tier3">Tier 3</a>
+        <a href="#gate">Volume gate</a>
+        <a href="#classes">Classes</a>
+        <a href="#export">Export</a>
+        <a href="#methodology">Methodology &amp; limitations</a>
+      </nav>
+      <p class="marker">self-measured · unverified · methodology v0.1-pilot</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="engagement-head">
+      <h1>Your AI efficiency, measured on yourself</h1>
+      <p class="engagement-meta" id="window-meta">No observations yet. Use claude.ai or chatgpt.com with the extension installed, and log outputs from the popup.</p>
+    </div>
+
+    <section class="section" aria-labelledby="obs-h">
+      <h2 id="obs-h">Observation summary</h2>
+      <p class="section-intro">Everything below is computed locally from derived event records. Token counts are estimated at 4 characters per token; dollars price those estimates at the rate card in the methodology section. No figure on this page is metered spend.</p>
+      <div class="stat-grid" id="obs-stats"></div>
+      <div class="table-scroll">
+        <table class="mini" id="surface-table">
+          <caption>Observed by surface (estimated)</caption>
+          <thead>
+            <tr><th scope="col">Surface</th><th scope="col" class="num">Events</th><th scope="col" class="num">Est. input tokens</th><th scope="col" class="num">Est. output tokens</th><th scope="col" class="num">Est. cost</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="tier1" aria-labelledby="tier1-h">
+      <h2 id="tier1-h"><span class="tier-tag">Tier 1</span>Estimated waste ledger</h2>
+      <p class="section-intro">Waste findings from observed events, priced from estimated tokens. Unlike an enterprise audit's Tier 1 — arithmetic on metered telemetry — every figure here is an estimate and says so.</p>
+      <div class="table-scroll">
+        <table id="tier1-table">
+          <thead>
+            <tr><th scope="col">Finding</th><th scope="col">Workflow class</th><th scope="col" class="num">Incidents</th><th scope="col" class="num">Est. waste</th></tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <ol class="footnotes" id="tier1-notes"></ol>
+    </section>
+
+    <section class="section" id="tier2" aria-labelledby="tier2-h">
+      <h2 id="tier2-h"><span class="tier-tag">Tier 2</span>Estimated cost per counted output vs. your own trailing baseline</h2>
+      <p class="section-intro">Weekly estimated cost per counted output for each workflow class past the volume gate, compared against the mean of your prior weeks. No dollar value is assigned to the output itself. Cohort comparison is not part of this build — there is no backend and no one else's numbers here.</p>
+      <div id="tier2-body"></div>
+    </section>
+
+    <section class="section" id="tier3" aria-labelledby="tier3-h">
+      <h2 id="tier3-h"><span class="tier-tag">Tier 3</span>Value ratio — only where your output is priced</h2>
+      <p class="section-intro">Rendered only for workflow classes past the volume gate with a configured pricing source (billable hours by task code, freelance invoices, commission-bearing sales). Most pilot users will have no Tier 3; that is correct behavior, not a failure.</p>
+      <div id="tier3-body"></div>
+    </section>
+
+    <section class="section" id="gate" aria-labelledby="gate-h">
+      <h2 id="gate-h">Volume gate</h2>
+      <p class="section-intro">No ratio is issued below minimum observation: ≥30 calendar days spanning ≥15 active days, and ≥30 counted outputs in the workflow class. A short burst of efficient work does not earn a ratio; that is the point of the gate.</p>
+      <div class="table-scroll">
+        <table id="gate-table">
+          <thead>
+            <tr><th scope="col">Workflow class</th><th scope="col" class="num">Calendar days</th><th scope="col" class="num">Active days</th><th scope="col" class="num">Counted outputs</th><th scope="col">Status</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="classes" aria-labelledby="classes-h">
+      <h2 id="classes-h">Workflow classes</h2>
+      <p class="section-intro">The unit of analysis is the person-workflow-class: you, doing one repeatable class of work. There is no composite person score anywhere in this instrument. AI events are stamped with the active class set in the popup; outputs are logged per class.</p>
+      <div class="table-scroll">
+        <table id="classes-table">
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">Output unit</th><th scope="col">Pricing source (Tier 3)</th><th scope="col" class="num">Unit price</th><th scope="col"></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <form id="add-class-form" class="settings-form">
+        <div class="field">
+          <label class="field-label" for="new-label">New class label</label>
+          <input id="new-label" type="text" maxlength="40" required placeholder="Diligence memo drafting">
+        </div>
+        <div class="field">
+          <label class="field-label" for="new-unit">Output unit</label>
+          <input id="new-unit" type="text" maxlength="24" required placeholder="memo">
+        </div>
+        <button type="submit">Add class</button>
+      </form>
+      <form id="price-form" class="settings-form">
+        <div class="field">
+          <label class="field-label" for="price-cls">Set pricing source for class</label>
+          <select id="price-cls"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="price-source">Source (named on the figure)</label>
+          <input id="price-source" type="text" maxlength="80" placeholder="billable hours @ task code 214">
+        </div>
+        <div class="field">
+          <label class="field-label" for="price-usd">Price per unit, USD</label>
+          <input id="price-usd" type="number" min="0.01" step="0.01" placeholder="350">
+        </div>
+        <button type="submit">Set pricing</button>
+        <button type="button" id="clear-price">Clear pricing</button>
+      </form>
+      <p class="hint" id="settings-status" role="status"></p>
+    </section>
+
+    <section class="section" id="export" aria-labelledby="export-h">
+      <h2 id="export-h">Export &amp; inspect</h2>
+      <p class="section-intro">Nothing leaves this browser on its own. Export is user-triggered, and the full JSON is rendered here for inspection before any file is written. The export re-validates every record against the storage schema and carries the unverified label in its manifest block.</p>
+      <p><button id="prepare-export">Prepare export</button></p>
+      <div id="export-view" hidden>
+        <pre id="export-json"></pre>
+        <p><button id="write-export">Write file</button> <span class="hint">Writes the JSON above, exactly as shown, to a local download.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="methodology" aria-labelledby="method-h">
+      <h2 id="method-h">Methodology &amp; limitations</h2>
+
+      <h3>What this instrument is</h3>
+      <p>A Stage 1 self-measurement pilot (EXTENSION.md): you install it on yourself, you see only your own numbers, and the storage schema cannot hold prompt or completion text — enforced by a validation function on every write, not by policy. The extension makes zero network requests. It exists to answer one question: can an individual Klade Ratio be measured honestly enough to become a verified credential later? Nothing here is that credential.</p>
+
+      <h3>Standing limitations</h3>
+      <ol class="limitations">
+        <li>Self-measured means unverified. Nothing here is a credential; Stage 3 exists for that.</li>
+        <li>Coverage: the extension sees browser AI use only. API, IDE, and native-app usage is invisible until imported (Claude Code OTel export, provider usage exports — the <code>klade-audit</code>/Collector core is the natural import path).</li>
+        <li>Token counts and costs are estimates, not metered spend.</li>
+        <li>Output counting is partly self-reported in v0 and therefore gameable; the volume gate and labels mitigate this, they do not eliminate it.</li>
+        <li>Output counts measure throughput, not quality (METHODOLOGY §6.1).</li>
+        <li>A measured tool can flatter its own measurement; only Stage 3 verification addresses this.</li>
+      </ol>
+      <p>The full inventory of every estimate and heuristic in this build, with its mechanism, is in <code>LIMITS.md</code> in the extension source.</p>
+
+      <h3>Thresholds in effect</h3>
+      <div class="table-scroll">
+        <table class="mini" id="thresholds-table">
+          <thead>
+            <tr><th scope="col">Threshold</th><th scope="col" class="num">Value</th><th scope="col">Unit</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Rate card</h3>
+      <p class="section-intro" id="ratecard-meta"></p>
+      <div class="table-scroll">
+        <table class="mini" id="ratecard-table">
+          <thead>
+            <tr><th scope="col">Tier</th><th scope="col" class="num">Input, $/1M tokens</th><th scope="col" class="num">Output, $/1M tokens</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p>Klade self-measurement extension v0.1.0 · methodology v0.1-pilot · derived data only, stored in <code>chrome.storage.local</code>, deletable by removing the extension.</p>
+      <p>self-measured · unverified · methodology v0.1-pilot</p>
+    </div>
+  </footer>
+
+  <script src="schema.js"></script>
+  <script src="metrics/signatures.js"></script>
+  <script src="metrics/ratecard.js"></script>
+  <script src="metrics/engine.js"></script>
+  <script src="outputs.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

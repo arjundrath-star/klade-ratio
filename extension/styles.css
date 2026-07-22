@@ -1,0 +1,518 @@
+/* Klade self-measurement extension — single stylesheet, no framework.
+ * Same design system as the demo dashboard: near-white surface, near-black
+ * ink, one accent, semantic red/green for waste/savings only. */
+
+:root {
+  --surface: #fafaf9;
+  --panel: #ffffff;
+  --ink: #191b1e;
+  --ink-2: #55595f;
+  --ink-3: #83888f;
+  --rule: #e2e3e4;
+  --rule-strong: #c4c7ca;
+  --accent: #1b3d8f;
+  --red: #a11a1a;
+  --green: #1e6b34;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--s-6);
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Masthead — sticky, carries the persistent unverified marker */
+
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(250, 250, 249, 0.97);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.masthead-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--s-3) var(--s-6);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-6);
+  flex-wrap: wrap;
+}
+
+.brand {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-weight: 400;
+  color: var(--ink-2);
+  margin-left: var(--s-2);
+}
+
+.site-nav {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  font-size: 13px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.marker {
+  margin: 0 0 0 auto;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+
+/* Page head */
+
+.engagement-head {
+  padding: var(--s-8) 0 var(--s-4);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.engagement-head h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.engagement-meta {
+  margin: var(--s-1) 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+/* Sections */
+
+.section {
+  margin: var(--s-12) 0;
+  scroll-margin-top: var(--s-16);
+}
+
+.section h2 {
+  margin: 0 0 var(--s-2);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.section h3 {
+  margin: var(--s-6) 0 var(--s-2);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.section-intro,
+.section p {
+  margin: 0 0 var(--s-4);
+  max-width: 76ch;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.tier-tag {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-right: var(--s-2);
+  padding: 1px var(--s-2);
+  border: 1px solid var(--rule-strong);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Headline figures */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-6);
+  margin: var(--s-6) 0;
+}
+
+.stat {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-3);
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.stat-value {
+  margin: var(--s-1) 0 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.stat-value.neg {
+  color: var(--red);
+}
+
+.stat-sub {
+  margin: var(--s-1) 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Tables */
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--panel);
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: var(--s-2) var(--s-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+thead th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--ink);
+  background: var(--panel);
+}
+
+.num {
+  text-align: right;
+}
+
+tfoot td,
+tfoot th {
+  border-top: 3px double var(--ink);
+  border-bottom: none;
+  font-weight: 650;
+}
+
+.waste-amount {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--ink-3);
+}
+
+.mini caption {
+  padding-bottom: var(--s-2);
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+/* Footnotes */
+
+.footnotes {
+  margin: var(--s-3) 0 0;
+  padding-left: 1.4em;
+  font-size: 12px;
+  color: var(--ink-2);
+  max-width: 90ch;
+}
+
+.footnotes li {
+  margin: var(--s-1) 0;
+}
+
+/* Tier 2 blocks */
+
+.tier2-block {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-3);
+  margin: var(--s-6) 0;
+}
+
+.tier2-figures {
+  margin: 0 0 var(--s-2);
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.delta-good {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.delta-bad {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.spark.trend polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.spark.trend circle {
+  fill: var(--accent);
+}
+
+.spark-baseline {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.detail-source {
+  margin: var(--s-2) 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* Tier 3 blocks */
+
+.tier3-block {
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-3);
+  margin: var(--s-6) 0;
+}
+
+.ratio-figure {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tier3-block .marker {
+  margin: var(--s-2) 0 0;
+}
+
+/* Limitations */
+
+.limitations {
+  margin: var(--s-2) 0 var(--s-4);
+  padding-left: 1.4em;
+  max-width: 76ch;
+  font-size: 13.5px;
+}
+
+.limitations li {
+  margin: var(--s-2) 0;
+}
+
+/* Forms */
+
+.settings-form {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin: var(--s-4) 0 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+input,
+select {
+  padding: var(--s-1) var(--s-2);
+  border: 1px solid var(--rule-strong);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+}
+
+button {
+  padding: var(--s-1) var(--s-3);
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--surface);
+}
+
+button:disabled {
+  border-color: var(--rule-strong);
+  color: var(--ink-3);
+  cursor: default;
+}
+
+button.linklike {
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 400;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hint {
+  margin: var(--s-2) 0 0;
+  font-size: 12px;
+  color: var(--ink-3);
+  max-width: 76ch;
+}
+
+/* Export */
+
+#export-json {
+  max-height: 420px;
+  overflow: auto;
+  margin: var(--s-4) 0;
+  padding: var(--s-3);
+  border: 1px solid var(--rule-strong);
+  background: var(--panel);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+/* Footer */
+
+.site-footer {
+  margin-top: var(--s-16);
+  border-top: 1px solid var(--rule-strong);
+}
+
+.site-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-6) var(--s-12);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.site-footer p {
+  margin: 0 0 var(--s-1);
+}
+
+/* Popup */
+
+body.popup {
+  width: 340px;
+  padding: var(--s-4);
+}
+
+body.popup section {
+  margin: var(--s-4) 0;
+}
+
+.popup-head {
+  border-bottom: 1px solid var(--rule-strong);
+  padding-bottom: var(--s-2);
+}
+
+#active-cls {
+  width: 100%;
+  margin-top: var(--s-1);
+}
+
+#log-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin-top: var(--s-1);
+}
+
+.log-btn {
+  text-align: left;
+}
+
+.popup-foot {
+  margin: var(--s-4) 0 var(--s-2);
+}
+
+body.popup .marker {
+  margin: 0;
+}

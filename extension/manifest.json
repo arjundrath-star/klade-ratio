@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Klade self-measurement (pilot)",
+  "version": "0.1.0",
+  "description": "Measures your own AI efficiency locally. Derived numbers only; nothing leaves the browser except a user-triggered, inspected export. self-measured, unverified, methodology v0.1-pilot.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Klade self-measurement"
+  },
+  "options_ui": {
+    "page": "dashboard.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": [
+        "schema.js",
+        "metrics/signatures.js",
+        "metrics/ratecard.js",
+        "surfaces/capture.js",
+        "surfaces/claude.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": [
+        "schema.js",
+        "metrics/signatures.js",
+        "metrics/ratecard.js",
+        "surfaces/capture.js",
+        "surfaces/chatgpt.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
