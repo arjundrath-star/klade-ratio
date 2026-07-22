@@ -1,0 +1,596 @@
+{
+  "meta": {
+    "schema_version": "0.1",
+    "methodology_version": "0.1",
+    "window": {
+      "start": "2026-04-15",
+      "end": "2026-07-14",
+      "days": 90
+    },
+    "demo": true,
+    "demo_notice": "Demonstration data \u2014 Meridian Ridge Capital is fictional"
+  },
+  "firm": {
+    "name": "Meridian Ridge Capital",
+    "type": "Growth-stage venture fund",
+    "headcount": 60,
+    "location": "Boston, MA"
+  },
+  "rate_card": {
+    "note": "Internal fictional rate card for demo purposes only; not sourced from any real provider price list.",
+    "currency": "USD",
+    "per_million_tokens": {
+      "frontier": {
+        "in": 12.0,
+        "out": 60.0
+      },
+      "mid": {
+        "in": 2.5,
+        "out": 12.0
+      },
+      "small": {
+        "in": 0.4,
+        "out": 1.6
+      }
+    },
+    "seat_monthly_usd": 58.0
+  },
+  "spend_summary": {
+    "total_usd": 60130.03,
+    "by_provider": [
+      {
+        "provider": "Anthropic Enterprise",
+        "usd": 34510.02,
+        "inference_usd": 27550.02,
+        "seats_usd": 6960.0
+      },
+      {
+        "provider": "OpenAI (per-user consumption)",
+        "usd": 18300.01,
+        "inference_usd": 13950.01,
+        "seats_usd": 4350.0
+      },
+      {
+        "provider": "Other metered providers",
+        "usd": 7320.0,
+        "inference_usd": 7320.0,
+        "seats_usd": 0.0
+      }
+    ],
+    "by_model_tier": [
+      {
+        "tier": "frontier",
+        "usd": 19772.1
+      },
+      {
+        "tier": "mid",
+        "usd": 21022.93
+      },
+      {
+        "tier": "small",
+        "usd": 8025.0
+      }
+    ],
+    "seats": {
+      "provisioned": 74,
+      "active": 65,
+      "monthly_cost_usd": 58.0
+    }
+  },
+  "workflows": [
+    {
+      "id": "wf-deal-screening",
+      "name": "Deal screening",
+      "team": "Investment",
+      "output_unit": "deals screened",
+      "system_of_record": "Affinity",
+      "window_output_count": 612,
+      "baseline_output_count": 540,
+      "spend": {
+        "tokens_in_m": 1860.756,
+        "tokens_out_m": 465.189,
+        "inference_usd": 7460.03,
+        "seat_alloc_usd": 1740.0,
+        "fully_loaded_usd": 9200.03,
+        "by_tier": [
+          {
+            "tier": "frontier",
+            "usd": 4772.09
+          },
+          {
+            "tier": "mid",
+            "usd": 1568.94
+          },
+          {
+            "tier": "small",
+            "usd": 1119.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 3800.0,
+      "tier2": {
+        "cost_per_output_usd": 15.03,
+        "baseline_cost_per_output_usd": 17.4,
+        "benchmark_percentile": 72,
+        "vs_baseline_multiple": 1.16
+      },
+      "tier3": {
+        "priced": false
+      },
+      "trend_weekly_cost_per_output": [
+        19.22,
+        18.865,
+        18.58,
+        18.205,
+        17.91,
+        17.575,
+        17.22,
+        16.945,
+        16.59,
+        16.285,
+        15.93,
+        15.655,
+        15.29
+      ],
+      "notes": "Frontier-tier tokens used for routine classification with a defined mid-tier policy equivalent; see waste finding wf-001."
+    },
+    {
+      "id": "wf-diligence-memos",
+      "name": "Diligence memo drafting",
+      "team": "Investment",
+      "output_unit": "memos completed",
+      "system_of_record": "DealCloud",
+      "window_output_count": 53,
+      "baseline_output_count": 36,
+      "spend": {
+        "tokens_in_m": 663.488,
+        "tokens_out_m": 165.872,
+        "inference_usd": 9064.0,
+        "seat_alloc_usd": 1914.0,
+        "fully_loaded_usd": 10978.0,
+        "by_tier": [
+          {
+            "tier": "frontier",
+            "usd": 6800.0
+          },
+          {
+            "tier": "mid",
+            "usd": 2264.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 0.0,
+      "tier2": {
+        "cost_per_output_usd": 207.13,
+        "baseline_cost_per_output_usd": 214.0,
+        "benchmark_percentile": 81,
+        "vs_baseline_multiple": 1.03
+      },
+      "tier3": {
+        "priced": true,
+        "attribution_method": "pre-adoption baseline, trend-adjusted",
+        "ratio_low": 1.5,
+        "ratio_high": 4.8,
+        "attributable_output_usd_low": 17000.0,
+        "attributable_output_usd_high": 53000.0,
+        "assumptions": [
+          "Priced output proxied at fully-loaded analyst-hour rate ($185/hr) for memo drafting time.",
+          "Baseline hours-per-memo drawn from the 12 months prior to AI adoption, trend-adjusted for headcount.",
+          "Conservative bound assumes only incremental memo throughput above baseline counts as attributable; neutral bound counts all memos in-window."
+        ]
+      },
+      "trend_weekly_cost_per_output": [
+        226.4,
+        222.1,
+        219.8,
+        215.2,
+        212.9,
+        208.3,
+        206.1,
+        202.7,
+        199.4,
+        196.8,
+        193.1,
+        190.6,
+        187.9
+      ],
+      "notes": "Output count n=53 exceeds the METHODOLOGY \u00a75 minimum of 50 units; reported with a priced Tier 3 range."
+    },
+    {
+      "id": "wf-market-research",
+      "name": "Market research briefs",
+      "team": "Investment",
+      "output_unit": "briefs delivered",
+      "system_of_record": "shared drive index",
+      "window_output_count": 138,
+      "baseline_output_count": 122,
+      "spend": {
+        "tokens_in_m": 3135.909,
+        "tokens_out_m": 783.977,
+        "inference_usd": 5756.0,
+        "seat_alloc_usd": 1044.0,
+        "fully_loaded_usd": 6800.0,
+        "by_tier": [
+          {
+            "tier": "mid",
+            "usd": 3800.0
+          },
+          {
+            "tier": "small",
+            "usd": 1956.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 1900.0,
+      "tier2": {
+        "cost_per_output_usd": 49.28,
+        "baseline_cost_per_output_usd": 58.0,
+        "benchmark_percentile": 64,
+        "vs_baseline_multiple": 1.18
+      },
+      "tier3": {
+        "priced": false
+      },
+      "trend_weekly_cost_per_output": [
+        50.21,
+        50.2,
+        50.18,
+        50.22,
+        50.21,
+        50.19,
+        50.2,
+        50.22,
+        50.19,
+        50.18,
+        50.21,
+        50.2,
+        50.19
+      ],
+      "notes": "Nightly brief-generation job runs against two providers in parallel; one output stream is unconsumed. See waste finding wf-003."
+    },
+    {
+      "id": "wf-lp-reporting",
+      "name": "LP reporting",
+      "team": "Ops/Finance/IR",
+      "output_unit": "reports issued",
+      "system_of_record": "fund admin portal",
+      "window_output_count": 64,
+      "baseline_output_count": 58,
+      "spend": {
+        "tokens_in_m": 629.064,
+        "tokens_out_m": 157.266,
+        "inference_usd": 6008.02,
+        "seat_alloc_usd": 1218.0,
+        "fully_loaded_usd": 7226.02,
+        "by_tier": [
+          {
+            "tier": "frontier",
+            "usd": 3200.03
+          },
+          {
+            "tier": "mid",
+            "usd": 2807.99
+          }
+        ]
+      },
+      "tier1_waste_usd": 0.0,
+      "tier2": {
+        "cost_per_output_usd": 112.91,
+        "baseline_cost_per_output_usd": 92.0,
+        "benchmark_percentile": 38,
+        "vs_baseline_multiple": 0.81
+      },
+      "tier3": {
+        "priced": true,
+        "attribution_method": "benchmark counterfactual",
+        "ratio_low": 0.7,
+        "ratio_high": 1.1,
+        "attributable_output_usd_low": 5060.0,
+        "attributable_output_usd_high": 7950.0,
+        "assumptions": [
+          "Priced output proxied at the admin fee attributable to reporting cycle time.",
+          "No matched non-AI comparison group exists inside the fund; benchmark counterfactual used, flagged lowest confidence per METHODOLOGY \u00a73.",
+          "Conservative bound assumes fee attribution is flat despite adoption; neutral bound assumes full benchmark-implied fee delta."
+        ]
+      },
+      "trend_weekly_cost_per_output": [
+        103.2,
+        104.9,
+        106.7,
+        108.3,
+        110.1,
+        111.8,
+        113.4,
+        115.2,
+        116.9,
+        118.6,
+        120.3,
+        122.1,
+        123.8
+      ],
+      "notes": "Workflow is early-stage on AI adoption; cost per output has worsened over the window, and the range brackets a sub-1.0x outcome. Reported as-is, not smoothed."
+    },
+    {
+      "id": "wf-portfolio-support",
+      "name": "Portfolio support requests",
+      "team": "Platform",
+      "output_unit": "requests resolved",
+      "system_of_record": "Linear",
+      "window_output_count": 410,
+      "baseline_output_count": 365,
+      "spend": {
+        "tokens_in_m": 2067.5,
+        "tokens_out_m": 516.875,
+        "inference_usd": 3534.0,
+        "seat_alloc_usd": 1566.0,
+        "fully_loaded_usd": 5100.0,
+        "by_tier": [
+          {
+            "tier": "mid",
+            "usd": 2200.0
+          },
+          {
+            "tier": "small",
+            "usd": 1334.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 0.0,
+      "tier2": {
+        "cost_per_output_usd": 12.44,
+        "baseline_cost_per_output_usd": 15.1,
+        "benchmark_percentile": 69,
+        "vs_baseline_multiple": 1.21
+      },
+      "tier3": {
+        "priced": false
+      },
+      "trend_weekly_cost_per_output": [
+        12.32,
+        12.37,
+        12.34,
+        12.36,
+        12.33,
+        12.38,
+        12.34,
+        12.35,
+        12.37,
+        12.32,
+        12.36,
+        12.34,
+        12.37
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wf-legal-review",
+      "name": "Legal document review",
+      "team": "Ops/Finance/IR",
+      "output_unit": "documents reviewed",
+      "system_of_record": "Ironclad",
+      "window_output_count": 96,
+      "baseline_output_count": 71,
+      "spend": {
+        "tokens_in_m": 672.821,
+        "tokens_out_m": 168.205,
+        "inference_usd": 7681.98,
+        "seat_alloc_usd": 1044.0,
+        "fully_loaded_usd": 8725.98,
+        "by_tier": [
+          {
+            "tier": "frontier",
+            "usd": 4999.98
+          },
+          {
+            "tier": "mid",
+            "usd": 2682.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 0.0,
+      "tier2": {
+        "cost_per_output_usd": 90.9,
+        "baseline_cost_per_output_usd": 340.0,
+        "benchmark_percentile": 77,
+        "vs_baseline_multiple": 3.74
+      },
+      "tier3": {
+        "priced": true,
+        "attribution_method": "matched non-AI comparison group within the same org",
+        "ratio_low": 3.2,
+        "ratio_high": 5.8,
+        "attributable_output_usd_low": 27920.0,
+        "attributable_output_usd_high": 50610.0,
+        "assumptions": [
+          "Priced output proxied at the external-counsel hourly rate delta for equivalent first-pass review ($410/hr blended).",
+          "Matched comparison group: documents routed to outside counsel for first-pass review in the same window.",
+          "Conservative bound applies the comparison group's median rate; neutral bound applies its 75th-percentile rate."
+        ]
+      },
+      "trend_weekly_cost_per_output": [
+        101.1,
+        99.4,
+        97.8,
+        96.0,
+        94.3,
+        92.7,
+        90.9,
+        89.2,
+        87.6,
+        85.9,
+        84.2,
+        82.5,
+        80.8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "wf-ic-prep",
+      "name": "IC meeting prep",
+      "team": "Investment",
+      "output_unit": "IC packets",
+      "system_of_record": "board portal",
+      "window_output_count": 22,
+      "baseline_output_count": 19,
+      "spend": {
+        "tokens_in_m": 2044.318,
+        "tokens_out_m": 511.08,
+        "inference_usd": 3430.01,
+        "seat_alloc_usd": 870.0,
+        "fully_loaded_usd": 4300.01,
+        "by_tier": [
+          {
+            "tier": "mid",
+            "usd": 2100.01
+          },
+          {
+            "tier": "small",
+            "usd": 1330.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 0.0,
+      "tier2": {
+        "cost_per_output_usd": 195.46,
+        "baseline_cost_per_output_usd": 196.0,
+        "benchmark_percentile": 55,
+        "vs_baseline_multiple": 1.0
+      },
+      "tier3": {
+        "priced": false
+      },
+      "trend_weekly_cost_per_output": [
+        192.52,
+        192.49,
+        192.53,
+        192.48,
+        192.51,
+        192.5,
+        192.47,
+        192.52,
+        192.49,
+        192.51,
+        192.48,
+        192.53,
+        192.49
+      ],
+      "notes": "Output count below the n=50 minimum; reported Tier 1/Tier 2 only per METHODOLOGY \u00a75."
+    },
+    {
+      "id": "wf-sourcing-outreach",
+      "name": "Sourcing outreach",
+      "team": "Investment",
+      "output_unit": "qualified responses",
+      "system_of_record": "Affinity",
+      "window_output_count": 284,
+      "baseline_output_count": 251,
+      "spend": {
+        "tokens_in_m": 3512.045,
+        "tokens_out_m": 878.011,
+        "inference_usd": 5885.99,
+        "seat_alloc_usd": 1914.0,
+        "fully_loaded_usd": 7799.99,
+        "by_tier": [
+          {
+            "tier": "mid",
+            "usd": 3599.99
+          },
+          {
+            "tier": "small",
+            "usd": 2286.0
+          }
+        ]
+      },
+      "tier1_waste_usd": 2100.0,
+      "tier2": {
+        "cost_per_output_usd": 27.46,
+        "baseline_cost_per_output_usd": 34.0,
+        "benchmark_percentile": 61,
+        "vs_baseline_multiple": 1.24
+      },
+      "tier3": {
+        "priced": false
+      },
+      "trend_weekly_cost_per_output": [
+        29.17,
+        29.22,
+        29.19,
+        29.21,
+        29.18,
+        29.23,
+        29.19,
+        29.2,
+        29.22,
+        29.17,
+        29.21,
+        29.19,
+        29.22
+      ],
+      "notes": "An enrichment agent loop retried 11,000 times over a single weekend outside its step budget. See waste finding wf-002."
+    }
+  ],
+  "waste_findings": [
+    {
+      "id": "wf-001",
+      "type": "Tier mismatch",
+      "workflow_id": "wf-deal-screening",
+      "description": "Frontier-model tokens spent on deal-screening classification with a defined mid-tier policy equivalent, repriced at the mid-tier rate.",
+      "basis": {
+        "observed_frontier_usd": 4772.09,
+        "mid_equivalent_usd": 972.09,
+        "note": "amount_usd = observed_frontier_usd − mid_equivalent_usd, rounded to whole dollars. Frontier spend repriced at the rate card's blended mid-tier rate ($4.40/M vs $21.60/M frontier at the 4:1 in:out mix)."
+      },
+      "amount_usd": 3800.0,
+      "period": "quarterly",
+      "status": "Remediable via routing policy"
+    },
+    {
+      "id": "wf-002",
+      "type": "Runaway agent",
+      "workflow_id": "wf-sourcing-outreach",
+      "description": "A sourcing-outreach enrichment agent loop retried 11,000 times over one weekend, exceeding its step budget without terminal output.",
+      "amount_usd": 2100.0,
+      "period": "one-time",
+      "status": "Step-budget fix; recurrence risk until deployed"
+    },
+    {
+      "id": "wf-003",
+      "type": "Duplicate scheduled inference",
+      "workflow_id": "wf-market-research",
+      "description": "Market-research brief generation job runs nightly against both providers in parallel; one output stream is unconsumed.",
+      "amount_usd": 1900.0,
+      "period": "quarterly",
+      "status": "Remediable via job de-duplication"
+    },
+    {
+      "id": "wf-004",
+      "type": "Idle capacity",
+      "workflow_id": null,
+      "description": "9 of 74 provisioned seats show zero or de-minimis usage over the observation window.",
+      "amount_usd": 1566.0,
+      "period": "quarterly",
+      "status": "Remediable via seat reclamation"
+    }
+  ],
+  "benchmark": {
+    "peer_set_label": "Professional-services funds, 40–150 seats",
+    "n": 11,
+    "disclosure": "Early benchmark; weight accordingly"
+  },
+  "unvalued": [
+    {
+      "name": "Partner thesis writing",
+      "team": "Investment",
+      "reason": "Output is not counted in any system of record.",
+      "spend_usd": 2600.0,
+      "note": "Klade reports spend and refuses to guess value per METHODOLOGY \u00a76.5."
+    },
+    {
+      "name": "Internal dashboards",
+      "team": "Platform",
+      "reason": "Output is not counted in any system of record.",
+      "spend_usd": 1400.0,
+      "note": "Klade reports spend and refuses to guess value per METHODOLOGY \u00a76.5."
+    }
+  ]
+}
