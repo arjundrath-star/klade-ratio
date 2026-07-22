@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Methodology v0.1 — Klade</title>
+    <meta name="description" content="The Klade Ratio methodology, v0.1: definitions, the qualification test, the three confidence tiers, data handling, and stated limitations.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap">
+            <a class="wordmark" href="index.html">Klade</a>
+            <nav aria-label="Site">
+                <ul>
+                    <li><a href="methodology.html" aria-current="page">Methodology</a></li>
+                    <li><a href="mailto:audits@kladeai.com?subject=Sample%20report%20request">Sample report</a></li>
+                    <li><a href="mailto:audits@kladeai.com">Request an audit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <article class="doc">
+            <div class="wrap">
+                <header class="doc-head">
+                    <h1>The Klade Ratio — Methodology v0.1 (draft)</h1>
+                    <p class="doc-note">This document is written so that a skeptical CFO, auditor, or economist can attack it and find the limitations already stated. That is the point.</p>
+                </header>
+
+                <section aria-labelledby="m1">
+                    <h2 id="m1">1. Definitions</h2>
+                    <ul>
+                        <li><strong>Workflow:</strong> a repeatable unit of operational work whose output is recorded in a system of record (e.g., claims adjudication, diligence memo drafting, LP reporting, invoice reconciliation). The workflow is the <em>only</em> unit of analysis. Klade does not score prompts, sessions, or individuals.</li>
+                        <li><strong>Counted output:</strong> a discrete output unit logged by a system of record independent of Klade and independent of the AI tooling (claims processed, memos filed, deals screened, tickets closed, billable hours by task code).</li>
+                        <li><strong>Fully-loaded AI cost (denominator):</strong> metered inference spend (tokens × rate, per model tier) + seat licenses attributable to the workflow + directly attributable AI tooling. Sourced from provider admin APIs (Anthropic Enterprise Analytics, OpenAI per-user consumption) and invoices. Metadata only — Klade never accesses prompt or completion content.</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="m2">
+                    <h2 id="m2">2. Qualification test</h2>
+                    <p>A workflow is in scope if and only if its output is counted in a system of record. If not, Klade classifies the workflow as <strong>unvalued</strong> and reports its spend without a ratio. Klade will decline engagements where no workflows qualify. Software engineering workflows are excluded categorically (measured adequately by an existing owned category).</p>
+                </section>
+
+                <section aria-labelledby="m3">
+                    <h2 id="m3">3. The three tiers</h2>
+                    <p>Reported separately. Never blended into a single composite score.</p>
+
+                    <h3>Tier 1 — Hard waste (measured)</h3>
+                    <p>Observed, non-inferential dollars:</p>
+                    <ul>
+                        <li><strong>Tier mismatch:</strong> frontier-model tokens spent on tasks with a defined cheaper-tier policy equivalent (classification, extraction, routine drafting), priced at the rate delta</li>
+                        <li><strong>Redundant inference:</strong> near-duplicate calls, retry storms, recurring scheduled jobs producing unconsumed output</li>
+                        <li><strong>Runaway agents:</strong> agentic loops exceeding step/cost budgets without terminal output</li>
+                        <li><strong>Idle capacity:</strong> paid seats with zero or de-minimis usage over the observation window</li>
+                    </ul>
+                    <p>Tier 1 findings are arithmetic on observed telemetry. No attribution model is involved. They lead every report.</p>
+
+                    <h3>Tier 2 — Efficiency vs. benchmark (compared)</h3>
+                    <p>Cost per counted output unit, compared against (a) the customer’s own pre-AI or trailing baseline, and/or (b) the cross-company benchmark for the same workflow class. Because both sides of the comparison are ratios, no dollar value is ever assigned to the output itself. Reported as a percentile / multiple vs. baseline with the comparison set size disclosed.</p>
+
+                    <h3>Tier 3 — Value attribution (only where priced)</h3>
+                    <p>Only where the system of record <em>prices</em> the output (billable hours by task code, revenue-bearing claims, fee-bearing filings):</p>
+                    <p class="formula">Klade Ratio (workflow) = attributable priced output over window ÷ fully-loaded AI cost over window</p>
+                    <p><strong>Attribution rule:</strong> priced output is attributed via (in preference order): (1) matched non-AI comparison group within the same org; (2) the customer’s own pre-adoption baseline, trend-adjusted; (3) benchmark counterfactual, flagged as lowest confidence. Self-reported time savings are inadmissible.</p>
+                    <p><strong>Ranges, not points.</strong> Every Tier 3 ratio is reported as an interval (e.g., 3.2–4.6×) whose bounds are the attribution methods above applied conservatively vs. neutrally, with all assumptions enumerated in an appendix. A single-point score is not offered.</p>
+                </section>
+
+                <section aria-labelledby="m4">
+                    <h2 id="m4">4. Data sources &amp; handling</h2>
+                    <ul>
+                        <li>Provider admin APIs via customer-created, read-only, scoped keys (usage/cost endpoints only)</li>
+                        <li>Output exports from customer systems of record (counts, timestamps, task codes — content redacted at source where applicable)</li>
+                        <li>Structured intake interviews (week 1): used to <em>map</em> workflows to spend streams and output systems, never as measurement input</li>
+                        <li>Engagement runs inside Klade’s SOC 2-scoped environment; customer data destroyed at engagement close per contract; no client-side capture of any kind</li>
+                    </ul>
+                </section>
+
+                <section aria-labelledby="m5">
+                    <h2 id="m5">5. What the observation window must satisfy</h2>
+                    <p>Minimum 60 days of telemetry overlap between spend data and output data; workflows below a minimum output count (n &lt; 50 units in window) are reported Tier 1/Tier 2 only, flagged low-n.</p>
+                </section>
+
+                <section aria-labelledby="m6">
+                    <h2 id="m6">6. Stated limitations (standing section)</h2>
+                    <ol class="limitations">
+                        <li>Output counts measure throughput, not quality. Klade does not measure quality and does not claim to.</li>
+                        <li>Attribution in Tier 3 is a counterfactual estimate; the range brackets it, it does not eliminate it.</li>
+                        <li>Copilot/Microsoft estates expose aggregate-only telemetry by vendor policy; such estates receive Tier 1 (partial) and Tier 2 treatment only, disclosed as such.</li>
+                        <li>The benchmark’s power grows with rows; early benchmarks disclose n and should be weighted accordingly.</li>
+                        <li>Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.</li>
+                    </ol>
+                </section>
+
+                <section aria-labelledby="m7">
+                    <h2 id="m7">7. Individual-level measurement (policy)</h2>
+                    <p>Workflow/team level is the default and the product. Per-employee detail exists only as a separately contracted SKU inside enterprise engagements, contractually barred from compensation or termination use. No consumer self-upload scoring is offered: self-supplied session exports are unverifiable and gameable by the measured tool itself. A future verified-credential tier, issued only from enterprise telemetry during engagements, is a roadmap item, not a product.</p>
+                </section>
+
+                <section aria-labelledby="m8">
+                    <h2 id="m8">8. Versioning</h2>
+                    <p>The methodology is versioned; every audit report cites the version used. Changes are logged in CHANGELOG order here. Public release target: after first design-partner audits validate the mechanics.</p>
+                </section>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Klade · Boston/NYC · <a href="mailto:audits@kladeai.com">audits@kladeai.com</a> · © 2026</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Klade — AI efficiency audits</title>
+    <meta name="description" content="Klade measures what AI spend actually produces — fixed-price audits and a published efficiency ratio (the Klade Ratio) for operational work. The pen test for your AI spend.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="masthead">
+        <div class="wrap">
+            <a class="wordmark" href="index.html">Klade</a>
+            <nav aria-label="Site">
+                <ul>
+                    <li><a href="methodology.html">Methodology</a></li>
+                    <li><a href="mailto:audits@kladeai.com?subject=Sample%20report%20request">Sample report</a></li>
+                    <li><a href="mailto:audits@kladeai.com">Request an audit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="hero" aria-labelledby="hero-h">
+            <div class="wrap">
+                <h1 id="hero-h">Find out what your AI spend actually produced.</h1>
+                <p class="sub">Fixed-price AI efficiency audits and a published ratio — the Klade Ratio — for operational work. The pen test for your AI spend.</p>
+                <a class="cta" href="mailto:audits@kladeai.com">Request an audit</a>
+            </div>
+        </section>
+
+        <section aria-labelledby="problem-h">
+            <div class="wrap">
+                <span class="kicker">The problem</span>
+                <h2 id="problem-h">Every dollar of AI spend is tracked. None of it is connected to output.</h2>
+                <div class="stats">
+                    <div class="stat">
+                        <p class="stat-value">70–95%</p>
+                        <p class="stat-label">of enterprises cannot demonstrate AI ROI.</p>
+                        <p class="stat-source">MIT, PwC, Forrester, IBM, Gartner — five independent surveys.</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">#3</p>
+                        <p class="stat-label">“Determining AI value/ROI” ranks third among AI-spend challenges.</p>
+                        <p class="stat-source">State of FinOps 2026, n=1,192.</p>
+                    </div>
+                    <div class="stat">
+                        <p class="stat-value">0</p>
+                        <p class="stat-label">vendors in “AI value management,” the category Forrester named in June 2026.</p>
+                        <p class="stat-source">Forrester, June 2026.</p>
+                    </div>
+                </div>
+                <p class="note">Boards are demanding proof; budget freezes are following. The question “what did we get for it?” is now standardized — and there is no standardized answer.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="how-h">
+            <div class="wrap">
+                <span class="kicker">The engagement</span>
+                <h2 id="how-h">How the audit works</h2>
+                <ol class="steps">
+                    <li>
+                        <h3>Scoped, read-only access</h3>
+                        <p>You create read-only, scoped keys for your AI providers’ admin APIs — usage and cost endpoints only. Klade sees metadata: tokens, costs, timestamps, model tiers. Never prompt or completion content.</p>
+                    </li>
+                    <li>
+                        <h3>Outputs from your systems of record</h3>
+                        <p>Output exports — counts, timestamps, task codes — from the systems that already count your work. Content is redacted at source where applicable.</p>
+                    </li>
+                    <li>
+                        <h3>3–4 weeks, deliver-and-exit</h3>
+                        <p>Nothing is installed in your environment; no agents on employee machines. Week-one intake interviews map workflows to spend streams and output systems — they are never used as measurement input.</p>
+                    </li>
+                    <li>
+                        <h3>Findings, ratios, benchmark</h3>
+                        <p>Dollar-valued waste findings — measured, not modeled. A Klade Ratio per workflow, with stated ranges and confidence tiers. Peer benchmarking against the cross-company dataset.</p>
+                    </li>
+                </ol>
+                <p class="note">Every engagement runs inside Klade’s SOC 2-scoped environment. Customer data is destroyed at engagement close, per contract.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="ratio-h">
+            <div class="wrap">
+                <span class="kicker">The measurement</span>
+                <h2 id="ratio-h">The Klade Ratio</h2>
+                <p>The unit of analysis is the workflow — never the prompt, the session, or the person. Three confidence tiers, reported separately, never blended into a single composite score.</p>
+                <div class="table-scroll">
+                    <table>
+                        <caption>The three tiers, reported separately.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Tier</th>
+                                <th scope="col">What it measures</th>
+                                <th scope="col">How it is reported</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Tier 1 — Hard waste</th>
+                                <td>Observed dollars: wrong model tier for the task, redundant inference, runaway agents, idle seats.</td>
+                                <td>Measured $. Arithmetic on observed telemetry — no attribution model. Leads every report.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tier 2 — Efficiency vs. benchmark</th>
+                                <td>Cost per counted output unit vs. your own baseline and/or peers in the same workflow class. No dollar value is assigned to the output.</td>
+                                <td>Compared. Percentile or multiple vs. baseline, with the comparison set size disclosed.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tier 3 — Value attribution</th>
+                                <td>Market-priced output attributable to the workflow ÷ fully-loaded AI cost. Only where a system of record prices the output.</td>
+                                <td>Always a range, never a point, with the attribution method stated.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <caption>As a Tier 3 row appears in a report. Illustrative — not client data.</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Workflow</th>
+                                <th scope="col">Tier</th>
+                                <th scope="col" class="num">Klade Ratio</th>
+                                <th scope="col">Attribution basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Diligence memo drafting</th>
+                                <td>Tier 3</td>
+                                <td class="num">3.2–4.6×</td>
+                                <td>Pre-adoption baseline, trend-adjusted</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section aria-labelledby="refuse-h">
+            <div class="wrap">
+                <span class="kicker">The differentiation</span>
+                <h2 id="refuse-h">What we refuse to do</h2>
+                <p>We refuse to guess. Every incumbent ROI number is proprietary and mutually incomparable; ours is published, auditable, and bounded by these refusals.</p>
+                <ul class="refusals">
+                    <li>
+                        <strong>No dollar values on uncounted work.</strong>
+                        <p>Strategy memos and dashboards are listed as unvalued, not guessed at.</p>
+                    </li>
+                    <li>
+                        <strong>No per-person scoring in the product.</strong>
+                        <p>Measurement is workflow-level by default. Per-employee detail exists only as a contractually gated enterprise SKU, with no compensation or termination use.</p>
+                    </li>
+                    <li>
+                        <strong>No reading prompt or completion content.</strong>
+                        <p>Metadata only: tokens, costs, timestamps, model tiers.</p>
+                    </li>
+                    <li>
+                        <strong>No client-side capture in customer engagements.</strong>
+                        <p>Nothing installed in customer environments; no agents on employee machines. Individual self-measurement is a separate, opt-in track — never employer-deployed.</p>
+                    </li>
+                    <li>
+                        <strong>No LLM-judged “output quality.”</strong>
+                        <p>And no self-reported hours saved in any ratio.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section aria-labelledby="who-h">
+            <div class="wrap">
+                <span class="kicker">The category</span>
+                <h2 id="who-h">Who it’s for</h2>
+                <p>We are sector-agnostic. The qualification test is a data condition, not an industry: <em>is the output of this work already counted in a system of record?</em></p>
+                <p>Claims. Deals screened. Contracts. Tickets. Filings. Billable hours by task code. Most of the white-collar economy outside of code qualifies. If a workflow’s outputs aren’t counted anywhere, we say so and decline to value it — that refusal is the product’s credibility.</p>
+                <p>Software engineering is explicitly excluded. Per-developer AI ROI is already a solved, owned category, and we do not compete there.</p>
+            </div>
+        </section>
+
+        <section aria-labelledby="method-h">
+            <div class="wrap">
+                <span class="kicker">The standard</span>
+                <h2 id="method-h">Our methodology is versioned and will be published.</h2>
+                <p>Every audit report cites the methodology version used. The document is written so that a skeptical CFO, auditor, or economist can attack it and find the limitations already stated. That is the point.</p>
+                <p><a href="methodology.html">Read Methodology v0.1, including its stated limitations</a></p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Klade · Boston/NYC · <a href="mailto:audits@kladeai.com">audits@kladeai.com</a> · © 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
