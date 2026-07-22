@@ -4,10 +4,10 @@
 
 Maintained by the repo session; updated in every commit it makes. Full standing snapshot for sessions without prior context: [STATUS.md](./STATUS.md).
 
-- **Last completed:** extension Stage 1 pilot instrument built (one-shot from `prompts/extension.md`, ahead of its post-Jul 27 slot at founder direction) and passed repo-session review against the EXTENSION.md invariants — zero network requests, content-incapable storage schema with write-time validation, ranges/volume-gate/unverified-label all enforced, LIMITS.md honesty inventory complete; one fix applied (literal NUL byte escaped in `metrics/signatures.js`, was making the file binary-undiffable) — and merged to main together with the two-track docs. All three demo artifacts (data, dashboard, report) remain built and reviewed.
-- **Current:** user-side tasks — Loom demo video from the dashboard (60–90s, demo notice visible); founder video; Adam cold-read gate on METHODOLOGY
-- **Next:** website decision gate Wed Jul 22 EOD — terminal back (Fable one-shot `prompts/website.md` + deploy) or code-tab build + no-terminal deploy (Vercel/Netlify web UI on this repo, or GitHub Pages). Known minor, non-blocking: validator does not pin `basis.mid_equivalent_usd` to the rate-card repricing (value verified by hand); report hardcodes the sample-notice string rather than reading `meta.demo_notice` (one-off sample, acceptable)
-- **Awaiting review:** nothing — the next Claude build is the website
+- **Last completed:** website built and reviewed Jul 22 — the code-tab path of the decision gate, executed as a Fable one-shot from `prompts/website.md` (`site/index.html`, `site/methodology.html`, `site/styles.css`; no scripts, no images, all copy traceable or flagged). Passed repo-session review against the CLAUDE.md design standard. Same day: extension Stage 1 instrument built, reviewed against EXTENSION.md invariants (one NUL-byte fix), and merged. All demo artifacts (data, dashboard, report) remain built and reviewed.
+- **Current:** user-side tasks — **deploy `site/` via Netlify/Vercel web UI (no-terminal path; closes the Jul 22 gate — the YC app needs the live URL)**; Gavin copy sign-off on the site (flagged for his pass: methodology page publishes METHODOLOGY.md content while PLAN defers "public release" — founder call; "Sample report" nav is a mailto until a public PDF exists); Loom demo video (60–90s, demo notice visible); founder video; Adam cold-read gate on METHODOLOGY
+- **Next:** application assembly Fri Jul 24 from repo facts; submit Sat Jul 25, links verified logged-out
+- **Awaiting review:** nothing — remaining Claude builds (Collector, `klade-audit`, extension pilot iteration) are post-Jul 27
 
 Deliverables-based, not day-by-day scheduled. Owner in brackets. A deliverable is done when its gate passes.
 
@@ -34,7 +34,7 @@ Website-first is replaced. Terminal/VPS access is down; deploy-dependent work is
 1. **`demo/data/firm_data.json` + validator** — next session, runs now (gate in Workstream 1).
 2. **Dashboard** — Fable one-shot from `prompts/dashboard.md`, after the data commits clean. Pure MVP on fictional Meridian Ridge data (gate in Workstream 2).
 3. **Sample audit report** — Sonnet/Opus from `prompts/audit-report.md` + the same JSON, after the dashboard (gate in Workstream 2).
-4. **Website + deploy — DEFERRED until terminal/VPS access returns.** Fable one-shot from `prompts/website.md`. Replaces current kladeai.com. No pricing. CTA: request an audit. Hero video slot ships with a static screenshot placeholder until the Loom exists. Gate: Gavin signs off copy; passes CLAUDE.md design standard; deployed.
+4. **Website: BUILT Jul 22** (code-tab Fable one-shot from `prompts/website.md`; hero is text-only per the prompt — Loom embeds later). Remaining gate: Gavin signs off copy; **deployed via Netlify/Vercel web UI** (no-terminal path). Replaces current kladeai.com. No pricing. CTA: request an audit.
    - **Decision gate (the deferral has a deadline):** the YC application requires a live URL. If terminal access is not back by **Wednesday Jul 22 EOD**, the website builds anyway in a code-tab session and deploys via a no-terminal path — Vercel/Netlify web UI connected to this repo, or GitHub Pages.
 5. **Loom demo video** — after the dashboard exists; recorded from a local/preview render, does not wait for the website. Raw Loom/QuickTime screen recording of the dashboard, 60–90s, embedded on the landing page hero. Gate: legible logged-out, demo-data notice visible.
 
