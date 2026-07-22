@@ -1,6 +1,6 @@
 # STATUS.md — standing snapshot
 
-Canonical where-we-stand file for any session or founder arriving without prior context. Maintained by the repo session together with PLAN.md's Status section. Repo: `arjundrath-star/klade-ratio`, everything current is on `main`. Last updated: Sunday Jul 20, 2026, evening.
+Canonical where-we-stand file for any session or founder arriving without prior context. Maintained by the repo session together with PLAN.md's Status section. Repo: `arjundrath-star/klade-ratio`, everything current is on `main`. Last updated: Wednesday Jul 22, 2026.
 
 ## Built, reviewed, and merged to main
 
@@ -10,6 +10,7 @@ Canonical where-we-stand file for any session or founder arriving without prior 
 | `demo/` (index.html, styles.css, app.js) | Audit dashboard, static SPA rendering entirely from the JSON | All 8 CLAUDE.md hard rules verified; sector-swap proven; renders with zero console errors |
 | `report/klade-sample-audit.pdf` + `build_report.py` | 13-page sample audit deliverable, re-runnable ReportLab build | Reviewed page-by-page; five limitations + §6.5 verbatim; fee multiple shown with labeled bases (1.2× observed window / 4.2× annualized run-rate projection) |
 | Specs | METHODOLOGY v0.1, DATA_SPEC (gate strengthened twice), README, prompts/ | Current; prompts corrected where they contradicted METHODOLOGY |
+| `extension/` + EXTENSION.md | Stage 1 self-measurement instrument (MV3, local-derived only) and the two-track spec behind it | Reviewed against EXTENSION.md invariants (no network, content-incapable schema, gate/ranges/labels enforced); one NUL-byte fix; merged Jul 22 |
 
 ## Open items (everything blocking the Jul 27 YC submission)
 
@@ -21,7 +22,7 @@ Canonical where-we-stand file for any session or founder arriving without prior 
 
 ## Deferred — do not build before Jul 27
 
-Klade Collector, `klade-audit` open-source repo, the self-measurement extension pilot (new staged track — EXTENSION.md, prompt ready at `prompts/extension.md`), the ingestion spike (terminal-gated, first to cut), Higgsfield motion piece (nice-to-have, no gate). See PLAN.md.
+Klade Collector, `klade-audit` open-source repo, running the extension pilot cohort (the instrument itself is built and merged — EXTENSION.md), the ingestion spike (terminal-gated, first to cut), Higgsfield motion piece (nice-to-have, no gate). See PLAN.md.
 
 ## How builds run (session workflow)
 

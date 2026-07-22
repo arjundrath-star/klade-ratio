@@ -4,7 +4,7 @@
 
 Maintained by the repo session; updated in every commit it makes. Full standing snapshot for sessions without prior context: [STATUS.md](./STATUS.md).
 
-- **Last completed:** sample audit report passed repo-session review — rebuilt from `report/build_report.py` (extracted text identical to the committed PDF), 13/13 pages carry the sample notice, five limitations + §6.5 verbatim, both fee-multiple bases labeled (window 1.2× observed / run-rate 4.2× projection, both recompute), Tier 3 pages show the full numerator ÷ denominator recompute — and merged to main. All three demo artifacts (data, dashboard, report) are built and reviewed.
+- **Last completed:** extension Stage 1 pilot instrument built (one-shot from `prompts/extension.md`, ahead of its post-Jul 27 slot at founder direction) and passed repo-session review against the EXTENSION.md invariants — zero network requests, content-incapable storage schema with write-time validation, ranges/volume-gate/unverified-label all enforced, LIMITS.md honesty inventory complete; one fix applied (literal NUL byte escaped in `metrics/signatures.js`, was making the file binary-undiffable) — and merged to main together with the two-track docs. All three demo artifacts (data, dashboard, report) remain built and reviewed.
 - **Current:** user-side tasks — Loom demo video from the dashboard (60–90s, demo notice visible); founder video; Adam cold-read gate on METHODOLOGY
 - **Next:** website decision gate Wed Jul 22 EOD — terminal back (Fable one-shot `prompts/website.md` + deploy) or code-tab build + no-terminal deploy (Vercel/Netlify web UI on this repo, or GitHub Pages). Known minor, non-blocking: validator does not pin `basis.mid_equivalent_usd` to the rate-card repricing (value verified by hand); report hardcodes the sample-notice string rather than reading `meta.demo_notice` (one-off sample, acceptable)
 - **Awaiting review:** nothing — the next Claude build is the website
@@ -59,7 +59,7 @@ Unchanged:
 - **`klade-audit` open-source repo** — free self-audit skill/CLI wrapping the Collector core; funnel if Klade works, salvage/legacy if it doesn't. See OPEN_SOURCE.md. Triggers post-Collector or at the September commitment decision.
 - Free "Wrapped"-style self-upload score (subsumed by `klade-audit`'s share card — see OPEN_SOURCE.md)
 - Any intake portal backend or real customer ingestion
-- **Self-measurement extension pilot** — individual Klade Ratio instrument, Stage 1 per [EXTENSION.md](./EXTENSION.md); build prompt ready at `prompts/extension.md`. Build order vs. the Collector decided at the post-submission planning session (they share the import core). Replaces the blanket extension rejection — see decisions log.
+- **Self-measurement extension pilot** — Stage 1 instrument built and merged Jul 22 (see [EXTENSION.md](./EXTENSION.md)); what stays post-Jul 27 is running it: pilot cohort recruitment (3 founders + ≥5 friends, written opt-in), threshold calibration, automatic output adapters. Replaces the blanket extension rejection — see decisions log.
 - Public release of METHODOLOGY.md (after design-partner audits)
 - Design-partner outreach sequencing (starts week of Jul 28 per DESIGN_PARTNERS.md)
 
