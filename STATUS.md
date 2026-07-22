@@ -21,7 +21,7 @@ Canonical where-we-stand file for any session or founder arriving without prior 
 
 ## Deferred — do not build before Jul 27
 
-Klade Collector, `klade-audit` open-source repo, the ingestion spike (terminal-gated, first to cut), Higgsfield motion piece (nice-to-have, no gate). See PLAN.md.
+Klade Collector, `klade-audit` open-source repo, the self-measurement extension pilot (new staged track — EXTENSION.md, prompt ready at `prompts/extension.md`), the ingestion spike (terminal-gated, first to cut), Higgsfield motion piece (nice-to-have, no gate). See PLAN.md.
 
 ## How builds run (session workflow)
 

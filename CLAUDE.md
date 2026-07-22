@@ -38,10 +38,11 @@ The aesthetic target is an audit deliverable from a firm you'd trust with your b
 klade-ratio/
   README.md  METHODOLOGY.md  PLAN.md  DATA_SPEC.md  DESIGN_PARTNERS.md
   CLAUDE.md  AGENTS.md
-  prompts/            # one-shot build prompts (website, dashboard, audit report)
+  prompts/            # one-shot build prompts (website, dashboard, audit report, extension)
   site/               # landing page output
   demo/               # dashboard output + data/
   report/             # sample audit PDF build
+  extension/          # self-measurement extension pilot (EXTENSION.md; post-Jul 27)
 ```
 
 ## Voice

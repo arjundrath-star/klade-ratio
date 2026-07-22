@@ -39,7 +39,7 @@ Full spec: [METHODOLOGY.md](./METHODOLOGY.md). The methodology is published and 
 - No dollar values on uncounted work. Strategy memos and dashboards are listed as **unvalued**, not guessed at.
 - No per-person scoring in the product. Workflow-level by default; per-employee detail exists only as a contractually gated enterprise SKU with no compensation/termination use.
 - No reading prompt or completion content. Metadata only: tokens, costs, timestamps, model tiers.
-- No client-side capture, ever. No extensions, no agents on employee machines.
+- No client-side capture in customer engagements. Nothing installed in customer environments; no agents on employee machines. Individual self-measurement is a separate, opt-in, never employer-deployed track — see [EXTENSION.md](./EXTENSION.md).
 - No LLM-judged "output quality." No self-reported hours saved in any ratio.
 
 ## Scope ladder
@@ -47,7 +47,7 @@ Full spec: [METHODOLOGY.md](./METHODOLOGY.md). The methodology is published and 
 1. **Wedge:** fixed-price audits for operational workflows — self-funding customer acquisition with a named buyer (CFO/FinOps)
 2. **Product:** Klade Ratio analytics SaaS — continuous measurement of any counted workflow, cross-functional, any sector
 3. **Endgame:** the Klade Ratio as the published standard for measuring AI-assisted work — the DORA/FICO playbook. Forrester named "AI value management" as a category in June 2026 with zero vendors. The standard seat is open.
-4. **Vision:** verified individual Klade Ratios — issued from real enterprise telemetry during engagements, portable credentials, verifier-pays. Not built until the enterprise motion earns the verification authority.
+4. **Vision:** verified individual Klade Ratios — issued from real enterprise telemetry during engagements, portable credentials, verifier-pays. Not built until the enterprise motion earns the verification authority. Staging ground: the self-measurement extension pilot ([EXTENSION.md](./EXTENSION.md)).
 
 Roadmap infrastructure: the **Klade Collector** — an open-source, customer-run collection kit (CLI + Claude Code skill + MCP server) that gathers metadata-only telemetry in the customer's own environment and exports a standardized Klade Bundle. Agents can run their own audit. Spec: [COLLECTOR.md](./COLLECTOR.md).
 

@@ -58,7 +58,8 @@ Unchanged:
 - **Klade Collector** — open-source collection kit (Claude Code skill + MCP server + CLI) customers/agents run in their own environment to gather metadata-only telemetry and export a standardized Klade Bundle. See COLLECTOR.md. First post-submission build.
 - **`klade-audit` open-source repo** — free self-audit skill/CLI wrapping the Collector core; funnel if Klade works, salvage/legacy if it doesn't. See OPEN_SOURCE.md. Triggers post-Collector or at the September commitment decision.
 - Free "Wrapped"-style self-upload score (subsumed by `klade-audit`'s share card — see OPEN_SOURCE.md)
-- Any intake portal backend or real customer ingestion; Chrome extension (rejected — see README "What we refuse to do")
+- Any intake portal backend or real customer ingestion
+- **Self-measurement extension pilot** — individual Klade Ratio instrument, Stage 1 per [EXTENSION.md](./EXTENSION.md); build prompt ready at `prompts/extension.md`. Build order vs. the Collector decided at the post-submission planning session (they share the import core). Replaces the blanket extension rejection — see decisions log.
 - Public release of METHODOLOGY.md (after design-partner audits)
 - Design-partner outreach sequencing (starts week of Jul 28 per DESIGN_PARTNERS.md)
 
@@ -69,5 +70,6 @@ Unchanged:
 - Pricing: not published
 - Repo: private
 - Per-user scoring: vision only (verified-credential tier), never a self-serve SKU
+- Individual-ratio extension: blanket rejection reversed (Arjun, Jul 22) → staged track per EXTENSION.md — Stage 1 self-measurement opt-in only, local-derived hybrid capture (raw content processed in-browser, only derived metrics persist or export), no employer deployment outside the contractually gated SKU, credential only when verified. README refusal language re-scoped to customer engagements accordingly; METHODOLOGY §7 unchanged. Post-Jul 27 build; does not touch the YC sprint.
 - Full-time commitment decision: end of August 2026 (unchanged kill-criterion)
 - Post-build review: after each build session commits, the repo session reviews what shipped against the governing spec — DATA_SPEC.md for data, CLAUDE.md hard rules for anything rendered, METHODOLOGY.md for ratio copy — and reports pass/fail per requirement, flagging anything claimed but not done
