@@ -11,6 +11,9 @@
     --ink-muted: #565a60;
     --accent: #1e3a5f;
     --rule: #e3e2dd;
+    --ink-inv-muted: #a9adb4;
+    --rule-inv: #3a3d42;
+    --waste: #b42318;
 
     /* Type */
     --serif: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
@@ -152,13 +155,21 @@ a:hover {
 /* Cover */
 
 .cover {
-    padding: var(--s24) 0 var(--s20);
-    border-bottom: 1px solid var(--rule);
+    background: var(--ink);
+    color: var(--surface);
+    padding: var(--s20) 0;
+}
+
+.cover .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--s16);
+    align-items: center;
 }
 
 .cover h1 {
     font-family: var(--serif);
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2.375rem, 4.5vw, 3.875rem);
     line-height: 1.06;
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -166,9 +177,9 @@ a:hover {
 }
 
 .cover .sub {
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
     line-height: 1.6;
-    color: var(--ink-muted);
+    color: var(--ink-inv-muted);
     max-width: 50ch;
     margin: var(--s6) 0 0;
 }
@@ -176,13 +187,12 @@ a:hover {
 .cover-meta {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: var(--s8);
-    margin-top: var(--s16);
-    max-width: 56rem;
+    gap: var(--s6);
+    margin: var(--s12) 0 0;
 }
 
 .cover-meta div {
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule-inv);
     padding-top: var(--s3);
 }
 
@@ -191,13 +201,91 @@ a:hover {
     font-weight: 650;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--ink-muted);
+    color: var(--ink-inv-muted);
     margin: 0 0 var(--s1);
 }
 
 .cover-meta dd {
     margin: 0;
     font-size: 0.9375rem;
+}
+
+.cover .cta {
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.cover .cta:hover {
+    background: #e8e8e4;
+}
+
+.cover .cta-secondary {
+    color: var(--surface);
+    border-color: var(--ink-inv-muted);
+}
+
+.cover .cta-secondary:hover {
+    color: var(--ink-inv-muted);
+}
+
+/* Cover exhibit */
+
+.exhibit {
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 2px;
+    padding: var(--s6) var(--s6) var(--s4);
+}
+
+.exhibit-cap {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 var(--s3);
+    max-width: none;
+}
+
+.exhibit table {
+    font-size: 0.875rem;
+}
+
+.exhibit th, .exhibit td {
+    padding: var(--s2) 0 var(--s2) 0;
+}
+
+.exhibit td.num {
+    padding-left: var(--s3);
+}
+
+.exhibit tfoot th, .exhibit tfoot td {
+    border-bottom: none;
+    border-top: 2px solid var(--ink);
+    font-weight: 650;
+}
+
+.exhibit .waste {
+    color: var(--waste);
+}
+
+.exhibit-ratio {
+    margin: var(--s4) 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    max-width: none;
+}
+
+.exhibit-ratio .ratio-cell {
+    color: var(--ink);
+    margin-right: var(--s2);
+}
+
+.exhibit-note {
+    margin: var(--s3) 0 0;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    max-width: none;
 }
 
 .cta-row {
@@ -242,7 +330,7 @@ a:hover {
 .trust-line {
     margin-top: var(--s8);
     font-size: 0.875rem;
-    color: var(--ink-muted);
+    color: var(--ink-inv-muted);
     max-width: 52em;
 }
 
@@ -693,6 +781,11 @@ td.num, th.num {
 /* Responsive */
 
 @media (max-width: 56rem) {
+    .cover .wrap {
+        grid-template-columns: 1fr;
+        gap: var(--s12);
+    }
+
     .sec .wrap {
         grid-template-columns: 1fr;
         gap: var(--s6);
