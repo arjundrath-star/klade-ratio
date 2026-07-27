@@ -185,15 +185,20 @@
     );
   }
 
-  function miniTable(captionText, rows) {
+  function miniTable(caption, rows) {
+    const captionEl = el('caption', null);
+    captionEl.append(...(Array.isArray(caption) ? caption : [caption]));
     const tbody = el('tbody', null,
       ...rows.map(([label, value]) =>
         el('tr', null, el('th', { scope: 'row' }, label), el('td', { class: 'num' }, value))));
-    return el('table', { class: 'mini' }, el('caption', null, captionText), tbody);
+    return el('table', { class: 'mini' }, captionEl, tbody);
   }
 
   function renderComposition(data) {
     const ss = data.spend_summary;
+    const months = data.meta.window.days / 30;
+    const unvaluedTotal = data.unvalued.reduce((sum, u) => sum + u.spend_usd, 0);
+    const idleSeats = ss.seats.provisioned - ss.seats.active;
     const container = document.getElementById('composition');
     container.append(
       miniTable('Spend by provider — USD, window',
@@ -203,10 +208,69 @@
       miniTable('Seat licenses', [
         ['Provisioned', `${integer.format(ss.seats.provisioned)} seats`],
         ['Active in window', `${integer.format(ss.seats.active)} seats`],
-        ['Idle', `${integer.format(ss.seats.provisioned - ss.seats.active)} seats`],
+        ['Idle', `${integer.format(idleSeats)} seats`],
         ['License cost', `${usdWhole.format(ss.seats.monthly_cost_usd)} per seat per month`],
       ]),
+      miniTable(['Spend per person — firm-level averages ', footnote('2')], [
+        ['All-in AI spend',
+          `${usdWhole.format((ss.total_usd + unvaluedTotal) / data.firm.headcount / months)} per person per month`],
+        ['Fully-loaded, active seats',
+          `${usdWhole.format(ss.total_usd / ss.seats.active / months)} per seat per month`],
+        ['Idle seat cost',
+          `${usdWhole.format(idleSeats * ss.seats.monthly_cost_usd * months)} per quarter — see waste ledger`],
+      ]),
     );
+    document.getElementById('overview-footnotes').append(
+      el('li', null,
+        'Firm-level averages over the window; the per-person figure includes unvalued-workflow spend. ' +
+        'Klade reports no individual usage and scores no individuals (Methodology §7).'),
+    );
+  }
+
+  function renderRatioExplainer(data) {
+    const wf = data.workflows.find((w) => w.tier3.priced);
+    const section = document.getElementById('ratio');
+    if (!wf) {
+      section.hidden = true;
+      return;
+    }
+    const attr = attributionLabel(wf.tier3.attribution_method);
+    document.getElementById('ratio-intro').textContent =
+      `One measured workflow — ${wf.name}, ${wf.team} team — traced from spend telemetry to ratio. ` +
+      'Every figure below renders from the same data file as the rest of this report.';
+
+    const steps = [
+      {
+        label: 'Fully-loaded AI spend',
+        value: usdWhole.format(wf.spend.fully_loaded_usd),
+        sub: `metered inference ${usdWhole.format(wf.spend.inference_usd)} + seat allocation ${usdWhole.format(wf.spend.seat_alloc_usd)}, window`,
+      },
+      {
+        label: 'Counted output',
+        value: `${integer.format(wf.window_output_count)} ${wf.output_unit}`,
+        sub: `counted in ${wf.system_of_record} — a system of record independent of the AI tooling`,
+      },
+      {
+        label: 'Tier 2 · cost per output',
+        value: usdCents.format(wf.tier2.cost_per_output_usd),
+        sub: `baseline ${usdCents.format(wf.tier2.baseline_cost_per_output_usd)} · ${ordinal(wf.tier2.benchmark_percentile)} percentile in peer set`,
+      },
+      {
+        label: 'Tier 3 · Klade Ratio',
+        value: ratioRange(wf.tier3),
+        sub: `attributable priced output ÷ fully-loaded cost · ${attr.short} · ${attr.confidence}`,
+        accent: true,
+      },
+    ];
+
+    const list = document.getElementById('ratio-steps');
+    steps.forEach((step, index) => {
+      if (index) list.append(el('li', { class: 'ratio-step-arrow', 'aria-hidden': 'true' }, '→'));
+      list.append(el('li', { class: `ratio-step${step.accent ? ' accent' : ''}` },
+        el('p', { class: 'stat-label' }, step.label),
+        el('p', { class: 'ratio-step-value' }, step.value),
+        el('p', { class: 'stat-sub' }, step.sub)));
+    });
   }
 
   function renderWasteLedger(data) {
@@ -430,6 +494,7 @@
     renderEngagementHead(data);
     renderStats(data);
     renderComposition(data);
+    renderRatioExplainer(data);
     renderWasteLedger(data);
     renderWorkflows(data);
     renderUnvalued(data);

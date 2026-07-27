@@ -137,7 +137,7 @@ code {
 
 .engagement-head h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
@@ -157,7 +157,7 @@ code {
 
 .section h2 {
   margin: 0 0 var(--s-2);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 650;
 }
 
@@ -212,7 +212,7 @@ code {
 
 .stat-value {
   margin: var(--s-1) 0 0;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 650;
   letter-spacing: -0.01em;
 }
@@ -302,6 +302,58 @@ tfoot th {
 th.tier-col,
 td.tier-cell {
   border-left: 1px solid var(--rule-strong);
+}
+
+td.tier-cell strong {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* Worked-ratio strip */
+
+.ratio-steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--s-4);
+  margin: var(--s-6) 0 0;
+  padding: 0;
+}
+
+.ratio-step {
+  flex: 1 1 190px;
+  border-top: 2px solid var(--ink);
+  padding-top: var(--s-3);
+}
+
+.ratio-step.accent {
+  border-top-color: var(--accent);
+}
+
+.ratio-step.accent .ratio-step-value {
+  color: var(--accent);
+}
+
+.ratio-step-value {
+  margin: var(--s-1) 0 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.ratio-step-arrow {
+  align-self: center;
+  flex: 0 0 auto;
+  color: var(--ink-3);
+  font-size: 18px;
+}
+
+.ratio-close {
+  margin: var(--s-4) 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 76ch;
 }
 
 /* Workflow rows expand on click */
@@ -476,7 +528,7 @@ sup.fn {
 }
 
 .method-tier p,
-.section p {
+.section > p {
   font-size: 13.5px;
   max-width: 76ch;
 }
