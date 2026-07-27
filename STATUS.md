@@ -1,13 +1,13 @@
 # STATUS.md — standing snapshot
 
-Canonical where-we-stand file for any session or founder arriving without prior context. Maintained by the repo session together with PLAN.md's Status section. Repo: `arjundrath-star/klade-ratio`, everything current is on `main`. Last updated: Wednesday Jul 22, 2026.
+Canonical where-we-stand file for any session or founder arriving without prior context. Maintained by the repo session together with PLAN.md's Status section. Repo: `arjundrath-star/klade-ratio`, everything current is on `main`. Last updated: Sunday Jul 27, 2026 (submission day).
 
 ## Built, reviewed, and merged to main
 
 | Artifact | What it is | State |
 |---|---|---|
 | `demo/data/firm_data.json` + `validate.py` | Fictional Meridian Ridge Capital dataset per DATA_SPEC.md | Every consistency gate validator-enforced; survived two review/fix rounds incl. mutation testing |
-| `demo/` (index.html, styles.css, app.js) | Audit dashboard, static SPA rendering entirely from the JSON | All 8 CLAUDE.md hard rules verified; sector-swap proven; renders with zero console errors |
+| `demo/` (index.html, styles.css, app.js) | Audit dashboard, static SPA rendering entirely from the JSON | All 8 CLAUDE.md hard rules verified; sector-swap proven; renders with zero console errors. Jul 27: worked-ratio strip + per-person averages added, headline type-scale bug fixed (mirrored to `site/demo/`) |
 | `report/klade-sample-audit.pdf` + `build_report.py` | 13-page sample audit deliverable, re-runnable ReportLab build | Reviewed page-by-page; five limitations + §6.5 verbatim; fee multiple shown with labeled bases (1.2× observed window / 4.2× annualized run-rate projection) |
 | Specs | METHODOLOGY v0.1, DATA_SPEC (gate strengthened twice), README, prompts/ | Current; prompts corrected where they contradicted METHODOLOGY |
 | `extension/` + EXTENSION.md | Stage 1 self-measurement instrument (MV3, local-derived only) and the two-track spec behind it | Reviewed against EXTENSION.md invariants (no network, content-incapable schema, gate/ranges/labels enforced); one NUL-byte fix; merged Jul 22 |
