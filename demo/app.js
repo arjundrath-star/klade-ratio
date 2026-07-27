@@ -129,11 +129,54 @@
 
   function renderEngagementHead(data) {
     const { firm, meta } = data;
-    document.title = `${firm.name} — AI Efficiency Audit — Klade`;
+    document.title = `${firm.name} — AI Spend & Efficiency — Klade`;
     document.getElementById('firm-name').textContent = firm.name;
     document.getElementById('engagement-meta').textContent =
       `${firm.type} · ${integer.format(firm.headcount)} people · ${firm.location} — ` +
       `observation window ${fmtWindow(meta.window)} (${meta.window.days} days)`;
+
+    const chips = [];
+    if (meta.as_of) chips.push(`Data through ${fmtDate(meta.as_of, true)}`);
+    if (meta.next_audit) chips.push(`Next monthly audit: ${fmtDate(meta.next_audit, true)}`);
+    chips.push(`Methodology v${meta.methodology_version}`);
+    document.getElementById('status-chips').append(
+      ...chips.map((c) => el('li', { class: 'chip' }, c)));
+  }
+
+  function renderPrograms(data) {
+    const rows = [...data.spend_summary.by_program].sort((a, b) => b.usd - a.usd);
+    const total = data.spend_summary.total_usd;
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Program'),
+      el('th', { scope: 'col' }, 'Type'),
+      el('th', { scope: 'col' }, 'Owner'),
+      el('th', { scope: 'col', class: 'num' }, 'Keys'),
+      el('th', { scope: 'col', class: 'num' }, 'Spend (USD, window)'),
+      el('th', { scope: 'col', class: 'num' }, 'Share'),
+    ));
+
+    const tbody = el('tbody', null, ...rows.map((r) => {
+      const nameCell = el('th', { scope: 'row' }, r.program,
+        r.note ? el('span', { class: 'cell-sub program-note' }, r.note) : null);
+      return el('tr', null,
+        nameCell,
+        el('td', null, r.type),
+        el('td', null, r.owner),
+        el('td', { class: 'num' }, integer.format(r.keys)),
+        el('td', { class: 'num' }, usdWhole.format(r.usd)),
+        el('td', { class: 'num' }, `${((r.usd / total) * 100).toFixed(1)}%`));
+    }));
+
+    const tfoot = el('tfoot', null, el('tr', null,
+      el('td', { colspan: '4' }, 'Fully-loaded AI spend — window'),
+      el('td', { class: 'num' }, usdWhole.format(total)),
+      el('td', { class: 'num' }, '100%')));
+
+    document.getElementById('programs-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Spend by subscription and API key'),
+        thead, tbody, tfoot));
   }
 
   function stat(label, value, sub, opts) {
@@ -494,6 +537,7 @@
     renderEngagementHead(data);
     renderStats(data);
     renderComposition(data);
+    renderPrograms(data);
     renderRatioExplainer(data);
     renderWasteLedger(data);
     renderWorkflows(data);

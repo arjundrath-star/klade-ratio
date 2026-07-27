@@ -242,6 +242,30 @@ def main():
             f"spend_summary.by_model_tier sum ({by_tier_sum}) != total inference spend ({total_inference})"
         )
 
+    # by_program (subscriptions + API keys) sums to total_usd, and its API-key rows
+    # decompose the "Other metered providers" provider row exactly.
+    by_program = data["spend_summary"].get("by_program", [])
+    if not by_program:
+        errors.append("spend_summary.by_program missing or empty")
+    else:
+        for row in by_program:
+            for field in ("program", "type", "owner", "keys", "usd"):
+                if field not in row:
+                    errors.append(f"by_program row {row.get('program', '?')}: missing field '{field}'")
+        by_program_sum = round(sum(r["usd"] for r in by_program), 2)
+        if not approx(by_program_sum, total_usd, ROUNDING_TOLERANCE_USD):
+            errors.append(
+                f"spend_summary.by_program sum ({by_program_sum}) != total_usd ({total_usd})"
+            )
+        api_key_sum = round(sum(r["usd"] for r in by_program if r["type"].startswith("API key")), 2)
+        other_row = next((p for p in by_provider if p["provider"].startswith("Other")), None)
+        if other_row is None:
+            errors.append("by_provider has no 'Other metered providers' row to reconcile API keys against")
+        elif not approx(api_key_sum, other_row["usd"], ROUNDING_TOLERANCE_USD):
+            errors.append(
+                f"by_program API-key rows sum ({api_key_sum}) != Other metered providers ({other_row['usd']})"
+            )
+
     # --- (d) Seat reconciliation from the rate card ---
     # Active seats are allocated to workflows; idle seats are the wf-004 waste finding.
     # quarterly seat cost = seat_monthly_usd * 3.

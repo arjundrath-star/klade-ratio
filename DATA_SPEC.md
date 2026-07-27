@@ -16,6 +16,7 @@ The schema is sector-agnostic: nothing outside `firm` and workflow `name`/`outpu
   "spend_summary": { "total_usd": 0,
                      "by_provider": [ {"provider": "", "usd": 0, "inference_usd": 0, "seats_usd": 0} ],
                      "by_model_tier": [],
+                     "by_program": [ {"program": "", "type": "", "owner": "", "keys": 0, "usd": 0, "note": "(optional)"} ],
                      "seats": {"provisioned": 0, "active": 0, "monthly_cost_usd": 0} },
   "workflows": [ /* 8 entries, shape below */ ],
   "waste_findings": [ /* 4 entries, shape below */ ],
@@ -88,3 +89,4 @@ Total Tier 1: ~$9.4k against ~$60k quarterly fully-loaded spend — material but
 - Trend arrays: 13 weekly points, mild noise, direction consistent with the narrative (2–3 improving, 1 worsening); each array's mean within ±15% of the same entry's `cost_per_output_usd`
 - Seats reconcile from the rate card: workflow `seat_alloc_usd` sum = active × `seat_monthly_usd` × 3; idle-seat waste (wf-004) = (provisioned − active) × `seat_monthly_usd` × 3
 - All model-tier pricing consistent with one internal fictional rate card (do not copy real provider price lists)
+- `spend_summary.by_program` (subscriptions + API keys, added Jul 27): rows carry `program/type/owner/keys/usd` (+ optional `note`); rows sum to `total_usd`; rows whose `type` starts with "API key" sum exactly to the `Other metered providers` provider row. Program names may be real vendors (Exa, Deepgram, People Data Labs) — this is spend attribution on fictional amounts, not claims about the vendors.

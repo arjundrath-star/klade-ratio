@@ -8,7 +8,9 @@
       "days": 90
     },
     "demo": true,
-    "demo_notice": "Demonstration data \u2014 Meridian Ridge Capital is fictional"
+    "demo_notice": "Demonstration data — Meridian Ridge Capital is fictional",
+    "as_of": "2026-07-14",
+    "next_audit": "2026-08-01"
   },
   "firm": {
     "name": "Meridian Ridge Capital",
@@ -75,7 +77,45 @@
       "provisioned": 74,
       "active": 65,
       "monthly_cost_usd": 58.0
-    }
+    },
+    "by_program": [
+      {
+        "program": "Anthropic Enterprise",
+        "type": "Enterprise subscription — seats + metered API",
+        "owner": "Firm-wide",
+        "keys": 3,
+        "usd": 34510.02
+      },
+      {
+        "program": "OpenAI",
+        "type": "Per-user consumption",
+        "owner": "Firm-wide",
+        "keys": 2,
+        "usd": 18300.01
+      },
+      {
+        "program": "Exa",
+        "type": "API key — deal-sourcing search",
+        "owner": "Investment",
+        "keys": 1,
+        "usd": 3180.0
+      },
+      {
+        "program": "People Data Labs",
+        "type": "API key — contact enrichment",
+        "owner": "Investment",
+        "keys": 1,
+        "usd": 2470.0,
+        "note": "Runaway enrichment loop, Jul 4–6 — see waste ledger. Step budget now enforced."
+      },
+      {
+        "program": "Deepgram",
+        "type": "API key — call transcription",
+        "owner": "Platform",
+        "keys": 1,
+        "usd": 1670.0
+      }
+    ]
   },
   "workflows": [
     {
@@ -194,7 +234,7 @@
         190.6,
         187.9
       ],
-      "notes": "Output count n=53 exceeds the METHODOLOGY \u00a75 minimum of 50 units; reported with a priced Tier 3 range."
+      "notes": "Output count n=53 exceeds the METHODOLOGY §5 minimum of 50 units; reported with a priced Tier 3 range."
     },
     {
       "id": "wf-market-research",
@@ -289,7 +329,7 @@
         "attributable_output_usd_high": 7950.0,
         "assumptions": [
           "Priced output proxied at the admin fee attributable to reporting cycle time.",
-          "No matched non-AI comparison group exists inside the fund; benchmark counterfactual used, flagged lowest confidence per METHODOLOGY \u00a73.",
+          "No matched non-AI comparison group exists inside the fund; benchmark counterfactual used, flagged lowest confidence per METHODOLOGY §3.",
           "Conservative bound assumes fee attribution is flat despite adoption; neutral bound assumes full benchmark-implied fee delta."
         ]
       },
@@ -474,7 +514,7 @@
         192.53,
         192.49
       ],
-      "notes": "Output count below the n=50 minimum; reported Tier 1/Tier 2 only per METHODOLOGY \u00a75."
+      "notes": "Output count below the n=50 minimum; reported Tier 1/Tier 2 only per METHODOLOGY §5."
     },
     {
       "id": "wf-sourcing-outreach",
@@ -583,14 +623,14 @@
       "team": "Investment",
       "reason": "Output is not counted in any system of record.",
       "spend_usd": 2600.0,
-      "note": "Klade reports spend and refuses to guess value per METHODOLOGY \u00a76.5."
+      "note": "Klade reports spend and refuses to guess value per METHODOLOGY §6.5."
     },
     {
       "name": "Internal dashboards",
       "team": "Platform",
       "reason": "Output is not counted in any system of record.",
       "spend_usd": 1400.0,
-      "note": "Klade reports spend and refuses to guess value per METHODOLOGY \u00a76.5."
+      "note": "Klade reports spend and refuses to guess value per METHODOLOGY §6.5."
     }
   ]
 }

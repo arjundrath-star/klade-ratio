@@ -11,13 +11,14 @@
   <header class="masthead">
     <div class="masthead-inner">
       <p class="brand">Klade<span class="brand-sub">AI Efficiency Audit</span></p>
-      <nav class="site-nav" aria-label="Report sections">
+      <nav class="site-nav" aria-label="Dashboard sections">
         <a href="#overview">Overview</a>
+        <a href="#programs">Programs</a>
         <a href="#ratio">The ratio</a>
         <a href="#waste">Waste ledger</a>
         <a href="#workflows">Workflows</a>
         <a href="#unvalued">Unvalued spend</a>
-        <a href="#methodology">Methodology</a>
+        <a href="https://kladeai.com/methodology.html">Methodology</a>
       </nav>
       <p class="demo-notice js-demo-notice"></p>
     </div>
@@ -33,10 +34,17 @@
       <div class="engagement-head">
         <h1 id="firm-name"></h1>
         <p class="engagement-meta" id="engagement-meta"></p>
+        <ul class="status-chips" id="status-chips"></ul>
       </div>
       <div class="stat-grid" id="stat-grid"></div>
       <div class="composition" id="composition"></div>
       <ol class="footnotes" id="overview-footnotes"></ol>
+    </section>
+
+    <section id="programs" class="section" aria-labelledby="programs-h">
+      <h2 id="programs-h">Spend by program</h2>
+      <p class="section-intro">Every subscription and API key with spend in the window, reconciled to the fully-loaded total.</p>
+      <div class="table-scroll" id="programs-table"></div>
     </section>
 
     <section id="ratio" class="section" aria-labelledby="ratio-h">
@@ -47,22 +55,22 @@
     </section>
 
     <section id="waste" class="section" aria-labelledby="waste-h">
-      <h2 id="waste-h"><span class="tier-tag">Tier 1</span>Waste ledger — hard waste, measured</h2>
-      <p class="section-intro">Observed, non-inferential dollars: wrong model tier for the task, redundant inference, runaway agents, idle seats. Tier 1 findings are arithmetic on observed telemetry — no attribution model is involved. They lead this report.</p>
+      <h2 id="waste-h"><span class="tier-tag">Tier 1</span>Waste ledger</h2>
+      <p class="section-intro">Observed, non-inferential dollars — arithmetic on telemetry, no attribution model.</p>
       <div class="table-scroll" id="waste-table"></div>
       <ol class="footnotes" id="waste-footnotes"></ol>
     </section>
 
     <section id="workflows" class="section" aria-labelledby="workflows-h">
-      <h2 id="workflows-h">Workflows — measured</h2>
-      <p class="section-intro">One row per workflow. The workflow is the only unit of analysis — Klade does not score prompts, sessions, or individuals. The three tiers are reported separately and never blended. Select a row for spend telemetry, output sourcing, and Tier 3 assumptions.</p>
+      <h2 id="workflows-h">Workflows</h2>
+      <p class="section-intro">One row per workflow — the only unit of analysis. Select a row for spend telemetry, output sourcing, and Tier 3 assumptions.</p>
       <div class="table-scroll" id="workflows-table"></div>
       <ol class="footnotes" id="workflows-footnotes"></ol>
     </section>
 
     <section id="unvalued" class="section" aria-labelledby="unvalued-h">
-      <h2 id="unvalued-h">Unvalued spend — reported, not ratioed</h2>
-      <p class="section-intro">These workflows carry AI spend but their output is not counted in any system of record. They fail the qualification test, so no ratio of any tier is offered. The spend is reported in full.</p>
+      <h2 id="unvalued-h">Unvalued spend</h2>
+      <p class="section-intro">AI spend whose output is not counted in any system of record — reported in full, never ratioed.</p>
       <div class="table-scroll" id="unvalued-table"></div>
       <blockquote class="standing">
         <p>“Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.”</p>
@@ -70,46 +78,12 @@
       </blockquote>
     </section>
 
-    <section id="methodology" class="section" aria-labelledby="methodology-h">
-      <h2 id="methodology-h">Methodology</h2>
-      <p class="section-intro">The Klade Ratio methodology is published and versioned; this engagement was run under v<span class="js-methodology-version"></span>. The unit of analysis is the workflow — never the prompt, the session, or the person. The three confidence tiers below are reported separately and never summed, averaged, or blended into a composite score.</p>
-
-      <div class="method-grid">
-        <article class="method-tier">
-          <h3><span class="tier-tag">Tier 1</span>Hard waste — measured</h3>
-          <p>Observed, non-inferential dollars: frontier-model tokens spent on tasks with a defined cheaper-tier policy equivalent, priced at the rate delta; near-duplicate calls, retry storms, and scheduled jobs producing unconsumed output; agentic loops exceeding step or cost budgets without terminal output; paid seats with zero or de-minimis usage. Arithmetic on observed telemetry — no attribution model is involved. Tier 1 leads every report.</p>
-        </article>
-        <article class="method-tier">
-          <h3><span class="tier-tag">Tier 2</span>Efficiency vs. benchmark — compared</h3>
-          <p>Cost per counted output unit, compared against the customer's own pre-AI or trailing baseline and/or the cross-company benchmark for the same workflow class. Because both sides of the comparison are ratios, no dollar value is ever assigned to the output itself. Reported as a percentile and a multiple vs. baseline, with the comparison set size disclosed.</p>
-        </article>
-        <article class="method-tier">
-          <h3><span class="tier-tag">Tier 3</span>Value attribution — only where priced</h3>
-          <p>Only where the system of record prices the output: Klade Ratio (workflow) = attributable priced output over the window ÷ fully-loaded AI cost over the window. Priced output is attributed via, in preference order: (1) a matched non-AI comparison group within the same org; (2) the customer's own pre-adoption baseline, trend-adjusted; (3) a benchmark counterfactual, flagged as lowest confidence. Self-reported time savings are inadmissible. Every ratio is reported as an interval whose bounds are the attribution method applied conservatively vs. neutrally. A single-point score is not offered.</p>
-        </article>
-      </div>
-
-      <h3>Qualification and observation window</h3>
-      <p>A workflow is in scope if and only if its output is counted in a system of record independent of Klade and of the AI tooling. Workflows that fail the test are classified as unvalued and their spend is reported without a ratio. The window requires a minimum 60 days of telemetry overlap between spend and output data; workflows below 50 output units in the window are reported Tier 1/Tier 2 only, flagged low-n. Software engineering workflows are excluded categorically.</p>
-
-      <h3>Data sources and handling</h3>
-      <p>Provider admin APIs via customer-created, read-only, scoped keys (usage and cost endpoints only), and output exports from customer systems of record — counts, timestamps, task codes, with content redacted at source where applicable. Metadata only: Klade never accesses prompt or completion content, and installs nothing in the customer environment. The engagement runs inside Klade's SOC 2-scoped environment; customer data is destroyed at engagement close per contract.</p>
-
-      <h3>Stated limitations</h3>
-      <ol class="limitations">
-        <li>Output counts measure throughput, not quality. Klade does not measure quality and does not claim to.</li>
-        <li>Attribution in Tier 3 is a counterfactual estimate; the range brackets it, it does not eliminate it.</li>
-        <li>Copilot/Microsoft estates expose aggregate-only telemetry by vendor policy; such estates receive Tier 1 (partial) and Tier 2 treatment only, disclosed as such.</li>
-        <li>The benchmark's power grows with rows; early benchmarks disclose n and should be weighted accordingly.</li>
-        <li>Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.</li>
-      </ol>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="site-footer-inner">
       <p class="js-demo-notice"></p>
-      <p>Klade — fixed-price AI efficiency audits. Methodology v<span class="js-methodology-version"></span>, published and versioned. All figures render at load time from <code>data/firm_data.json</code>.</p>
+      <p>Klade — fixed-price AI efficiency audits. Run under <a href="https://kladeai.com/methodology.html">Methodology v<span class="js-methodology-version"></span></a> — published, versioned, limitations stated. The workflow is the only unit of analysis; the three tiers are never blended. All figures render at load time from <code>data/firm_data.json</code>.</p>
     </div>
   </footer>
 
