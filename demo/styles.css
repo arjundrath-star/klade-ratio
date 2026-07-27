@@ -9,6 +9,7 @@
   --rule: #e2e3e4;
   --rule-strong: #c4c7ca;
   --accent: #1b3d8f;
+  --accent-dark: #142e6c;
   --red: #a11a1a;
   --green: #1e6b34;
 
@@ -130,9 +131,8 @@ code {
 /* Engagement head */
 
 .engagement-head {
-  padding: var(--s-8) 0 0;
+  padding: var(--s-8) 0 var(--s-4);
   border-bottom: 1px solid var(--rule-strong);
-  padding-bottom: var(--s-4);
 }
 
 .engagement-head h1 {
@@ -170,23 +170,70 @@ code {
   color: var(--red);
 }
 
-/* Sections */
+/* Overview section + panel grid */
 
 .section {
-  margin: var(--s-12) 0;
+  margin: 0 0 var(--s-8);
   scroll-margin-top: var(--s-16);
 }
 
-.section h2 {
-  margin: 0 0 var(--s-2);
-  font-size: 20px;
-  font-weight: 650;
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-12);
 }
 
-.section h3 {
-  margin: var(--s-6) 0 var(--s-2);
-  font-size: 14px;
-  font-weight: 650;
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .span-3 { grid-column: span 3; }
+  .span-4 { grid-column: span 4; }
+  .span-5 { grid-column: span 5; }
+  .span-7 { grid-column: span 7; }
+  .span-8 { grid-column: span 8; }
+  .span-12 { grid-column: span 12; }
+}
+
+.panel {
+  /* min-width: 0 lets wide tables scroll inside the panel instead of blowing out the grid track */
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: var(--s-4) 20px 20px;
+  scroll-margin-top: var(--s-16);
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+  margin: 0 0 var(--s-3);
+}
+
+.panel-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.panel-basis {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-3);
+  text-align: right;
+}
+
+.panel-foot {
+  margin: var(--s-3) 0 0;
+  font-size: 11px;
+  color: var(--ink-3);
 }
 
 .section-intro {
@@ -198,7 +245,6 @@ code {
 
 .tier-tag {
   display: inline-block;
-  vertical-align: 2px;
   margin-right: var(--s-2);
   padding: 1px var(--s-2);
   border: 1px solid var(--rule-strong);
@@ -249,13 +295,93 @@ code {
   color: var(--ink-2);
 }
 
-/* Spend composition */
+/* Weekly spend chart */
 
-.composition {
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.weekly-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 560px;
+}
+
+.weekly-chart .bar {
+  fill: var(--accent);
+}
+
+.weekly-chart .bar:hover {
+  fill: var(--accent-dark);
+}
+
+.weekly-chart .grid-line {
+  stroke: var(--rule);
+}
+
+.weekly-chart .base-line {
+  stroke: var(--rule-strong);
+}
+
+.weekly-chart .axis-num {
+  font-size: 10px;
+  fill: var(--ink-3);
+}
+
+.weekly-chart .val {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.weekly-chart .spike-line {
+  stroke: var(--red);
+  stroke-width: 1.5;
+}
+
+.weekly-chart .spike-label {
+  font-size: 11px;
+  font-weight: 600;
+  fill: var(--red);
+}
+
+/* Usage mix */
+
+.mix-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--s-6);
-  margin-top: var(--s-8);
+  grid-template-columns: minmax(110px, 38%) 1fr max-content;
+  gap: var(--s-3);
+  align-items: center;
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mix-row:last-child {
+  border-bottom: none;
+}
+
+.mix-type {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mix-desc {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.mix-bar {
+  display: block;
+  height: 11px;
+  fill: var(--accent);
+}
+
+.mix-value {
+  text-align: right;
+  font-size: 13px;
 }
 
 /* Tables */
@@ -289,6 +415,10 @@ thead th {
   background: var(--panel);
 }
 
+thead th abbr {
+  text-decoration: none;
+}
+
 .num {
   text-align: right;
 }
@@ -317,6 +447,22 @@ tfoot th {
 
 .muted {
   color: var(--ink-3);
+}
+
+.share-cell {
+  white-space: nowrap;
+}
+
+.share-bar {
+  display: inline-block;
+  height: 8px;
+  background: var(--accent);
+  margin-right: var(--s-2);
+  vertical-align: middle;
+}
+
+.seat-name {
+  font-weight: 600;
 }
 
 /* Tier column separation — the three tiers stay visually distinct */
@@ -501,19 +647,14 @@ sup.fn {
   color: var(--accent);
 }
 
-/* Mini tables (spend composition) */
+/* Mini tables (composition panels) */
 
-.mini caption {
-  padding-bottom: var(--s-2);
-  text-align: left;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+table.mini th[scope="row"] {
+  font-weight: 400;
   color: var(--ink-2);
 }
 
-/* Unvalued + methodology */
+/* Unvalued */
 
 .standing {
   margin: var(--s-6) 0 0;
@@ -531,39 +672,6 @@ sup.fn {
   margin-top: var(--s-2);
   font-size: 12px;
   color: var(--ink-2);
-}
-
-.method-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--s-6);
-  margin-top: var(--s-6);
-}
-
-.method-tier {
-  border-top: 2px solid var(--ink);
-  padding-top: var(--s-3);
-}
-
-.method-tier h3 {
-  margin: 0 0 var(--s-2);
-}
-
-.method-tier p,
-.section > p {
-  font-size: 13.5px;
-  max-width: 76ch;
-}
-
-.limitations {
-  margin: var(--s-2) 0 0;
-  padding-left: 1.4em;
-  max-width: 76ch;
-  font-size: 13.5px;
-}
-
-.limitations li {
-  margin: var(--s-2) 0;
 }
 
 /* Load error */

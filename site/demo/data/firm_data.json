@@ -47,15 +47,33 @@
         "seats_usd": 6960.0
       },
       {
-        "provider": "OpenAI (per-user consumption)",
-        "usd": 18300.01,
-        "inference_usd": 13950.01,
-        "seats_usd": 4350.0
+        "provider": "OpenAI",
+        "usd": 13648.01,
+        "inference_usd": 10342.01,
+        "seats_usd": 3306.0
       },
       {
-        "provider": "Other metered providers",
-        "usd": 7320.0,
-        "inference_usd": 7320.0,
+        "provider": "Google Gemini Enterprise",
+        "usd": 4652.0,
+        "inference_usd": 3608.0,
+        "seats_usd": 1044.0
+      },
+      {
+        "provider": "Exa",
+        "usd": 3180.0,
+        "inference_usd": 3180.0,
+        "seats_usd": 0.0
+      },
+      {
+        "provider": "People Data Labs",
+        "usd": 2470.0,
+        "inference_usd": 2470.0,
+        "seats_usd": 0.0
+      },
+      {
+        "provider": "Deepgram",
+        "usd": 1670.0,
+        "inference_usd": 1670.0,
         "seats_usd": 0.0
       }
     ],
@@ -81,7 +99,7 @@
     "by_program": [
       {
         "program": "Anthropic Enterprise",
-        "type": "Enterprise subscription — seats + metered API",
+        "type": "Enterprise subscription, seats plus metered API",
         "owner": "Firm-wide",
         "keys": 3,
         "usd": 34510.02
@@ -91,31 +109,156 @@
         "type": "Per-user consumption",
         "owner": "Firm-wide",
         "keys": 2,
-        "usd": 18300.01
+        "usd": 13648.01
+      },
+      {
+        "program": "Google Gemini Enterprise",
+        "type": "Workspace add-on, seats plus metered API",
+        "owner": "Ops/Finance/IR",
+        "keys": 1,
+        "usd": 4652.0
       },
       {
         "program": "Exa",
-        "type": "API key — deal-sourcing search",
+        "type": "API key, deal-sourcing search",
         "owner": "Investment",
         "keys": 1,
         "usd": 3180.0
       },
       {
         "program": "People Data Labs",
-        "type": "API key — contact enrichment",
+        "type": "API key, contact enrichment",
         "owner": "Investment",
         "keys": 1,
         "usd": 2470.0,
-        "note": "Runaway enrichment loop, Jul 4–6 — see waste ledger. Step budget now enforced."
+        "note": "Runaway enrichment loop, Jul 4-6. See waste ledger; step budget now enforced."
       },
       {
         "program": "Deepgram",
-        "type": "API key — call transcription",
+        "type": "API key, call transcription",
         "owner": "Platform",
         "keys": 1,
         "usd": 1670.0
       }
-    ]
+    ],
+    "weekly_spend": {
+      "basis": "fully-loaded USD per week, 13 weeks ending Jul 14",
+      "annotation": {
+        "week_index": 11,
+        "label": "Runaway enrichment loop, Jul 4-6",
+        "amount_usd": 2100.0
+      },
+      "weeks": [
+        4380.0,
+        4310.0,
+        4490.0,
+        4400.0,
+        4520.0,
+        4610.0,
+        4340.0,
+        4480.0,
+        4550.0,
+        4630.0,
+        4390.0,
+        6620.03,
+        4410.0
+      ]
+    },
+    "usage_types": {
+      "basis": "metered inference USD, window",
+      "rows": [
+        {
+          "type": "Interactive assistants",
+          "desc": "chat, drafting, analysis",
+          "usd": 21650.0
+        },
+        {
+          "type": "Agent runs",
+          "desc": "autonomous multi-step tasks",
+          "usd": 13940.0
+        },
+        {
+          "type": "Scheduled jobs",
+          "desc": "recurring generation and processing",
+          "usd": 7910.0
+        },
+        {
+          "type": "Search, enrichment, transcription",
+          "desc": "API programs",
+          "usd": 5320.03
+        }
+      ]
+    },
+    "top_seats": {
+      "basis": "metered inference USD attributed per seat, window; cost accounting only",
+      "median_seat_usd": 560.0,
+      "rows": [
+        {
+          "name": "Dana Okafor",
+          "title": "Principal",
+          "team": "Investment",
+          "usd": 2840.0,
+          "wow_pct": 6,
+          "top_program": "Anthropic Enterprise"
+        },
+        {
+          "name": "Miles Hartmann",
+          "title": "Vice President",
+          "team": "Investment",
+          "usd": 2310.0,
+          "wow_pct": -3,
+          "top_program": "Anthropic Enterprise"
+        },
+        {
+          "name": "Priya Raghavan",
+          "title": "Associate",
+          "team": "Investment",
+          "usd": 2140.0,
+          "wow_pct": 11,
+          "top_program": "OpenAI"
+        },
+        {
+          "name": "Tom Esposito",
+          "title": "Platform Lead",
+          "team": "Platform",
+          "usd": 1980.0,
+          "wow_pct": 2,
+          "top_program": "Anthropic Enterprise"
+        },
+        {
+          "name": "Grace Lindqvist",
+          "title": "Research Analyst",
+          "team": "Investment",
+          "usd": 1760.0,
+          "wow_pct": -8,
+          "top_program": "OpenAI"
+        },
+        {
+          "name": "Sam Delgado",
+          "title": "IR Manager",
+          "team": "Ops/Finance/IR",
+          "usd": 1430.0,
+          "wow_pct": 4,
+          "top_program": "Google Gemini Enterprise"
+        },
+        {
+          "name": "Jun Kimura",
+          "title": "Legal Operations",
+          "team": "Ops/Finance/IR",
+          "usd": 1280.0,
+          "wow_pct": 1,
+          "top_program": "Anthropic Enterprise"
+        },
+        {
+          "name": "Noah Brandt",
+          "title": "Associate",
+          "team": "Investment",
+          "usd": 1150.0,
+          "wow_pct": -5,
+          "top_program": "Exa"
+        }
+      ]
+    }
   },
   "workflows": [
     {

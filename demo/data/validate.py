@@ -257,14 +257,44 @@ def main():
             errors.append(
                 f"spend_summary.by_program sum ({by_program_sum}) != total_usd ({total_usd})"
             )
-        api_key_sum = round(sum(r["usd"] for r in by_program if r["type"].startswith("API key")), 2)
-        other_row = next((p for p in by_provider if p["provider"].startswith("Other")), None)
-        if other_row is None:
-            errors.append("by_provider has no 'Other metered providers' row to reconcile API keys against")
-        elif not approx(api_key_sum, other_row["usd"], ROUNDING_TOLERANCE_USD):
+        prog_usd = sorted(round(r["usd"], 2) for r in by_program)
+        prov_usd = sorted(round(p["usd"], 2) for p in by_provider)
+        if prog_usd != prov_usd:
             errors.append(
-                f"by_program API-key rows sum ({api_key_sum}) != Other metered providers ({other_row['usd']})"
+                f"by_program amounts {prog_usd} do not match by_provider amounts {prov_usd} row-for-row"
             )
+
+    # weekly_spend: 13 weeks summing to total_usd; annotation points at the spike week
+    weekly = data["spend_summary"].get("weekly_spend", {})
+    weeks = weekly.get("weeks", [])
+    if len(weeks) != 13:
+        errors.append(f"weekly_spend.weeks should have 13 entries, found {len(weeks)}")
+    elif not approx(round(sum(weeks), 2), total_usd, ROUNDING_TOLERANCE_USD):
+        errors.append(f"weekly_spend sum ({round(sum(weeks), 2)}) != total_usd ({total_usd})")
+    ann = weekly.get("annotation")
+    if ann and weeks and weeks[ann["week_index"]] != max(weeks):
+        errors.append("weekly_spend annotation does not point at the maximum week")
+
+    # usage_types: rows sum to total metered inference
+    usage = data["spend_summary"].get("usage_types", {}).get("rows", [])
+    usage_sum = round(sum(r["usd"] for r in usage), 2)
+    provider_inference = round(sum(p["inference_usd"] for p in by_provider), 2)
+    if not approx(usage_sum, provider_inference, ROUNDING_TOLERANCE_USD):
+        errors.append(f"usage_types sum ({usage_sum}) != total metered inference ({provider_inference})")
+
+    # top_seats: spend accounting only — no ratio/score fields allowed; sums must stay
+    # below total inference; median below the top seat
+    top = data["spend_summary"].get("top_seats", {})
+    seat_rows = top.get("rows", [])
+    forbidden = {"ratio", "ratio_low", "ratio_high", "score", "percentile"}
+    for r in seat_rows:
+        if forbidden & set(r.keys()):
+            errors.append(f"top_seats row {r.get('name')}: carries scoring fields {forbidden & set(r.keys())} — spend accounting only (Methodology §7)")
+    seat_sum = round(sum(r["usd"] for r in seat_rows), 2)
+    if seat_sum >= provider_inference:
+        errors.append(f"top_seats sum ({seat_sum}) >= total metered inference ({provider_inference})")
+    if seat_rows and top.get("median_seat_usd", 0) >= max(r["usd"] for r in seat_rows):
+        errors.append("top_seats median_seat_usd should sit below the top seat")
 
     # --- (d) Seat reconciliation from the rate card ---
     # Active seats are allocated to workflows; idle seats are the wf-004 waste finding.

@@ -4,7 +4,7 @@ You are building demo and marketing artifacts for Klade: an AI efficiency audit 
 
 ## Hard rules (never violate)
 
-1. **Workflow-level only.** No per-employee views, columns, charts, or copy anywhere in any artifact. If a design wants a person, use a workflow.
+1. **Workflow-level scoring only.** Output counts, ratios, percentiles, and scores never attach to a person — only to workflows. Per-person SPEND accounting is allowed (founder decision, Jul 27): named seats may appear with dollar spend, program, and usage-type attribution, the same way any expense system names who spent what. If a design wants to judge a person, use a workflow instead.
 2. **Ranges, not points.** Every Tier 3 Klade Ratio renders as an interval (e.g., "3.2–4.6×") with a confidence-tier label. Never a single number, never a composite "overall score."
 3. **Tiers stay separate.** Tier 1 (hard waste, $), Tier 2 (vs. benchmark, percentile/multiple), Tier 3 (ratio range) are visually and verbally distinct. Never sum or average across tiers.
 4. **Demo data is labeled.** Every demo surface carries a persistent, unobtrusive "Demonstration data — Meridian Ridge Capital is fictional" marker.

@@ -27,6 +27,18 @@
     return node;
   }
 
+  function svgEl(tag, attrs, ...children) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    }
+    for (const child of children) {
+      if (child == null) continue;
+      node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    }
+    return node;
+  }
+
   function ordinal(n) {
     const suffixes = ['th', 'st', 'nd', 'rd'];
     const v = n % 100;
@@ -42,6 +54,12 @@
   function fmtWindow(win) {
     const sameYear = win.start.slice(0, 4) === win.end.slice(0, 4);
     return `${fmtDate(win.start, !sameYear)} – ${fmtDate(win.end, true)}`;
+  }
+
+  function weekStartISO(startIso, index) {
+    const d = new Date(`${startIso}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + index * 7);
+    return d.toISOString().slice(0, 10);
   }
 
   function periodLabel(period) {
@@ -73,20 +91,15 @@
     const span = max - min || 1;
     const step = (w - 2 * pad) / (values.length - 1);
 
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('class', 'spark');
-    svg.setAttribute('width', w);
-    svg.setAttribute('height', h);
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.setAttribute('role', 'img');
+    const svg = svgEl('svg', {
+      class: 'spark', width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img',
+    });
 
     const first = values[0];
     const last = values[values.length - 1];
     const label = `Weekly cost per output, ${values.length} weeks: ${usdCents.format(first)} in week 1 to ${usdCents.format(last)} in week ${values.length}`;
     svg.setAttribute('aria-label', label);
-    const title = document.createElementNS(SVG_NS, 'title');
-    title.textContent = label;
-    svg.append(title);
+    svg.append(svgEl('title', null, label));
 
     const points = values
       .map((v, i) => {
@@ -95,15 +108,13 @@
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(' ');
-    const line = document.createElementNS(SVG_NS, 'polyline');
-    line.setAttribute('points', points);
-    svg.append(line);
+    svg.append(svgEl('polyline', { points }));
 
-    const dot = document.createElementNS(SVG_NS, 'circle');
-    dot.setAttribute('cx', (pad + (values.length - 1) * step).toFixed(1));
-    dot.setAttribute('cy', (h - pad - ((last - min) / span) * (h - 2 * pad)).toFixed(1));
-    dot.setAttribute('r', 2);
-    svg.append(dot);
+    svg.append(svgEl('circle', {
+      cx: (pad + (values.length - 1) * step).toFixed(1),
+      cy: (h - pad - ((last - min) / span) * (h - 2 * pad)).toFixed(1),
+      r: 2,
+    }));
 
     return svg;
   }
@@ -141,42 +152,6 @@
     chips.push(`Methodology v${meta.methodology_version}`);
     document.getElementById('status-chips').append(
       ...chips.map((c) => el('li', { class: 'chip' }, c)));
-  }
-
-  function renderPrograms(data) {
-    const rows = [...data.spend_summary.by_program].sort((a, b) => b.usd - a.usd);
-    const total = data.spend_summary.total_usd;
-
-    const thead = el('thead', null, el('tr', null,
-      el('th', { scope: 'col' }, 'Program'),
-      el('th', { scope: 'col' }, 'Type'),
-      el('th', { scope: 'col' }, 'Owner'),
-      el('th', { scope: 'col', class: 'num' }, 'Keys'),
-      el('th', { scope: 'col', class: 'num' }, 'Spend (USD, window)'),
-      el('th', { scope: 'col', class: 'num' }, 'Share'),
-    ));
-
-    const tbody = el('tbody', null, ...rows.map((r) => {
-      const nameCell = el('th', { scope: 'row' }, r.program,
-        r.note ? el('span', { class: 'cell-sub program-note' }, r.note) : null);
-      return el('tr', null,
-        nameCell,
-        el('td', null, r.type),
-        el('td', null, r.owner),
-        el('td', { class: 'num' }, integer.format(r.keys)),
-        el('td', { class: 'num' }, usdWhole.format(r.usd)),
-        el('td', { class: 'num' }, `${((r.usd / total) * 100).toFixed(1)}%`));
-    }));
-
-    const tfoot = el('tfoot', null, el('tr', null,
-      el('td', { colspan: '4' }, 'Fully-loaded AI spend — window'),
-      el('td', { class: 'num' }, usdWhole.format(total)),
-      el('td', { class: 'num' }, '100%')));
-
-    document.getElementById('programs-table').append(
-      el('table', null,
-        el('caption', { class: 'visually-hidden' }, 'Spend by subscription and API key'),
-        thead, tbody, tfoot));
   }
 
   function stat(label, value, sub, opts) {
@@ -228,13 +203,183 @@
     );
   }
 
-  function miniTable(caption, rows) {
-    const captionEl = el('caption', null);
-    captionEl.append(...(Array.isArray(caption) ? caption : [caption]));
-    const tbody = el('tbody', null,
-      ...rows.map(([label, value]) =>
-        el('tr', null, el('th', { scope: 'row' }, label), el('td', { class: 'num' }, value))));
-    return el('table', { class: 'mini' }, captionEl, tbody);
+  // Bar with only the top corners rounded; a rect rx would round the baseline corners too.
+  function barPath(x, top, width, base, radius) {
+    const r = Math.min(radius, (base - top) / 2, width / 2);
+    return `M${x.toFixed(1)},${base.toFixed(1)}` +
+      `V${(top + r).toFixed(1)}` +
+      `Q${x.toFixed(1)},${top.toFixed(1)} ${(x + r).toFixed(1)},${top.toFixed(1)}` +
+      `H${(x + width - r).toFixed(1)}` +
+      `Q${(x + width).toFixed(1)},${top.toFixed(1)} ${(x + width).toFixed(1)},${(top + r).toFixed(1)}` +
+      `V${base.toFixed(1)}Z`;
+  }
+
+  function renderWeeklySpend(data) {
+    const ws = data.spend_summary.weekly_spend;
+    const weeks = ws.weeks;
+    const ann = ws.annotation;
+    document.getElementById('spend-basis').textContent = ws.basis;
+
+    // Fixed viewBox; the SVG scales proportionally to the panel width.
+    const W = 720;
+    const H = 206;
+    const left = 34;
+    const right = W - 8;
+    const base = 176;
+    const top = 26;
+    const yMax = 8000;
+    const slot = (right - left) / weeks.length;
+    const y = (v) => base - (v / yMax) * (base - top);
+
+    const svg = svgEl('svg', {
+      class: 'weekly-chart',
+      viewBox: `0 0 ${W} ${H}`,
+      role: 'img',
+      'aria-label': `Weekly fully-loaded AI spend, ${weeks.length} weeks, USD`,
+    });
+
+    for (const gv of [2000, 4000, 6000]) {
+      const gy = y(gv).toFixed(1);
+      svg.append(
+        svgEl('line', { class: 'grid-line', x1: left, x2: right, y1: gy, y2: gy }),
+        svgEl('text', {
+          class: 'axis-num', x: left - 8, y: (y(gv) + 3).toFixed(1), 'text-anchor': 'end',
+        }, `$${gv / 1000}k`));
+    }
+
+    weeks.forEach((v, i) => {
+      svg.append(svgEl('path', {
+        class: 'bar',
+        d: barPath(left + i * slot + 1, y(v), slot - 2, base, 2),
+      }, svgEl('title', null,
+        `Week of ${fmtDate(weekStartISO(data.meta.window.start, i), true)}: ${usdWhole.format(v)}`)));
+    });
+
+    svg.append(svgEl('line', { class: 'base-line', x1: left, x2: right, y1: base, y2: base }));
+
+    for (const i of [0, 4, 8, 12]) {
+      if (i >= weeks.length) continue;
+      svg.append(svgEl('text', {
+        class: 'axis-num', x: (left + i * slot + slot / 2).toFixed(1), y: 194, 'text-anchor': 'middle',
+      }, `wk ${i + 1}`));
+    }
+
+    for (const i of new Set([ann.week_index, weeks.length - 1])) {
+      svg.append(svgEl('text', {
+        class: 'val', x: (left + i * slot + slot / 2).toFixed(1), y: (y(weeks[i]) - 5).toFixed(1),
+        'text-anchor': 'middle',
+      }, usdWhole.format(weeks[i])));
+    }
+
+    const spikeLeft = left + ann.week_index * slot + 1;
+    const spikeRight = spikeLeft + slot - 2;
+    const markerY = (y(weeks[ann.week_index]) - 18).toFixed(1);
+    svg.append(
+      svgEl('line', { class: 'spike-line', x1: spikeLeft.toFixed(1), x2: spikeRight.toFixed(1), y1: markerY, y2: markerY }),
+      svgEl('text', {
+        class: 'spike-label', x: spikeRight.toFixed(1), y: (Number(markerY) - 8).toFixed(1), 'text-anchor': 'end',
+      }, `${ann.label} · +${usdWhole.format(ann.amount_usd)}`));
+
+    document.getElementById('weekly-chart').append(svg);
+  }
+
+  function renderUsageMix(data) {
+    const ut = data.spend_summary.usage_types;
+    document.getElementById('mix-basis').textContent = ut.basis;
+    const total = ut.rows.reduce((sum, r) => sum + r.usd, 0);
+    const max = Math.max(...ut.rows.map((r) => r.usd));
+    const wrap = document.getElementById('usage-mix');
+
+    for (const r of ut.rows) {
+      // Left end stays square: the small rect covers the rx rounding on that side.
+      const bar = svgEl('svg', { class: 'mix-bar', height: 11, 'aria-hidden': 'true' },
+        svgEl('rect', { width: '100%', height: 11, rx: 2 }),
+        svgEl('rect', { width: 3, height: 11 }));
+      bar.style.width = `${((r.usd / max) * 100).toFixed(1)}%`;
+
+      wrap.append(el('div', { class: 'mix-row' },
+        el('div', null,
+          el('p', { class: 'mix-type' }, r.type),
+          el('p', { class: 'mix-desc' }, r.desc)),
+        el('div', null, bar),
+        el('div', { class: 'mix-value' }, usdWhole.format(r.usd),
+          el('span', { class: 'cell-sub' }, `${((r.usd / total) * 100).toFixed(1)}% of metered`))));
+    }
+  }
+
+  function renderPrograms(data) {
+    const rows = [...data.spend_summary.by_program].sort((a, b) => b.usd - a.usd);
+    const total = data.spend_summary.total_usd;
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Program'),
+      el('th', { scope: 'col' }, 'Type'),
+      el('th', { scope: 'col' }, 'Owner'),
+      el('th', { scope: 'col', class: 'num' }, 'Keys'),
+      el('th', { scope: 'col', class: 'num' }, 'Spend (USD, window)'),
+      el('th', { scope: 'col', class: 'num' }, 'Share'),
+    ));
+
+    const tbody = el('tbody', null, ...rows.map((r) => {
+      const share = (r.usd / total) * 100;
+      const shareBar = el('span', { class: 'share-bar', 'aria-hidden': 'true' });
+      shareBar.style.width = `${Math.max(2, share * 0.6).toFixed(1)}px`;
+      return el('tr', null,
+        el('th', { scope: 'row' }, r.program,
+          r.note ? el('span', { class: 'cell-sub program-note' }, r.note) : null),
+        el('td', null, r.type),
+        el('td', null, r.owner),
+        el('td', { class: 'num' }, integer.format(r.keys)),
+        el('td', { class: 'num' }, usdWhole.format(r.usd)),
+        el('td', { class: 'num share-cell' }, shareBar, `${share.toFixed(1)}%`));
+    }));
+
+    const tfoot = el('tfoot', null, el('tr', null,
+      el('td', { colspan: '4' }, 'Fully-loaded AI spend — window'),
+      el('td', { class: 'num' }, usdWhole.format(total)),
+      el('td', { class: 'num' }, '100%')));
+
+    document.getElementById('programs-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Spend by subscription and API key'),
+        thead, tbody, tfoot));
+  }
+
+  function renderTopSeats(data) {
+    const ts = data.spend_summary.top_seats;
+    document.getElementById('people-basis').textContent =
+      `Median active seat: ${usdWhole.format(ts.median_seat_usd)} / window`;
+
+    const thead = el('thead', null, el('tr', null,
+      el('th', { scope: 'col' }, 'Person'),
+      el('th', { scope: 'col' }, 'Top program'),
+      el('th', { scope: 'col', class: 'num' }, 'Window spend (USD)'),
+      el('th', { scope: 'col', class: 'num' },
+        el('abbr', { title: 'Week-over-week change in spend' }, 'WoW')),
+    ));
+
+    // Spend movement is not judged: WoW deltas render in plain ink, signed, uncolored.
+    const signed = (p) => (p > 0 ? `+${p}%` : p < 0 ? `−${Math.abs(p)}%` : '0%');
+
+    const tbody = el('tbody', null, ...ts.rows.map((r) =>
+      el('tr', null,
+        el('th', { scope: 'row', class: 'seat-name' }, r.name,
+          el('span', { class: 'cell-sub' }, `${r.title} · ${r.team}`)),
+        el('td', null, r.top_program),
+        el('td', { class: 'num' }, usdWhole.format(r.usd)),
+        el('td', { class: 'num' }, signed(r.wow_pct)))));
+
+    document.getElementById('seats-table').append(
+      el('table', null,
+        el('caption', { class: 'visually-hidden' }, 'Top seats by metered spend'),
+        thead, tbody));
+  }
+
+  function miniTable(rows) {
+    return el('table', { class: 'mini' },
+      el('tbody', null,
+        ...rows.map(([label, value]) =>
+          el('tr', null, el('th', { scope: 'row' }, label), el('td', { class: 'num' }, value)))));
   }
 
   function renderComposition(data) {
@@ -242,31 +387,32 @@
     const months = data.meta.window.days / 30;
     const unvaluedTotal = data.unvalued.reduce((sum, u) => sum + u.spend_usd, 0);
     const idleSeats = ss.seats.provisioned - ss.seats.active;
-    const container = document.getElementById('composition');
-    container.append(
-      miniTable('Spend by provider — USD, window',
-        ss.by_provider.map((p) => [p.provider, usdWhole.format(p.usd)])),
-      miniTable('Metered inference by model tier — USD, window',
-        ss.by_model_tier.map((t) => [t.tier, usdWhole.format(t.usd)])),
-      miniTable('Seat licenses', [
+
+    document.getElementById('comp-provider-body').append(
+      miniTable(ss.by_provider.map((p) => [p.provider, usdWhole.format(p.usd)])));
+    document.getElementById('comp-tier-body').append(
+      miniTable(ss.by_model_tier.map((t) => [t.tier, usdWhole.format(t.usd)])));
+    document.getElementById('comp-seats-body').append(
+      miniTable([
         ['Provisioned', `${integer.format(ss.seats.provisioned)} seats`],
         ['Active in window', `${integer.format(ss.seats.active)} seats`],
         ['Idle', `${integer.format(idleSeats)} seats`],
         ['License cost', `${usdWhole.format(ss.seats.monthly_cost_usd)} per seat per month`],
-      ]),
-      miniTable(['Spend per person — firm-level averages ', footnote('2')], [
+      ]));
+    document.getElementById('comp-person-body').append(
+      miniTable([
         ['All-in AI spend',
           `${usdWhole.format((ss.total_usd + unvaluedTotal) / data.firm.headcount / months)} per person per month`],
         ['Fully-loaded, active seats',
           `${usdWhole.format(ss.total_usd / ss.seats.active / months)} per seat per month`],
         ['Idle seat cost',
           `${usdWhole.format(idleSeats * ss.seats.monthly_cost_usd * months)} per quarter — see waste ledger`],
-      ]),
-    );
+      ]));
+
     document.getElementById('overview-footnotes').append(
       el('li', null,
         'Firm-level averages over the window; the per-person figure includes unvalued-workflow spend. ' +
-        'Klade reports no individual usage and scores no individuals (Methodology §7).'),
+        'Per-seat figures are cost accounting only; no output, ratio, or score is attributed to individuals (Methodology §7).'),
     );
   }
 
@@ -536,8 +682,11 @@
     fillAll('.js-methodology-version', data.meta.methodology_version);
     renderEngagementHead(data);
     renderStats(data);
-    renderComposition(data);
+    renderWeeklySpend(data);
+    renderUsageMix(data);
     renderPrograms(data);
+    renderTopSeats(data);
+    renderComposition(data);
     renderRatioExplainer(data);
     renderWasteLedger(data);
     renderWorkflows(data);

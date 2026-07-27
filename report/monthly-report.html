@@ -1,54 +1,61 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Klade — AI Efficiency Audit — Monthly Report, July 2026 — Meridian Ridge Capital</title>
+<title>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-:root { --ink:#17181a; --mut:#565a60; --accent:#1e3a5f; --waste:#b42318; --rule:#d9d8d3; }
-body { font-family: "Liberation Sans", Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { width: 8.5in; height: 11in; padding: 0.8in 0.85in 1in; position: relative; page-break-after: always; overflow: hidden; }
-.pfoot { position: absolute; left: 0.85in; right: 0.85in; bottom: 0.45in; display: flex; justify-content: space-between; gap: 12pt; font-size: 7.5pt; color: var(--mut); border-top: 0.5pt solid var(--rule); padding-top: 5pt; }
-h1, h2, h3, .wordmark, .cover-firm { font-family: "Liberation Serif", Georgia, serif; }
-h2 { font-size: 17pt; font-weight: 700; margin-bottom: 10pt; letter-spacing: -0.01em; }
-h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
-.snum { display: inline-block; min-width: 22pt; color: var(--accent); }
-p { margin-bottom: 7pt; max-width: 6.6in; }
-.lede { color: var(--mut); margin-bottom: 12pt; }
+:root { --ink:#17181a; --mut:#565a60; --accent:#1e3a5f; --waste:#b42318; --rule:#d9d8d3; --band:#f3f2ee; --bar:#c9c8c2; }
+body { font-family: "Liberation Sans", Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.85in 0.9in 1in; position: relative; page-break-after: always; overflow: hidden; }
+.pfoot { position: absolute; left: 0.9in; right: 0.9in; bottom: 0.45in; display: flex; justify-content: space-between; gap: 12pt; font-size: 7.5pt; color: var(--mut); border-top: 0.5pt solid var(--rule); padding-top: 5pt; }
+h1, h2, h3, .wordmark, .extitle, .sidebar-head { font-family: "Liberation Serif", Georgia, serif; }
+h2 { font-size: 18pt; font-weight: 700; margin-bottom: 10pt; letter-spacing: -0.01em; }
+h3 { font-size: 11.5pt; margin: 13pt 0 4pt; }
+.snum { display: inline-block; min-width: 24pt; color: var(--accent); }
+p { margin-bottom: 7pt; max-width: 6.5in; }
 .fine { font-size: 8pt; color: var(--mut); }
 .sub { font-size: 8pt; color: var(--mut); font-weight: 400; }
 .waste { color: var(--waste); font-weight: 700; }
-.accent { color: var(--accent); }
-.mt { margin-top: 20pt; }
-table.data { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 6pt 0 4pt; }
+.rule { border: none; border-top: 0.5pt solid var(--rule); margin: 16pt 0 12pt; }
+/* exhibits */
+.exhibit { background: var(--band); padding: 10pt 12pt 8pt; margin: 10pt 0 12pt; }
+.exlabel { font-size: 8pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2pt; }
+.extitle { font-size: 11.5pt; font-weight: 700; margin-bottom: 8pt; max-width: 6in; }
+.exnote { font-size: 7.5pt; color: var(--mut); margin: 4pt 0 0; }
+table.data { width: 100%; border-collapse: collapse; font-size: 9pt; background: #fff; }
 table.data.small { font-size: 8.25pt; }
-table.data th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); text-align: left; border-bottom: 1pt solid var(--ink); padding: 3pt 6pt 3pt 0; }
-table.data td { padding: 5pt 6pt 5pt 0; border-bottom: 0.5pt solid var(--rule); vertical-align: top; }
+table.data.small td { padding: 3.5pt 5pt; }
+table.data.small .sub { font-size: 7.25pt; }
+table.data th { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mut); text-align: left; border-bottom: 1pt solid var(--ink); padding: 4pt 6pt; }
+table.data td { padding: 5pt 6pt; border-bottom: 0.5pt solid var(--rule); vertical-align: top; }
 table.data .num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
 table.data tfoot td { border-top: 2pt double var(--ink); border-bottom: none; font-weight: 700; }
-blockquote { border-left: 2pt solid var(--ink); padding-left: 10pt; margin: 12pt 0; font-size: 10pt; max-width: 6in; }
-.cols { display: flex; gap: 24pt; } .cols > div { flex: 1; }
-.statband { display: flex; gap: 16pt; margin: 4pt 0 14pt; }
-.statband > div { flex: 1; border-top: 2pt solid var(--ink); padding-top: 5pt; }
-.sv { font-size: 17pt; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sl { font-size: 7.75pt; color: var(--mut); margin-top: 2pt; }
-table.steps { width: 100%; border-collapse: collapse; margin: 8pt 0 12pt; }
-table.steps td { vertical-align: top; padding: 4pt; border-top: 2pt solid var(--ink); }
-table.steps td.arrow { border-top: none; color: var(--mut); font-size: 12pt; padding-top: 16pt; width: 18pt; }
-table.steps .sv { font-size: 14pt; }
-ul, ol.limits { margin: 4pt 0 8pt 16pt; max-width: 6.4in; }
-li { margin-bottom: 5pt; }
-.endrule { border: none; border-top: 0.5pt solid var(--rule); margin: 18pt 0 10pt; }
+/* chart (Exhibit 2) */
+.chart { background: #fff; padding: 12pt 12pt 8pt; }
+.chart-bars { display: flex; align-items: flex-end; gap: 4pt; height: 130px; border-bottom: 1pt solid var(--ink); padding: 0 4pt; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.bar { width: 100%; background: var(--bar); position: relative; }
+.bar.spike { background: var(--waste); }
+.bar-val { position: absolute; top: -12pt; left: 50%; transform: translateX(-50%); font-size: 7pt; font-weight: 700; white-space: nowrap; }
+.bar-x { font-size: 6.5pt; color: var(--mut); margin-top: 2pt; }
+.chart-x { font-size: 7.5pt; color: var(--mut); margin-top: 4pt; }
+/* at a glance */
+.glance { list-style: none; margin: 8pt 0 10pt; }
+.glance li { border-top: 1.5pt solid var(--ink); padding: 6pt 0 8pt; max-width: 6.5in; }
+.bottomline { border-top: 1.5pt solid var(--accent); padding-top: 6pt; max-width: 6.5in; }
+/* recommendations */
+ol.recs { margin: 8pt 0 10pt 18pt; max-width: 6.4in; }
+ol.recs li { margin-bottom: 9pt; }
+/* sidebar band */
+.sidebar { background: var(--band); border-left: 2pt solid var(--accent); padding: 8pt 12pt; margin: 8pt 0 0; max-width: 6.5in; }
+.sidebar-head { font-weight: 700; font-size: 10.5pt; margin-bottom: 4pt; }
+.sidebar p { margin-bottom: 0; }
 /* cover */
-.cover { padding-top: 1.1in; }
-.wordmark { font-size: 15pt; font-weight: 700; letter-spacing: 0.02em; }
-.cover-rule { border: none; border-top: 2pt solid var(--ink); margin: 10pt 0 40pt; }
-.cover h1 { font-size: 30pt; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 26pt; }
-.cover-firm { font-size: 16pt; margin-bottom: 4pt; }
-.cover-meta { color: var(--mut); font-size: 10pt; margin-bottom: 2pt; }
-.cover-box { width: 4.6in; border-collapse: collapse; margin: 34pt 0 30pt; font-size: 10.5pt; }
-.cover-box td { padding: 6pt 0; border-bottom: 0.5pt solid var(--rule); }
-.cover-box .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-.cover-note { max-width: 4.9in; font-size: 9pt; color: var(--mut); }
-.cover-demo { max-width: 4.9in; font-size: 9pt; color: var(--waste); font-style: italic; margin-top: 8pt; }
+.cover { padding-top: 0.4in; height: 100%; position: relative; }
+.wordmark { font-size: 16pt; font-weight: 700; letter-spacing: 0.02em; border-bottom: 2pt solid var(--ink); padding-bottom: 8pt; }
+.cover-block { margin-top: 2.6in; }
+.cover h1 { font-size: 34pt; letter-spacing: -0.01em; margin-bottom: 14pt; }
+.cover-sub { font-family: "Liberation Serif", Georgia, serif; font-size: 15pt; line-height: 1.4; color: var(--ink); }
+.cover-notice { position: absolute; bottom: 0.35in; font-size: 9pt; color: var(--mut); font-style: italic; max-width: 5in; }
 @page { size: letter; margin: 0; }
 </style></head>
 <body>
@@ -56,271 +63,259 @@ li { margin-bottom: 5pt; }
 
 <div class="cover">
   <p class="wordmark">Klade</p>
-  <hr class="cover-rule">
-  <h1>AI Efficiency Audit<br>Monthly Report — July 2026</h1>
-  <p class="cover-firm">Meridian Ridge Capital</p>
-  <p class="cover-meta">Growth-stage venture fund · 60 people · Boston, MA</p>
-  <p class="cover-meta">Observation window: April 15 – July 14, 2026 (90 days)</p>
-  <table class="cover-box">
-    <tr><td>Fully-loaded AI spend, window</td><td class="num">$60,130</td></tr>
-    <tr><td>Tier 1 hard waste identified</td><td class="num waste">$9,366</td></tr>
-    <tr><td>Workflows measured</td><td class="num">8 of 10</td></tr>
-    <tr><td>Next monthly audit</td><td class="num">August 1, 2026</td></tr>
-  </table>
-  <p class="cover-note">Prepared under Methodology v0.1 — published, versioned, limitations stated in §7 of this report. Confidential: prepared for the sponsors of the engagement.</p>
-  <p class="cover-demo">Demonstration data — Meridian Ridge Capital is fictional. This document demonstrates the monthly deliverable format.</p>
+  <div class="cover-block">
+    <h1>AI Efficiency Audit</h1>
+    <p class="cover-sub">Meridian Ridge Capital<br>Monthly report, July 2026</p>
+  </div>
+  <p class="cover-notice">Demonstration data: Meridian Ridge Capital is fictional. This document demonstrates the monthly deliverable format.</p>
 </div>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 1 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>1</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">1</span>Executive summary</h2>
-<div class="statband">
-  <div><p class="sv">$60,130</p><p class="sl">Fully-loaded AI spend — metered inference + seat licenses, 90-day window</p></div>
-  <div><p class="sv waste">$9,366</p><p class="sl">Tier 1 hard waste — 15.6% of spend, measured not modeled</p></div>
-  <div><p class="sv">8 of 10</p><p class="sl">Workflows measured — output counted in a system of record</p></div>
-  <div><p class="sv">$356</p><p class="sl">All-in AI spend per person per month — firm-level average</p></div>
-</div>
-<p>Meridian Ridge Capital spent $60,130 on AI across the ninety-day window: $48,820 in metered inference and $11,310 in seat licenses, plus $4,000 on workflows whose output is not counted in any system of record (reported separately in §5, never ratioed).</p>
-<p>Of that spend, <strong>$9,366 is Tier 1 hard waste</strong> — observed, non-inferential dollars: frontier-model tokens on tasks with a defined mid-tier policy equivalent, one runaway enrichment loop, a duplicated nightly job, and 9 idle seats. Every finding is arithmetic on telemetry and carries a named remediation path (§6). Recurring findings run $7,266 per quarter; against the $7,500 notional engagement fee, findings are 1.2× the fee as observed in-window and 4.2× on an annualized run-rate basis.</p>
-<p>Seven of eight measured workflows hold or beat their own pre-AI baseline on cost per output. Two carry Tier 3 Klade Ratios above 1.5× at the conservative bound (Diligence memo drafting, Legal document review); one sits below 1.0× at the conservative bound (LP reporting) and is the efficiency priority for August alongside the §6 remediations.</p>
-<p class="fine">The dashboard behind this report is live for sponsors continuously; this document is the month-end snapshot and audit record. Tiers are reported separately and never blended into a composite score.</p>
+<h2>At a glance</h2>
+<ul class="glance">
+<li>Meridian Ridge Capital spent <strong>$60,130</strong> on AI in the 90 days to July 14, 2026: $356 per person per month across six programs and 65 active seats.</li>
+<li><strong>$9,366</strong> of that spend, 15.6 percent, is measurable Tier 1 waste. All four findings carry named remediation paths worth $31,164 on an annualized run-rate basis.</li>
+<li>Seven of eight measured workflows hold or beat their pre-AI cost per output. Legal document review returns 3.2 to 5.8 times its AI cost at the highest attribution confidence.</li>
+<li>One workflow, LP reporting, runs at 0.81 times its pre-AI baseline and is the efficiency priority for August.</li>
+</ul>
+<p class="bottomline"><strong>Bottom line:</strong> the estate is productive but leaking. The four remediations in Section 6 recover the leak; none requires a vendor change.</p>
+<hr class="rule">
+<h3>Scope and basis</h3>
+<p>This memo covers the 90-day observation window from April 15 to July 14, 2026. It draws on provider administration APIs accessed through customer-created, read-only, scoped keys limited to usage and cost endpoints, on invoices, and on output exports from Meridian Ridge Capital's systems of record. Klade accesses metadata only: tokens, costs, timestamps, and model tiers, never prompt or completion content. Nothing is installed in the client environment.</p>
+<p>The audit was performed under Klade Methodology v0.1, which is versioned and cited in every report. The unit of analysis is the workflow. Cost accounting is reported per program and per seat; output, ratios, and scores are never attributed to individuals.</p>
+<p class="fine">Fictional rate card; demonstration document. Figures in this memo render from the same data file as the client dashboard.</p>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 2 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>2</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">2</span>Tier 1 — the waste ledger</h2>
-<p class="lede">Observed, non-inferential dollars. Every amount is arithmetic on telemetry — no attribution model is involved. Tier 1 leads every report.</p>
-<table class="data">
-<thead><tr><th>Finding</th><th>Workflow</th><th>Mechanism</th><th>Status / remediation</th><th class="num">Amount</th></tr></thead>
-<tbody><tr><td><strong>Tier mismatch</strong></td><td>Deal screening</td>
-    <td>Frontier-model tokens spent on deal-screening classification with a defined mid-tier policy equivalent, repriced at the mid-tier rate.</td><td>Remediable via routing policy</td>
+<h2><span class="snum">1</span>Where the numbers stand</h2>
+<p>Spend is stable at roughly $4,464 per week, with one exception discussed in Section 2. Metered inference accounts for $48,820 and seat licenses for $11,310. The waste share of spend, 15.6 percent, sits in the range we typically observe in first audits of professional-services firms; the distinguishing feature at Meridian Ridge Capital is that all of it is remediable without changing vendors.</p>
+<div class="exhibit">
+<p class="exlabel">Exhibit 1</p>
+<p class="extitle">Four of six scorecard metrics are stable; the exceptions are the late-window spend spike and the idle-seat position.</p>
+<table class="data"><thead><tr><th>Metric</th><th class="num">This period</th><th class="num">Context</th></tr></thead><tbody>
+<tr><td>Fully-loaded AI spend, window</td><td class="num">$60,130</td><td class="num">n/a</td></tr>
+<tr><td>Spend, four weeks to Jul 14</td><td class="num">$20,050</td><td class="num">+11.5% vs prior four weeks</td></tr>
+<tr><td>Tier 1 hard waste identified</td><td class="num">$9,366</td><td class="num">15.6% of spend</td></tr>
+<tr><td>All-in spend per person</td><td class="num">$356 / month</td><td class="num">60 people</td></tr>
+<tr><td>Idle seats</td><td class="num">9 of 74</td><td class="num">$1,566 per quarter</td></tr>
+<tr><td>Workflows measured</td><td class="num">8 of 10</td><td class="num">$4,000 unvalued, reported without ratio</td></tr></tbody></table>
+<p class="exnote"><strong>Source:</strong> Provider admin APIs and invoices; Klade analysis.</p>
+<p class="exnote"><strong>Note:</strong> The four-week comparison is elevated by the one-time runaway-agent event of July 4 to 6; excluding it, spend is flat period over period.</p>
+</div>
+
+<div class="pfoot">
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>3</span>
+</div>
+</div><div class="page">
+
+<h2><span class="snum">2</span>What changed this month</h2>
+<h3>A sourcing-outreach agent retried 11,000 times over one weekend</h3>
+<p>Between July 4 and July 6, an enrichment agent in the sourcing-outreach workflow retried a failing call roughly 11,000 times without producing terminal output, adding $2,100 of one-time spend on the People Data Labs key. (See Exhibit 2.) The step-budget fix is specified; recurrence risk remains until it is deployed.</p>
+<div class="exhibit">
+<p class="exlabel">Exhibit 2</p>
+<p class="extitle">One runaway agent produced the only spend spike in thirteen weeks.</p>
+<div class="chart"><div class="chart-bars"><div class="bar-col"><div class="bar" style="height:64px"></div><span class="bar-x">1</span></div><div class="bar-col"><div class="bar" style="height:63px"></div><span class="bar-x">2</span></div><div class="bar-col"><div class="bar" style="height:65px"></div><span class="bar-x">3</span></div><div class="bar-col"><div class="bar" style="height:64px"></div><span class="bar-x">4</span></div><div class="bar-col"><div class="bar" style="height:66px"></div><span class="bar-x">5</span></div><div class="bar-col"><div class="bar" style="height:67px"></div><span class="bar-x">6</span></div><div class="bar-col"><div class="bar" style="height:63px"></div><span class="bar-x">7</span></div><div class="bar-col"><div class="bar" style="height:65px"></div><span class="bar-x">8</span></div><div class="bar-col"><div class="bar" style="height:66px"></div><span class="bar-x">9</span></div><div class="bar-col"><div class="bar" style="height:67px"></div><span class="bar-x">10</span></div><div class="bar-col"><div class="bar" style="height:64px"></div><span class="bar-x">11</span></div><div class="bar-col"><div class="bar spike" style="height:96px"><span class="bar-val">$6,620</span></div><span class="bar-x">12</span></div><div class="bar-col"><div class="bar" style="height:64px"><span class="bar-val">$4,410</span></div><span class="bar-x">13</span></div></div><p class="chart-x">Week of the observation window (1 = week of Apr 15; spike week = Jun 30 to Jul 6)</p></div>
+<p class="exnote"><strong>Source:</strong> Provider admin APIs; Klade analysis.</p>
+<p class="exnote"><strong>Note:</strong> Weekly fully-loaded spend, USD. The highlighted week includes the runaway-agent event.</p>
+</div>
+<h3>Frontier-model routing has not yet been corrected</h3>
+<p>Deal-screening classification continues to run on frontier-tier models where a defined mid-tier policy equivalent exists. The rate delta is $3,800 per quarter, the largest single finding in the ledger. Routing policy is a configuration change, not an engineering project, and should be complete within two weeks of approval.</p>
+<div class="pfoot">
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>4</span>
+</div>
+</div><div class="page">
+
+<h2><span class="snum">3</span>Where value is leaking</h2>
+<p>Tier 1 findings are observed, non-inferential dollars: each amount is arithmetic on telemetry, and no attribution model is involved. They lead every Klade report because they are the numbers a CFO can act on without accepting any modeling assumption.</p>
+<div class="exhibit">
+<p class="exlabel">Exhibit 3</p>
+<p class="extitle">Four findings account for $9,366 of measurable waste, 15.6 percent of fully-loaded spend.</p>
+<table class="data"><thead><tr><th>Finding</th><th>Workflow</th><th>Mechanism</th><th class="num">Amount</th></tr></thead><tbody><tr><td><strong>Tier mismatch</strong></td><td>Deal screening</td>
+    <td>Frontier-model tokens spent on deal-screening classification with a defined mid-tier policy equivalent, repriced at the mid-tier rate.</td>
     <td class="num"><span class="waste">$3,800</span><br><span class="sub">per quarter</span></td></tr><tr><td><strong>Runaway agent</strong></td><td>Sourcing outreach</td>
-    <td>A sourcing-outreach enrichment agent loop retried 11,000 times over one weekend, exceeding its step budget without terminal output.</td><td>Step-budget fix; recurrence risk until deployed</td>
+    <td>A sourcing-outreach enrichment agent loop retried 11,000 times over one weekend, exceeding its step budget without terminal output.</td>
     <td class="num"><span class="waste">$2,100</span><br><span class="sub">one-time</span></td></tr><tr><td><strong>Duplicate scheduled inference</strong></td><td>Market research briefs</td>
-    <td>Market-research brief generation job runs nightly against both providers in parallel; one output stream is unconsumed.</td><td>Remediable via job de-duplication</td>
+    <td>Market-research brief generation job runs nightly against both providers in parallel; one output stream is unconsumed.</td>
     <td class="num"><span class="waste">$1,900</span><br><span class="sub">per quarter</span></td></tr><tr><td><strong>Idle capacity</strong></td><td>Firm-wide</td>
-    <td>9 of 74 provisioned seats show zero or de-minimis usage over the observation window.</td><td>Remediable via seat reclamation</td>
-    <td class="num"><span class="waste">$1,566</span><br><span class="sub">per quarter</span></td></tr></tbody>
-<tfoot><tr><td colspan="4">Total identified in window</td><td class="num waste">$9,366</td></tr></tfoot>
-</table>
-<p class="fine">The 90-day window approximates one quarter; the total mixes quarterly-rate findings with the one-time runaway-agent finding. The tier-mismatch amount recomputes from its stated basis: observed frontier spend repriced at the internal mid-tier rate (Methodology §3).</p>
+    <td>9 of 74 provisioned seats show zero or de-minimis usage over the observation window.</td>
+    <td class="num"><span class="waste">$1,566</span><br><span class="sub">per quarter</span></td></tr></tbody><tfoot><tr><td colspan="3">Total identified in window</td><td class="num waste">$9,366</td></tr></tfoot></table>
+<p class="exnote"><strong>Source:</strong> Provider admin APIs; Klade analysis.</p>
+<p class="exnote"><strong>Note:</strong> The 90-day window approximates one quarter. The tier-mismatch amount recomputes from its stated basis: observed frontier spend repriced at the internal mid-tier rate.</p>
+</div>
+<p>Recurring findings total $7,266 per quarter. Against the $7,500 notional engagement fee, findings identified in the window are 1.2 times the fee as observed, and 4.2 times on an annualized run-rate basis. Both bases are stated; neither is a projection of future savings.</p>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 3 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>5</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">3</span>Spend composition</h2>
-<p class="lede">Sourced from provider admin APIs and invoices — per-user tokens, costs, and model tiers. Metadata only: prompt and completion content is never accessed.</p>
-<div class="cols">
-<div>
-<h3>By provider — USD, window</h3>
-<table class="data"><thead><tr><th>Provider</th><th class="num">Inference</th><th class="num">Seats</th><th class="num">Total</th></tr></thead>
-<tbody><tr><td>Anthropic Enterprise</td><td class='num'>$27,550</td><td class='num'>$6,960</td><td class='num'>$34,510</td></tr><tr><td>OpenAI (per-user consumption)</td><td class='num'>$13,950</td><td class='num'>$4,350</td><td class='num'>$18,300</td></tr><tr><td>Other metered providers</td><td class='num'>$7,320</td><td class='num'>$0</td><td class='num'>$7,320</td></tr></tbody>
-<tfoot><tr><td>Fully-loaded total</td><td></td><td></td><td class="num">$60,130</td></tr></tfoot></table>
-<h3>Metered inference by model tier</h3>
-<table class="data"><tbody><tr><td>frontier</td><td class='num'>$19,772</td></tr><tr><td>mid</td><td class='num'>$21,023</td></tr><tr><td>small</td><td class='num'>$8,025</td></tr></tbody></table>
-</div>
-<div>
-<h3>Seat licenses</h3>
-<table class="data"><tbody>
-<tr><td>Provisioned</td><td class="num">74 seats</td></tr>
-<tr><td>Active in window</td><td class="num">65 seats</td></tr>
-<tr><td>Idle</td><td class="num">9 seats</td></tr>
-<tr><td>License cost</td><td class="num">$58 per seat per month</td></tr>
-</tbody></table>
-<h3>Firm-level averages</h3>
-<table class="data"><tbody>
-<tr><td>All-in AI spend, per person</td><td class="num">$356 per month</td></tr>
-<tr><td>Fully-loaded, per active seat</td><td class="num">$308 per month</td></tr>
-<tr><td>Idle seat cost</td><td class="num">$1,566 per quarter</td></tr>
-</tbody></table>
-<p class="fine">Averages are firm-level. Klade reports no individual usage and scores no individuals (Methodology §7).</p>
-</div>
-</div>
-<div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 4 of 10</span>
-</div>
-</div><div class="page">
-
-<h2><span class="snum">4</span>Spend by program</h2>
-<p class="lede">Every subscription and API key with spend in the window, reconciled to the fully-loaded total. Spend that cannot be tied to a program does not appear in this report, because there is none.</p>
-<table class="data">
-<thead><tr><th>Program</th><th>Type</th><th>Owner</th><th class="num">Keys</th><th class="num">Spend</th><th class="num">Share</th></tr></thead>
-<tbody><tr><td><strong>Anthropic Enterprise</strong></td><td>Enterprise subscription — seats + metered API</td>
+<h2><span class="snum">4</span>Where the money goes</h2>
+<p>All spend reconciles to six programs: three enterprise providers and three single-purpose API keys. Interactive assistant use is the largest category of metered inference at 44 percent; autonomous agent runs are second at 29 percent and growing, which is where step budgets matter most.</p>
+<div class="exhibit">
+<p class="exlabel">Exhibit 4</p>
+<p class="extitle">Six programs account for every AI dollar; the three API keys carry 12 percent of spend and produced the month's only incident.</p>
+<table class="data small"><thead><tr><th>Program</th><th>Type</th><th>Owner</th><th class="num">Keys</th><th class="num">Spend</th><th class="num">Share</th></tr></thead><tbody><tr><td><strong>Anthropic Enterprise</strong></td><td>Enterprise subscription, seats plus metered API</td>
     <td>Firm-wide</td><td class="num">3</td><td class="num">$34,510</td>
     <td class="num">57.4%</td></tr><tr><td><strong>OpenAI</strong></td><td>Per-user consumption</td>
-    <td>Firm-wide</td><td class="num">2</td><td class="num">$18,300</td>
-    <td class="num">30.4%</td></tr><tr><td><strong>Exa</strong></td><td>API key — deal-sourcing search</td>
+    <td>Firm-wide</td><td class="num">2</td><td class="num">$13,648</td>
+    <td class="num">22.7%</td></tr><tr><td><strong>Google Gemini Enterprise</strong></td><td>Workspace add-on, seats plus metered API</td>
+    <td>Ops/Finance/IR</td><td class="num">1</td><td class="num">$4,652</td>
+    <td class="num">7.7%</td></tr><tr><td><strong>Exa</strong></td><td>API key, deal-sourcing search</td>
     <td>Investment</td><td class="num">1</td><td class="num">$3,180</td>
-    <td class="num">5.3%</td></tr><tr><td><strong>People Data Labs</strong><br><span class='sub waste'>Runaway enrichment loop, Jul 4–6 — see waste ledger. Step budget now enforced.</span></td><td>API key — contact enrichment</td>
+    <td class="num">5.3%</td></tr><tr><td><strong>People Data Labs</strong><br><span class='sub waste'>Runaway enrichment loop, Jul 4-6. See waste ledger; step budget now enforced.</span></td><td>API key, contact enrichment</td>
     <td>Investment</td><td class="num">1</td><td class="num">$2,470</td>
-    <td class="num">4.1%</td></tr><tr><td><strong>Deepgram</strong></td><td>API key — call transcription</td>
+    <td class="num">4.1%</td></tr><tr><td><strong>Deepgram</strong></td><td>API key, call transcription</td>
     <td>Platform</td><td class="num">1</td><td class="num">$1,670</td>
-    <td class="num">2.8%</td></tr></tbody>
-<tfoot><tr><td colspan="4">Fully-loaded AI spend — window</td><td class="num">$60,130</td><td class="num">100%</td></tr></tfoot>
-</table>
-<h2 class="mt"><span class="snum">5</span>Unvalued spend</h2>
-<p class="lede">AI spend whose output is not counted in any system of record — reported in full, never ratioed.</p>
-<table class="data">
-<thead><tr><th>Workflow</th><th>Team</th><th>Reason</th><th class="num">Spend</th></tr></thead>
-<tbody><tr><td>Partner thesis writing</td><td>Investment</td><td>Output is not counted in any system of record.</td><td class='num'>$2,600</td></tr><tr><td>Internal dashboards</td><td>Platform</td><td>Output is not counted in any system of record.</td><td class='num'>$1,400</td></tr></tbody>
-<tfoot><tr><td colspan="3">Spend on unvalued workflows — no ratio offered</td><td class="num">$4,000</td></tr></tfoot>
-</table>
-<blockquote>“Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.”<br><span class="fine">Methodology v0.1, §6.5 — standing limitation</span></blockquote>
+    <td class="num">2.8%</td></tr></tbody><tfoot><tr><td colspan="4">Fully-loaded AI spend, window</td><td class="num">$60,130</td><td class="num">100%</td></tr></tfoot></table>
+<p class="exnote"><strong>Source:</strong> Provider admin APIs and invoices; Klade analysis.</p>
+
+</div>
+<div class="exhibit">
+<p class="exlabel">Exhibit 5</p>
+<p class="extitle">Autonomous agent runs already carry 29 percent of metered inference.</p>
+<table class="data small"><thead><tr><th>Usage type</th><th>Description</th><th class="num">Spend</th><th class="num">Share of inference</th></tr></thead><tbody><tr><td>Interactive assistants</td><td>chat, drafting, analysis</td><td class='num'>$21,650</td><td class='num'>44%</td></tr><tr><td>Agent runs</td><td>autonomous multi-step tasks</td><td class='num'>$13,940</td><td class='num'>29%</td></tr><tr><td>Scheduled jobs</td><td>recurring generation and processing</td><td class='num'>$7,910</td><td class='num'>16%</td></tr><tr><td>Search, enrichment, transcription</td><td>API programs</td><td class='num'>$5,320</td><td class='num'>11%</td></tr></tbody></table>
+<p class="exnote"><strong>Source:</strong> Provider admin APIs; Klade analysis.</p>
+<p class="exnote"><strong>Note:</strong> Shares are of metered inference ($48,820), excluding seat licenses.</p>
+</div>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 5 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>6</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">6</span>Workflows — the measured eight</h2>
-<p class="lede">One row per workflow, the only unit of analysis. Tier 2 percentile is within the peer set “Professional-services funds, 40–150 seats” (n = 11; early benchmark; weight accordingly). Every Tier 3 value is an interval — the attribution method applied conservatively vs. neutrally. A single-point score is not offered.</p>
-<table class="data small">
-<thead><tr><th>Workflow</th><th class="num">Output — window</th><th class="num">Spend</th><th class="num">Cost / output</th><th class="num">Tier 1</th><th class="num">Tier 2</th><th class="num">Tier 3 ratio</th></tr></thead>
-<tbody><tr><td><strong>Deal screening</strong><br><span class="sub">Investment · Affinity</span></td>
+<h2><span class="snum">5</span>What is working</h2>
+<p>Seven of eight measured workflows hold or beat their pre-AI baseline on cost per output. Where the system of record prices the output, we report a Klade Ratio as an interval whose bounds are the attribution method applied conservatively and neutrally; a single-point score is not offered.</p>
+<div class="exhibit">
+<p class="exlabel">Exhibit 6</p>
+<p class="extitle">Legal document review is the strongest workflow in the estate; LP reporting is the weakest.</p>
+<table class="data small"><thead><tr><th>Workflow</th><th class="num">Output, window</th><th class="num">Spend</th><th class="num">Cost / output</th><th class="num">Tier 1</th><th class="num">Tier 2</th><th class="num">Tier 3 ratio</th></tr></thead><tbody><tr><td><strong>Deal screening</strong><br><span class="sub">Investment · Affinity</span></td>
     <td class="num">612 deals screened<br><span class="sub">baseline 540</span></td>
     <td class="num">$9,200</td>
     <td class="num">$15.03</td>
     <td class="num"><span class='waste'>$3,800</span></td>
-    <td class="num">72nd pct<br><span class="sub">1.16× vs baseline</span></td>
+    <td class="num">72nd pct<br><span class="sub">1.16x vs baseline</span></td>
     <td class="num"><span class='sub'>not priced</span></td></tr><tr><td><strong>Diligence memo drafting</strong><br><span class="sub">Investment · DealCloud</span></td>
     <td class="num">53 memos completed<br><span class="sub">baseline 36</span></td>
     <td class="num">$10,978</td>
     <td class="num">$207.13</td>
-    <td class="num">—</td>
-    <td class="num">81st pct<br><span class="sub">1.03× vs baseline</span></td>
-    <td class="num"><strong>1.5–4.8×</strong></td></tr><tr><td><strong>Market research briefs</strong><br><span class="sub">Investment · shared drive index</span></td>
+    <td class="num">-</td>
+    <td class="num">81st pct<br><span class="sub">1.03x vs baseline</span></td>
+    <td class="num"><strong>1.5&ndash;4.8&times;</strong></td></tr><tr><td><strong>Market research briefs</strong><br><span class="sub">Investment · shared drive index</span></td>
     <td class="num">138 briefs delivered<br><span class="sub">baseline 122</span></td>
     <td class="num">$6,800</td>
     <td class="num">$49.28</td>
     <td class="num"><span class='waste'>$1,900</span></td>
-    <td class="num">64th pct<br><span class="sub">1.18× vs baseline</span></td>
+    <td class="num">64th pct<br><span class="sub">1.18x vs baseline</span></td>
     <td class="num"><span class='sub'>not priced</span></td></tr><tr><td><strong>LP reporting</strong><br><span class="sub">Ops/Finance/IR · fund admin portal</span></td>
     <td class="num">64 reports issued<br><span class="sub">baseline 58</span></td>
     <td class="num">$7,226</td>
     <td class="num">$112.91</td>
-    <td class="num">—</td>
-    <td class="num">38th pct<br><span class="sub">0.81× vs baseline</span></td>
-    <td class="num"><strong>0.7–1.1×</strong></td></tr><tr><td><strong>Portfolio support requests</strong><br><span class="sub">Platform · Linear</span></td>
+    <td class="num">-</td>
+    <td class="num">38th pct<br><span class="sub">0.81x vs baseline</span></td>
+    <td class="num"><strong>0.7&ndash;1.1&times;</strong></td></tr><tr><td><strong>Portfolio support requests</strong><br><span class="sub">Platform · Linear</span></td>
     <td class="num">410 requests resolved<br><span class="sub">baseline 365</span></td>
     <td class="num">$5,100</td>
     <td class="num">$12.44</td>
-    <td class="num">—</td>
-    <td class="num">69th pct<br><span class="sub">1.21× vs baseline</span></td>
+    <td class="num">-</td>
+    <td class="num">69th pct<br><span class="sub">1.21x vs baseline</span></td>
     <td class="num"><span class='sub'>not priced</span></td></tr><tr><td><strong>Legal document review</strong><br><span class="sub">Ops/Finance/IR · Ironclad</span></td>
     <td class="num">96 documents reviewed<br><span class="sub">baseline 71</span></td>
     <td class="num">$8,726</td>
     <td class="num">$90.90</td>
-    <td class="num">—</td>
-    <td class="num">77th pct<br><span class="sub">3.74× vs baseline</span></td>
-    <td class="num"><strong>3.2–5.8×</strong></td></tr><tr><td><strong>IC meeting prep</strong><br><span class="sub">Investment · board portal</span></td>
+    <td class="num">-</td>
+    <td class="num">77th pct<br><span class="sub">3.74x vs baseline</span></td>
+    <td class="num"><strong>3.2&ndash;5.8&times;</strong></td></tr><tr><td><strong>IC meeting prep</strong><br><span class="sub">Investment · board portal</span></td>
     <td class="num">22 IC packets<br><span class="sub">baseline 19</span></td>
     <td class="num">$4,300</td>
     <td class="num">$195.46</td>
-    <td class="num">—</td>
-    <td class="num">55th pct<br><span class="sub">1.00× vs baseline</span></td>
+    <td class="num">-</td>
+    <td class="num">55th pct<br><span class="sub">1.00x vs baseline</span></td>
     <td class="num"><span class='sub'>not priced</span></td></tr><tr><td><strong>Sourcing outreach</strong><br><span class="sub">Investment · Affinity</span></td>
     <td class="num">284 qualified responses<br><span class="sub">baseline 251</span></td>
     <td class="num">$7,800</td>
     <td class="num">$27.46</td>
     <td class="num"><span class='waste'>$2,100</span></td>
-    <td class="num">61st pct<br><span class="sub">1.24× vs baseline</span></td>
-    <td class="num"><span class='sub'>not priced</span></td></tr></tbody>
-</table>
+    <td class="num">61st pct<br><span class="sub">1.24x vs baseline</span></td>
+    <td class="num"><span class='sub'>not priced</span></td></tr></tbody></table>
+<p class="exnote"><strong>Source:</strong> Systems of record (Affinity, DealCloud, Ironclad, Linear, board portal, fund admin portal, shared drive index); provider admin APIs; Klade analysis.</p>
+<p class="exnote"><strong>Note:</strong> Tier 2 percentile is within the peer set “Professional-services funds, 40–150 seats” (n = 11; early benchmark, weight accordingly). Multiples below 1.00x indicate a worsening against the firm's own baseline.</p>
+</div>
+<div class="sidebar">
+<p class="sidebar-head">Case in point: legal document review</p>
+<p>96 documents reviewed against a baseline of 71, at $90.90 each. Priced output permits the highest-confidence attribution method and the estate's strongest ratio: 3.2 to 5.8 times AI cost.</p>
+</div>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 6 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>7</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">7</span>How a ratio is built — diligence memo drafting</h2>
-<p class="lede">One workflow traced end to end, from spend telemetry to ratio. The same trace exists for every priced workflow.</p>
-<table class="steps">
-<tr>
-<td><p class="sl">Fully-loaded AI spend</p><p class="sv">$10,978</p><p class="fine">metered inference $9,064 + seat allocation $1,914</p></td>
-<td class="arrow">→</td>
-<td><p class="sl">Counted output</p><p class="sv">53 memos completed</p><p class="fine">counted in DealCloud, a system of record independent of the AI tooling</p></td>
-<td class="arrow">→</td>
-<td><p class="sl">Cost per output</p><p class="sv">$207.13</p><p class="fine">baseline $214.00 · 81st percentile in peer set</p></td>
-<td class="arrow">→</td>
-<td><p class="sl">Klade Ratio</p><p class="sv accent">1.5–4.8×</p><p class="fine">attributable priced output ÷ fully-loaded cost</p></td>
-</tr>
-</table>
-<h3>Attribution</h3>
-<p>Method: pre-adoption baseline, trend-adjusted — mid confidence. Attributable priced output over the window: $17,000 (conservative) to $53,000 (neutral), against $10,978 of fully-loaded cost.</p>
-<h3>Assumptions, enumerated</h3>
-<ul><li>Priced output proxied at fully-loaded analyst-hour rate ($185/hr) for memo drafting time.</li><li>Baseline hours-per-memo drawn from the 12 months prior to AI adoption, trend-adjusted for headcount.</li><li>Conservative bound assumes only incremental memo throughput above baseline counts as attributable; neutral bound counts all memos in-window.</li></ul>
-<p class="fine">Self-reported time savings are inadmissible as attribution input. The range brackets the counterfactual; it does not eliminate it (stated limitation 2).</p>
+<h2><span class="snum">6</span>Risks and watch items</h2>
+<h3>LP reporting runs below its pre-AI baseline</h3>
+<p>At 0.81 times baseline cost per output and a Tier 3 range of 0.7 to 1.1, LP reporting is the one workflow where AI spend may not be paying for itself. The attribution here uses a benchmark counterfactual, the lowest-confidence method, so the finding should be treated as a flag for review rather than a verdict. We recommend a focused look at prompt and template design before the August audit.</p>
+<h3>Agent spend is growing faster than controls</h3>
+<p>Autonomous agent runs carry 29 percent of metered inference, and the month's only incident occurred in an agentic loop. Step and cost budgets exist for one workflow and should become standard configuration for all agent runs.</p>
+<h3>Unvalued spend deserves a decision, not a guess</h3>
+<p>$4,000 of spend sits on two workflows whose output is not counted in any system of record: partner thesis writing and internal dashboards. Klade reports this spend in full and offers no ratio on it; assigning value to uncounted work is outside the methodology. The decision available to management is whether either workflow should enter a system of record, which would bring it into measurement in a future period.</p>
+<h3>Standing measurement limitations</h3>
+<p>Output counts measure throughput, not quality. Tier 3 attribution is a counterfactual estimate; the interval brackets it rather than eliminating it. Aggregate-only vendor estates, where present, receive partial Tier 1 and Tier 2 treatment and are disclosed as such. The peer benchmark is early at n = 11 and should be weighted accordingly.</p>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 7 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>8</span>
 </div>
 </div><div class="page">
 
-<h2><span class="snum">8</span>Remediation plan</h2>
-<p class="lede">Every finding ships with its remediation path. Executing them is the customer’s call — or a separately priced advisory engagement.</p>
-<table class="data">
-<thead><tr><th>Finding</th><th>Remediation</th><th>Status</th><th class="num">Value</th></tr></thead>
-<tbody><tr><td><strong>Tier mismatch</strong></td><td>Route classification and screening calls to the mid-tier policy equivalent; frontier reserved for drafting.</td><td>Remediable via routing policy</td><td class="num">$3,800/qtr</td></tr><tr><td><strong>Runaway agent</strong></td><td>Deploy step and cost budgets on the enrichment agent; alert at 3× median run length.</td><td>Step-budget fix; recurrence risk until deployed</td><td class="num">$2,100 one-time</td></tr><tr><td><strong>Duplicate scheduled inference</strong></td><td>De-duplicate the nightly market-research job; single provider, single output stream.</td><td>Remediable via job de-duplication</td><td class="num">$1,900/qtr</td></tr><tr><td><strong>Idle capacity</strong></td><td>Reclaim the 9 idle seats or reassign; review provisioning against the active roster monthly.</td><td>Remediable via seat reclamation</td><td class="num">$1,566/qtr</td></tr></tbody>
-<tfoot><tr><td colspan="3">Recurring findings, annualized + one-time</td><td class="num">$31,164</td></tr></tfoot>
-</table>
-<h3>Findings against the fee</h3>
-<p>Against the $7,500 notional engagement fee: <strong>1.2×</strong> as observed in the window, <strong>4.2×</strong> on an annualized run-rate basis. Both bases are stated; neither is a projection of future savings.</p>
-<h3>The independence guard</h3>
-<p>The audit is fixed-price, deliver-and-exit. Remediation help is an optional second engagement, separately priced. The ratio a firm receives never depends on whether it buys the follow-on — an auditor whose score improves when you buy more of its services is not an auditor.</p>
-<div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 8 of 10</span>
-</div>
-</div><div class="page">
-
-<h2><span class="snum">9</span>Methodology in one page</h2>
-<h3>Three tiers, never blended</h3>
-<p><strong>Tier 1 — hard waste, measured.</strong> Observed dollars: tier mismatch priced at the rate delta, redundant and unconsumed inference, runaway agent loops, idle seats. Arithmetic on telemetry; no attribution model.</p>
-<p><strong>Tier 2 — efficiency vs. benchmark, compared.</strong> Cost per counted output against the firm’s own pre-AI or trailing baseline and the cross-company benchmark for the workflow class. Both sides are ratios; no dollar value is ever assigned to output. Reported as a percentile and a multiple, comparison set size disclosed.</p>
-<p><strong>Tier 3 — value attribution, only where priced.</strong> Klade Ratio (workflow) = attributable priced output ÷ fully-loaded AI cost, only where a system of record prices the output. Attribution preference order: matched non-AI comparison group; pre-adoption baseline, trend-adjusted; benchmark counterfactual (lowest confidence). Always an interval, never a point.</p>
-<h3>Qualification</h3>
-<p>A workflow is in scope if and only if its output is counted in a system of record independent of Klade and of the AI tooling. Below 50 output units in-window: Tier 1/2 only, flagged low-n. Software engineering is excluded categorically.</p>
-<h3>Data handling</h3>
-<p>Customer-created, read-only, scoped provider keys (usage and cost endpoints only) and output exports from systems of record. Metadata only — never prompt or completion content. Nothing installed in the customer environment; data destroyed at engagement close per contract.</p>
-<div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 9 of 10</span>
-</div>
-</div><div class="page">
-
-<h2><span class="snum">10</span>Stated limitations</h2>
-<p class="lede">Written to be attacked. A skeptical CFO, auditor, or economist should find the weaknesses already stated.</p>
-<ol class="limits">
-<li>Output counts measure throughput, not quality. Klade does not measure quality and does not claim to.</li>
-<li>Attribution in Tier 3 is a counterfactual estimate; the range brackets it, it does not eliminate it.</li>
-<li>Copilot/Microsoft estates expose aggregate-only telemetry by vendor policy; such estates receive Tier 1 (partial) and Tier 2 treatment only, disclosed as such.</li>
-<li>The benchmark’s power grows with rows; early benchmarks disclose n and should be weighted accordingly.</li>
-<li>Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value.</li>
+<h2><span class="snum">7</span>Recommended actions</h2>
+<p>Five actions follow from the findings. The first four recover the measured waste; each lists an owner and a completion target. Executing them is management's call, or a separately priced advisory engagement.</p>
+<ol class="recs">
+<li><strong>Reroute deal-screening classification to the mid-tier policy equivalent.</strong> Platform lead, by August 15. Recovers $3,800 per quarter; a routing-policy change, not an engineering project.</li>
+<li><strong>Deploy step and cost budgets on all agent runs.</strong> Platform lead, by August 15. Closes the recurrence risk behind the $2,100 July incident and caps future agentic loops.</li>
+<li><strong>De-duplicate the nightly market-research job.</strong> Platform lead, by August 8. One provider, one output stream; recovers $1,900 per quarter.</li>
+<li><strong>Reclaim or reassign the 9 idle seats.</strong> Operations, by August 31, then monthly review against the active roster. Recovers $1,566 per quarter.</li>
+<li><strong>Decide whether partner thesis writing should enter a system of record.</strong> CFO, by the September audit. This is a scoping decision, not a remediation; it determines whether $2,600 of spend becomes measurable.</li>
 </ol>
-<hr class="endrule">
-<p class="fine">Prepared by Klade under Methodology v0.1. Every figure in this report renders from the same data file as the sponsor dashboard; the two cannot disagree. Rate card is internal and fictional (demonstration document). Next monthly audit: August 1, 2026.</p>
+<h3>On the follow-on engagement</h3>
+<p>The audit is fixed-price and ends with this report. Remediation support is available as a separate, optional engagement. The ratios and findings above do not depend on whether that engagement is purchased; auditor independence requires that the score never improve with the size of the relationship.</p>
+<div class="pfoot">
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>9</span>
+</div>
+</div><div class="page">
+
+<h2>Appendix: methodology in brief</h2>
+<h3>Three tiers, reported separately</h3>
+<p><strong>Tier 1, hard waste.</strong> Observed dollars: tier mismatch priced at the rate delta, redundant and unconsumed inference, runaway agent loops, idle seats. Arithmetic on telemetry.</p>
+<p><strong>Tier 2, efficiency against benchmark.</strong> Cost per counted output against the firm's own baseline and the cross-company benchmark for the workflow class, reported as a percentile and a multiple with the comparison set size disclosed. No dollar value is assigned to output.</p>
+<p><strong>Tier 3, value attribution where priced.</strong> Attributable priced output divided by fully-loaded AI cost, only where a system of record prices the output. Attribution preference order: matched non-AI comparison group; pre-adoption baseline, trend-adjusted; benchmark counterfactual. Always an interval. Self-reported time savings are inadmissible.</p>
+<h3>Qualification</h3>
+<p>A workflow is in scope if and only if its output is counted in a system of record independent of Klade and of the AI tooling. Workflows below 50 output units in the window receive Tier 1 and Tier 2 treatment only. Software engineering is excluded categorically.</p>
+<h3>Data definitions</h3>
+<p>Fully-loaded AI cost: metered inference plus seat licenses attributable to the workflow over the window. Counted output: discrete units logged by the system of record. Baseline: the firm's own pre-AI or trailing period, trend-adjusted. Window: April 15 to July 14, 2026 (90 days).</p>
+<hr class="rule">
+<p class="fine">Prepared by Klade under Methodology v0.1, which is published and versioned. Figures render from the same data file as the client dashboard. Rate card is internal and fictional; this is a demonstration document. Next monthly audit: August 1, 2026.</p>
 <p class="fine">Klade · Boston/NYC · adam@kladeai.com · kladeai.com</p>
 <div class="pfoot">
-  <span>Klade — AI Efficiency Audit · Meridian Ridge Capital · July 2026</span>
-  <span>Demonstration data — Meridian Ridge Capital is fictional</span>
-  <span>Page 10 of 10</span>
+  <span>Klade | AI Efficiency Audit, Meridian Ridge Capital, July 2026</span>
+  <span>Demonstration data: Meridian Ridge Capital is fictional</span>
+  <span>10</span>
 </div>
 </div>
 </body></html>

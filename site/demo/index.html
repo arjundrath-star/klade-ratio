@@ -13,7 +13,9 @@
       <p class="brand"><a href="../index.html">Klade</a><span class="brand-sub">AI Efficiency Audit</span></p>
       <nav class="site-nav" aria-label="Dashboard sections">
         <a href="#overview">Overview</a>
+        <a href="#spend">Spend</a>
         <a href="#programs">Programs</a>
+        <a href="#people">People</a>
         <a href="#ratio">The ratio</a>
         <a href="#waste">Waste ledger</a>
         <a href="#workflows">Workflows</a>
@@ -37,47 +39,120 @@
         <ul class="status-chips" id="status-chips"></ul>
       </div>
       <div class="stat-grid" id="stat-grid"></div>
-      <div class="composition" id="composition"></div>
       <ol class="footnotes" id="overview-footnotes"></ol>
     </section>
 
-    <section id="programs" class="section" aria-labelledby="programs-h">
-      <h2 id="programs-h">Spend by program</h2>
-      <p class="section-intro">Every subscription and API key with spend in the window, reconciled to the fully-loaded total.</p>
-      <div class="table-scroll" id="programs-table"></div>
-    </section>
+    <div class="grid">
 
-    <section id="ratio" class="section" aria-labelledby="ratio-h">
-      <h2 id="ratio-h">How the Klade Ratio is computed</h2>
-      <p class="section-intro" id="ratio-intro"></p>
-      <ul class="ratio-steps" id="ratio-steps"></ul>
-      <p class="ratio-close">Every Tier 3 ratio is an interval — the bounds are the attribution method applied conservatively vs. neutrally (Methodology §3). The three tiers are reported separately and never blended into a composite score. Workflows whose output is not priced in a system of record receive no Tier 3 ratio.</p>
-    </section>
+      <section id="spend" class="panel span-8" aria-labelledby="spend-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="spend-h">Weekly spend</h2>
+          <p class="panel-basis" id="spend-basis"></p>
+        </header>
+        <div class="chart-scroll" id="weekly-chart"></div>
+      </section>
 
-    <section id="waste" class="section" aria-labelledby="waste-h">
-      <h2 id="waste-h"><span class="tier-tag">Tier 1</span>Waste ledger</h2>
-      <p class="section-intro">Observed, non-inferential dollars — arithmetic on telemetry, no attribution model.</p>
-      <div class="table-scroll" id="waste-table"></div>
-      <ol class="footnotes" id="waste-footnotes"></ol>
-    </section>
+      <section id="mix" class="panel span-4" aria-labelledby="mix-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="mix-h">Usage mix</h2>
+          <p class="panel-basis" id="mix-basis"></p>
+        </header>
+        <div id="usage-mix"></div>
+      </section>
 
-    <section id="workflows" class="section" aria-labelledby="workflows-h">
-      <h2 id="workflows-h">Workflows</h2>
-      <p class="section-intro">One row per workflow — the only unit of analysis. Select a row for spend telemetry, output sourcing, and Tier 3 assumptions.</p>
-      <div class="table-scroll" id="workflows-table"></div>
-      <ol class="footnotes" id="workflows-footnotes"></ol>
-    </section>
+      <section id="programs" class="panel span-7" aria-labelledby="programs-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="programs-h">Spend by program</h2>
+          <p class="panel-basis">USD, window · reconciled to the fully-loaded total</p>
+        </header>
+        <div class="table-scroll" id="programs-table"></div>
+      </section>
 
-    <section id="unvalued" class="section" aria-labelledby="unvalued-h">
-      <h2 id="unvalued-h">Unvalued spend</h2>
-      <p class="section-intro">AI spend whose output is not counted in any system of record — reported in full, never ratioed.</p>
-      <div class="table-scroll" id="unvalued-table"></div>
-      <blockquote class="standing">
-        <p>“Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.”</p>
-        <footer class="blockquote-source">Methodology v<span class="js-methodology-version"></span>, §6.5 — standing limitation</footer>
-      </blockquote>
-    </section>
+      <section id="people" class="panel span-5" aria-labelledby="people-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="people-h">Top seats by spend</h2>
+          <p class="panel-basis" id="people-basis"></p>
+        </header>
+        <div class="table-scroll" id="seats-table"></div>
+        <p class="panel-foot">Cost accounting only. No output, ratio, or score is attributed to individuals (Methodology §7).</p>
+      </section>
 
+      <section id="comp-provider" class="panel span-3" aria-labelledby="comp-provider-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="comp-provider-h">Spend by provider</h2>
+          <p class="panel-basis">USD, window</p>
+        </header>
+        <div id="comp-provider-body"></div>
+      </section>
+
+      <section id="comp-tier" class="panel span-3" aria-labelledby="comp-tier-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="comp-tier-h">Metered inference by model tier</h2>
+          <p class="panel-basis">USD, window</p>
+        </header>
+        <div id="comp-tier-body"></div>
+      </section>
+
+      <section id="comp-seats" class="panel span-3" aria-labelledby="comp-seats-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="comp-seats-h">Seat licenses</h2>
+          <p class="panel-basis">window</p>
+        </header>
+        <div id="comp-seats-body"></div>
+      </section>
+
+      <section id="comp-person" class="panel span-3" aria-labelledby="comp-person-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="comp-person-h">Per-person averages</h2>
+          <p class="panel-basis">firm-level <sup class="fn">2</sup></p>
+        </header>
+        <div id="comp-person-body"></div>
+      </section>
+
+      <section id="ratio" class="panel span-12" aria-labelledby="ratio-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="ratio-h">How the Klade Ratio is computed</h2>
+          <p class="panel-basis">Methodology §3</p>
+        </header>
+        <p class="section-intro" id="ratio-intro"></p>
+        <ul class="ratio-steps" id="ratio-steps"></ul>
+        <p class="ratio-close">Every Tier 3 ratio is an interval — the bounds are the attribution method applied conservatively vs. neutrally (Methodology §3). The three tiers are reported separately and never blended into a composite score. Workflows whose output is not priced in a system of record receive no Tier 3 ratio.</p>
+      </section>
+
+      <section id="waste" class="panel span-12" aria-labelledby="waste-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="waste-h"><span class="tier-tag">Tier 1</span>Waste ledger</h2>
+          <p class="panel-basis">arithmetic on telemetry · USD, window</p>
+        </header>
+        <p class="section-intro">Observed, non-inferential dollars — arithmetic on telemetry, no attribution model.</p>
+        <div class="table-scroll" id="waste-table"></div>
+        <ol class="footnotes" id="waste-footnotes"></ol>
+      </section>
+
+      <section id="workflows" class="panel span-12" aria-labelledby="workflows-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="workflows-h">Workflows</h2>
+          <p class="panel-basis">the only unit of analysis</p>
+        </header>
+        <p class="section-intro">One row per workflow — the only unit of analysis. Select a row for spend telemetry, output sourcing, and Tier 3 assumptions.</p>
+        <div class="table-scroll" id="workflows-table"></div>
+        <ol class="footnotes" id="workflows-footnotes"></ol>
+      </section>
+
+      <section id="unvalued" class="panel span-12" aria-labelledby="unvalued-h">
+        <header class="panel-head">
+          <h2 class="panel-label" id="unvalued-h">Unvalued spend</h2>
+          <p class="panel-basis">spend reported in full · no ratio offered</p>
+        </header>
+        <p class="section-intro">AI spend whose output is not counted in any system of record — reported in full, never ratioed.</p>
+        <div class="table-scroll" id="unvalued-table"></div>
+        <blockquote class="standing">
+          <p>“Uncounted knowledge work may be the most valuable AI use in an organization. Klade reports its spend and refuses to guess its value. Buyers who need that number guessed should hire someone else.”</p>
+          <footer class="blockquote-source">Methodology v<span class="js-methodology-version"></span>, §6.5 — standing limitation</footer>
+        </blockquote>
+      </section>
+
+    </div>
   </main>
 
   <footer class="site-footer">
