@@ -282,6 +282,73 @@ def main():
     if not approx(usage_sum, provider_inference, ROUNDING_TOLERANCE_USD):
         errors.append(f"usage_types sum ({usage_sum}) != total metered inference ({provider_inference})")
 
+    # --- Per-week splits (additive fields; window control depends on them) ---
+    # by_program[].weekly_usd: 13 fully-loaded weekly figures per program. Each program's
+    # weeks sum to its window usd; each week's column sums to weekly_spend.weeks[w].
+    if weeks and by_program:
+        for row in by_program:
+            wk = row.get("weekly_usd")
+            if not wk or len(wk) != 13:
+                errors.append(f"by_program row '{row.get('program')}': weekly_usd missing or not 13 entries")
+                continue
+            if any(v < 0 for v in wk):
+                errors.append(f"by_program row '{row.get('program')}': weekly_usd has negative entries")
+            if not approx(round(sum(wk), 2), row["usd"], 0.02):
+                errors.append(
+                    f"by_program row '{row.get('program')}': weekly_usd sum ({round(sum(wk), 2)}) != usd ({row['usd']})"
+                )
+        if all(len(r.get("weekly_usd", [])) == 13 for r in by_program):
+            for w_i, week_total in enumerate(weeks):
+                col = round(sum(r["weekly_usd"][w_i] for r in by_program), 2)
+                if not approx(col, week_total, 0.02):
+                    errors.append(
+                        f"by_program weekly_usd column {w_i} ({col}) != weekly_spend.weeks[{w_i}] ({week_total})"
+                    )
+
+    # usage_types rows[].weekly_usd: 13 metered-inference weekly figures. Row sums to the row's
+    # usd; each week's column sums to weekly_spend.weeks[w] minus the flat weekly seat share
+    # (seat licenses are flat across the window: sum(by_provider.seats_usd) / 13).
+    seats_total_usd = round(sum(p.get("seats_usd", 0) for p in by_provider), 2)
+    seats_weekly_flat = round(seats_total_usd / 13, 2)
+    if weeks and usage:
+        for row in usage:
+            wk = row.get("weekly_usd")
+            if not wk or len(wk) != 13:
+                errors.append(f"usage_types row '{row.get('type')}': weekly_usd missing or not 13 entries")
+                continue
+            if any(v < 0 for v in wk):
+                errors.append(f"usage_types row '{row.get('type')}': weekly_usd has negative entries")
+            if not approx(round(sum(wk), 2), row["usd"], 0.02):
+                errors.append(
+                    f"usage_types row '{row.get('type')}': weekly_usd sum ({round(sum(wk), 2)}) != usd ({row['usd']})"
+                )
+        if all(len(r.get("weekly_usd", [])) == 13 for r in usage):
+            for w_i, week_total in enumerate(weeks):
+                col = round(sum(r["weekly_usd"][w_i] for r in usage), 2)
+                expected_col = round(week_total - seats_weekly_flat, 2)
+                if not approx(col, expected_col, 0.02):
+                    errors.append(
+                        f"usage_types weekly_usd column {w_i} ({col}) != weeks[{w_i}] - flat seat share ({expected_col})"
+                    )
+
+    # The spike week must live where the annotation says it does, in both new splits:
+    # the program carrying the runaway finding, and the usage row that prices its API calls.
+    if ann and by_program:
+        finding_ids = {f["id"] for f in data["waste_findings"]}
+        for row in by_program:
+            linked = row.get("waste_finding_ids")
+            if linked is None:
+                continue
+            unknown = set(linked) - finding_ids
+            if unknown:
+                errors.append(f"by_program row '{row.get('program')}': waste_finding_ids {sorted(unknown)} not in waste_findings")
+            wk = row.get("weekly_usd")
+            if "wf-002" in linked and wk and wk.index(max(wk)) != ann["week_index"]:
+                errors.append(
+                    f"by_program row '{row.get('program')}' carries the runaway finding but its weekly max "
+                    f"is not at annotation week {ann['week_index']}"
+                )
+
     # top_seats: spend accounting only — no ratio/score fields allowed; sums must stay
     # below total inference; median below the top seat
     top = data["spend_summary"].get("top_seats", {})

@@ -102,28 +102,88 @@
         "type": "Enterprise subscription, seats plus metered API",
         "owner": "Firm-wide",
         "keys": 3,
-        "usd": 34510.02
+        "usd": 34510.02,
+        "weekly_usd": [
+          2604.78,
+          2563.17,
+          2670.16,
+          2616.66,
+          2687.99,
+          2741.48,
+          2581.0,
+          2664.21,
+          2705.82,
+          2753.37,
+          2610.72,
+          2688.01,
+          2622.65
+        ]
       },
       {
         "program": "OpenAI",
         "type": "Per-user consumption",
         "owner": "Firm-wide",
         "keys": 2,
-        "usd": 13648.01
+        "usd": 13648.01,
+        "weekly_usd": [
+          1031.14,
+          1015.52,
+          1055.69,
+          1035.6,
+          1062.38,
+          1082.46,
+          1022.21,
+          1053.45,
+          1069.07,
+          1086.92,
+          1033.37,
+          1062.38,
+          1037.82
+        ]
       },
       {
         "program": "Google Gemini Enterprise",
         "type": "Workspace add-on, seats plus metered API",
         "owner": "Ops/Finance/IR",
         "keys": 1,
-        "usd": 4652.0
+        "usd": 4652.0,
+        "weekly_usd": [
+          351.32,
+          345.87,
+          359.88,
+          352.88,
+          362.22,
+          369.23,
+          348.21,
+          359.11,
+          364.55,
+          370.78,
+          352.1,
+          362.22,
+          353.63
+        ]
       },
       {
         "program": "Exa",
         "type": "API key, deal-sourcing search",
         "owner": "Investment",
         "keys": 1,
-        "usd": 3180.0
+        "usd": 3180.0,
+        "weekly_usd": [
+          238.86,
+          234.06,
+          246.41,
+          240.24,
+          248.47,
+          254.64,
+          236.12,
+          245.73,
+          250.53,
+          256.02,
+          239.55,
+          248.47,
+          240.9
+        ]
       },
       {
         "program": "People Data Labs",
@@ -131,14 +191,47 @@
         "owner": "Investment",
         "keys": 1,
         "usd": 2470.0,
-        "note": "Runaway enrichment loop, Jul 4-6. See waste ledger; step budget now enforced."
+        "note": "Runaway enrichment loop, Jul 4-6. See waste ledger; step budget now enforced.",
+        "weekly_usd": [
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          28.46,
+          2128.46,
+          28.48
+        ],
+        "waste_finding_ids": [
+          "wf-002"
+        ]
       },
       {
         "program": "Deepgram",
         "type": "API key, call transcription",
         "owner": "Platform",
         "keys": 1,
-        "usd": 1670.0
+        "usd": 1670.0,
+        "weekly_usd": [
+          125.44,
+          122.92,
+          129.4,
+          126.16,
+          130.48,
+          133.73,
+          124.0,
+          129.04,
+          131.57,
+          134.45,
+          125.8,
+          130.49,
+          126.52
+        ]
       }
     ],
     "weekly_spend": {
@@ -170,22 +263,82 @@
         {
           "type": "Interactive assistants",
           "desc": "chat, drafting, analysis",
-          "usd": 21650.0
+          "usd": 21650.0,
+          "weekly_usd": [
+            1623.65,
+            1588.81,
+            1678.4,
+            1633.61,
+            1693.34,
+            1738.13,
+            1603.75,
+            1673.43,
+            1708.26,
+            1748.08,
+            1628.63,
+            1693.35,
+            1638.56
+          ]
         },
         {
           "type": "Agent runs",
           "desc": "autonomous multi-step tasks",
-          "usd": 13940.0
+          "usd": 13940.0,
+          "weekly_usd": [
+            1045.44,
+            1023.01,
+            1080.69,
+            1051.85,
+            1090.3,
+            1119.14,
+            1032.62,
+            1077.48,
+            1099.92,
+            1125.55,
+            1048.64,
+            1090.31,
+            1055.05
+          ]
         },
         {
           "type": "Scheduled jobs",
           "desc": "recurring generation and processing",
-          "usd": 7910.0
+          "usd": 7910.0,
+          "weekly_usd": [
+            593.22,
+            580.49,
+            613.22,
+            596.85,
+            618.67,
+            635.04,
+            585.94,
+            611.4,
+            624.13,
+            638.68,
+            595.04,
+            618.68,
+            598.64
+          ]
         },
         {
           "type": "Search, enrichment, transcription",
           "desc": "API programs",
-          "usd": 5320.03
+          "usd": 5320.03,
+          "weekly_usd": [
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            247.69,
+            2347.69,
+            247.75
+          ]
         }
       ]
     },
