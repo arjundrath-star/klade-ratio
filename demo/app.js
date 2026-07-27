@@ -91,8 +91,12 @@
     const span = max - min || 1;
     const step = (w - 2 * pad) / (values.length - 1);
 
+    // Cost per output falling is favorable; the trend color states that judgment
+    // alongside the signed delta text, never instead of it.
+    const drift = (values[values.length - 1] - values[0]) / values[0];
+    const trend = drift <= -0.02 ? 'trend-down' : (drift >= 0.02 ? 'trend-up' : 'trend-flat');
     const svg = svgEl('svg', {
-      class: 'spark', width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img',
+      class: `spark ${trend}`, width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: 'img',
     });
 
     const first = values[0];
@@ -147,11 +151,11 @@
       `observation window ${fmtWindow(meta.window)} (${meta.window.days} days)`;
 
     const chips = [];
-    if (meta.as_of) chips.push(`Data through ${fmtDate(meta.as_of, true)}`);
-    if (meta.next_audit) chips.push(`Next monthly audit: ${fmtDate(meta.next_audit, true)}`);
-    chips.push(`Methodology v${meta.methodology_version}`);
+    if (meta.as_of) chips.push({ text: `Data through ${fmtDate(meta.as_of, true)}` });
+    if (meta.next_audit) chips.push({ text: `Next monthly audit: ${fmtDate(meta.next_audit, true)}`, accent: true });
+    chips.push({ text: `Methodology v${meta.methodology_version}` });
     document.getElementById('status-chips').append(
-      ...chips.map((c) => el('li', { class: 'chip' }, c)));
+      ...chips.map((c) => el('li', { class: `chip${c.accent ? ' chip-accent' : ''}` }, c.text)));
   }
 
   function stat(label, value, sub, opts) {
@@ -290,9 +294,9 @@
     const max = Math.max(...ut.rows.map((r) => r.usd));
     const wrap = document.getElementById('usage-mix');
 
-    for (const r of ut.rows) {
+    ut.rows.forEach((r, index) => {
       // Left end stays square: the small rect covers the rx rounding on that side.
-      const bar = svgEl('svg', { class: 'mix-bar', height: 11, 'aria-hidden': 'true' },
+      const bar = svgEl('svg', { class: `mix-bar mix-c${index}`, height: 11, 'aria-hidden': 'true' },
         svgEl('rect', { width: '100%', height: 11, rx: 2 }),
         svgEl('rect', { width: 3, height: 11 }));
       bar.style.width = `${((r.usd / max) * 100).toFixed(1)}%`;
@@ -304,7 +308,7 @@
         el('div', null, bar),
         el('div', { class: 'mix-value' }, usdWhole.format(r.usd),
           el('span', { class: 'cell-sub' }, `${((r.usd / total) * 100).toFixed(1)}% of metered`))));
-    }
+    });
   }
 
   function renderPrograms(data) {

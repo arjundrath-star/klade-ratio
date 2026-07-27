@@ -10,8 +10,14 @@
   --rule-strong: #c4c7ca;
   --accent: #1b3d8f;
   --accent-dark: #142e6c;
+  --accent-tint: #eef2fb;
   --red: #a11a1a;
   --green: #1e6b34;
+  /* Categorical series, CVD-validated against the white panel surface */
+  --cat-0: #2f5fc4;
+  --cat-1: #0f9488;
+  --cat-2: #c2620a;
+  --cat-3: #8250b8;
 
   --s-1: 4px;
   --s-2: 8px;
@@ -174,6 +180,12 @@ code {
   font-size: 12px;
   color: var(--ink-2);
   background: var(--panel);
+}
+
+.chip.chip-accent {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
 }
 
 .program-note {
@@ -388,6 +400,11 @@ code {
   height: 11px;
   fill: var(--accent);
 }
+
+.mix-c0 { fill: var(--cat-0); }
+.mix-c1 { fill: var(--cat-1); }
+.mix-c2 { fill: var(--cat-2); }
+.mix-c3 { fill: var(--cat-3); }
 
 .mix-value {
   text-align: right;
@@ -637,6 +654,13 @@ td.tier-cell strong {
 .spark circle {
   fill: var(--accent);
 }
+
+.spark.trend-down polyline { stroke: var(--green); }
+.spark.trend-down circle { fill: var(--green); }
+.spark.trend-up polyline { stroke: var(--red); }
+.spark.trend-up circle { fill: var(--red); }
+.spark.trend-flat polyline { stroke: var(--ink-3); }
+.spark.trend-flat circle { fill: var(--ink-3); }
 
 /* Footnotes */
 
