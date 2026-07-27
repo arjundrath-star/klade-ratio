@@ -3,6 +3,56 @@
    sections in a left rail. One serif/sans pairing (system stacks, zero font
    requests), one accent, 4-pt spacing scale. */
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.waitlist-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s3);
+    margin-top: var(--s6);
+    max-width: 34rem;
+}
+
+.waitlist-form input[type="email"] {
+    flex: 1 1 16rem;
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+}
+
+.waitlist-form input[type="email"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.waitlist-form .cta {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.waitlist-status {
+    margin-top: var(--s3);
+    color: var(--ink-muted);
+}
+
 :root {
     /* Palette */
     --surface: #fdfdfc;

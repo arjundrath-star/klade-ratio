@@ -11,7 +11,7 @@ You are building demo and marketing artifacts for Klade: an AI efficiency audit 
 5. **Metadata-only claims.** Copy may reference tokens, costs, timestamps, model tiers. Never imply Klade reads prompts, completions, or documents.
 6. **No fabricated customers, logos, testimonials, or press.** No "trusted by" sections. Traction claims come only from PLAN.md facts.
 7. **No localStorage/sessionStorage** in any web artifact. In-memory state only.
-8. **Static only.** Plain HTML/CSS/JS, no build step, no framework, no backend. Data loads from `data/firm_data.json`. Charts hand-rolled SVG or canvas — no chart library boilerplate look.
+8. **Static only.** Plain HTML/CSS/JS, no build step, no framework, no backend. Data loads from `data/firm_data.json`. Charts hand-rolled SVG or canvas — no chart library boilerplate look. One carve-out (founder decision, Jul 27): the website waitlist is a single dependency-free serverless function (`site/api/waitlist.js`) storing an email to Supabase — nothing else moves server-side.
 
 ## Design standard: enterprise-boring, executed perfectly
 
