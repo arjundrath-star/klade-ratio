@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "demo", "data", "firm_data.json")
 OUT = os.path.join(HERE, "monthly-report.html")
 
-NOTIONAL_FEE = 7500  # stated as notional wherever used
+NOTIONAL_FEE = 4000  # fixed audit price, founder decision Jul 27 (YC app)
 
 with open(DATA) as f:
     d = json.load(f)

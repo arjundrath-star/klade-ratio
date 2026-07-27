@@ -67,7 +67,7 @@ Unchanged:
 
 - Metric name: **the Klade Ratio** (AER retained as technical descriptor inside METHODOLOGY.md)
 - Demo firm: Meridian Ridge Capital (fictional VC fund; JSON schema sector-agnostic)
-- Pricing: not published
+- Pricing: not published on the site. Decided for the YC application (Arjun, Jul 27): $4,000 fixed entry audit (40-150 seats; larger estates price up), $1,500/month dashboard + monthly memo continuation, advisory remediation $5k-15k fixed scope with the independence guard. Sample memo regenerated at the $4,000 notional fee (findings 2.3x in-window, 7.8x annualized).
 - Repo: private
 - Per-user scoring: vision only (verified-credential tier), never a self-serve SKU
 - Advisory follow-on (founders, Jul 22): remediation consulting on audit findings is part of the revenue model — the audit surfaces what a firm is good and bad at; helping fix it is a second engagement. Non-negotiable framing: the audit stays fixed-price and deliver-and-exit, the advisory engagement is optional and separately priced, and the ratio is never contingent on buying it (auditor-independence guard). Site carries one paragraph in section 02; README/positioning update and the YC revenue answer should reflect all three legs (audit fee, advisory follow-on, Ratio SaaS) — founder sign-off needed
