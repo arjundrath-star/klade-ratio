@@ -307,6 +307,139 @@ code {
   color: var(--ink-2);
 }
 
+/* Window (period) control */
+
+.window-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.window-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-right: var(--s-2);
+}
+
+.win-btn {
+  padding: 3px var(--s-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  background: var(--panel);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.win-btn:hover {
+  color: var(--ink);
+}
+
+.win-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-tint);
+  font-weight: 600;
+}
+
+.window-note {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-left: var(--s-2);
+}
+
+/* Sortable headers */
+
+.sort-btn {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.sort-btn:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.sort-mark {
+  display: inline-block;
+  min-width: 1em;
+  font-size: 8px;
+  vertical-align: 1px;
+  color: var(--accent);
+}
+
+/* Shared tooltip */
+
+.tip {
+  position: absolute;
+  z-index: 20;
+  max-width: 260px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.tip-line {
+  display: block;
+}
+
+.tip-strong {
+  font-weight: 650;
+  font-size: 13px;
+}
+
+.tip-red {
+  color: #f2b8b5;
+}
+
+/* CSV export affordance */
+
+.csv-btn {
+  padding: 1px var(--s-2);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--ink-3);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.csv-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* With an export button present the basis line keeps its right-edge anchor */
+
+.panel-head {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.panel-head .panel-basis {
+  margin-left: auto;
+}
+
 /* Weekly spend chart */
 
 .chart-scroll {
@@ -324,8 +457,17 @@ code {
   fill: var(--accent);
 }
 
-.weekly-chart .bar:hover {
+.weekly-chart .bar:hover,
+.weekly-chart .bar:focus-visible {
   fill: var(--accent-dark);
+}
+
+.weekly-chart .bar.dim {
+  fill-opacity: 0.3;
+}
+
+.weekly-chart .bar:focus {
+  outline: none;
 }
 
 .weekly-chart .grid-line {
@@ -652,6 +794,28 @@ td.tier-cell strong {
 .spark.trend-flat polyline { stroke: var(--ink-3); }
 .spark.trend-flat circle { fill: var(--ink-3); }
 
+/* Program drill-in mini trend */
+
+.prog-trend {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin-bottom: var(--s-2);
+}
+
+.prog-trend-bar {
+  fill: var(--accent);
+}
+
+.prog-trend-bar.spike {
+  fill: var(--red);
+}
+
+.prog-trend .base-line {
+  stroke: var(--rule-strong);
+}
+
 /* Footnotes */
 
 .footnotes {
@@ -725,4 +889,59 @@ table.mini th[scope="row"] {
 
 .site-footer p {
   margin: 0 0 var(--s-1);
+}
+
+/* Print: the dashboard prints as a flat report — no chrome, no interaction affordances */
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+
+  .masthead {
+    position: static;
+    background: #fff;
+  }
+
+  .site-nav,
+  .window-control,
+  .csv-btn,
+  .sort-mark,
+  .tip {
+    display: none;
+  }
+
+  .grid {
+    display: block;
+  }
+
+  .panel {
+    break-inside: avoid;
+    margin-bottom: var(--s-4);
+    border-color: var(--rule-strong);
+  }
+
+  .section {
+    break-inside: avoid;
+  }
+
+  .wf-row,
+  .row-toggle {
+    cursor: default;
+  }
+
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .chart-scroll,
+  .table-scroll {
+    overflow: visible;
+  }
+
+  .weekly-chart {
+    min-width: 0;
+  }
 }
