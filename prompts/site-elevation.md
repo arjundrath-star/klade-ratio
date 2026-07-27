@@ -4,8 +4,8 @@ You are doing a design-elevation pass on the Klade Ratio marketing site. You hav
 
 ## Setup
 
-1. If `~/klade-ratio` does not exist: `gh repo clone arjundrath-star/klade-ratio ~/klade-ratio`. Otherwise `git -C ~/klade-ratio pull`.
-2. `cd ~/klade-ratio && git checkout -b site-elevation` (if the branch exists, add a numeric suffix).
+1. The permanent working copy is `~/klade-ratio`. `cd ~/klade-ratio && git pull` first.
+2. `git checkout -b site-elevation` (if the branch exists, add a numeric suffix). Another session may deploy from main while you work; never touch main.
 3. Work ONLY in `site/index.html`, `site/methodology.html`, `site/styles.css`. Do NOT touch `site/demo/`, `site/api/`, `demo/`, `report/`, any data file, or any .md file. Do NOT run any deploy command; the branch gets reviewed and deployed by the repo session.
 
 ## Read first
@@ -38,5 +38,13 @@ No em dashes or en dashes in any copy you write (numeric ranges inside tables ma
 - Read your own screenshots. Iterate until nothing overlaps, the artifact miniatures look like objects rather than divs with borders, and the page reads top to bottom as: what we do, proof artifacts, how it works, what you get, who it is for, the standard, the list.
 - Run a copy self-check: grep your diff for em dashes and the banned words above; count must be zero in new copy.
 - `git add site/ && git commit` with message "site: elevation pass - artifact hero, engagement timeline, rhythm" and push the branch. Print the branch name and a summary of every change.
+
+## Email gate (mandatory, success or failure)
+
+The founder is not watching this terminal. When you finish, and ALSO if you become blocked and cannot finish, send exactly one email and no more, to arjun@kladeai.com only, via:
+
+gws gmail +send --to arjun@kladeai.com --subject "Fable site pass: <done|blocked>" --body "<plain-English summary: branch name, what changed section by section or what blocked you, and the one-line instruction: reply to the main Claude session with REVIEW SITE BRANCH to get it reviewed and deployed>"
+
+Plain prose in the body, no markdown syntax, no em dashes. Never email any other address, never send more than one email, and never include file contents or screenshots in the email.
 
 Do not merge. Do not deploy. The repo session reviews the branch against CLAUDE.md and deploys on pass.
